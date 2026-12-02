@@ -1,0 +1,201 @@
+/* values measured from the source (ssactivewear.com rm_my-n9 FAQ / resources list) */
+.accordion-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 32px;
+  margin: -32px 0;
+  color: var(--color-navy);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* the source pads the columns (not the block) by 32px, offset by the block's negative margin */
+.accordion-faq .accordion-faq-items {
+  min-width: 0;
+  padding: 32px 0;
+}
+
+.accordion-faq.accordion-faq-has-intro .accordion-faq-items {
+  padding-top: 0;
+}
+
+/* intro column (only rendered with .accordion-faq-has-intro): heading + optional text */
+.accordion-faq.accordion-faq-has-intro .accordion-faq-intro {
+  padding-top: 32px;
+  text-align: center;
+}
+
+.accordion-faq .accordion-faq-intro h2 {
+  margin: 0;
+  padding-top: 12px;
+  font-size: 28.3875px;
+  font-weight: 600;
+  line-height: 34.065px;
+  color: var(--color-navy);
+}
+
+.accordion-faq .accordion-faq-intro p {
+  margin: 16px 0 0;
+}
+
+/* items */
+.accordion-faq .accordion-faq-item {
+  border-bottom: 1px solid var(--color-slate);
+}
+
+.accordion-faq .accordion-faq-item-label {
+  position: relative;
+  display: block;
+  padding: 12px 32px 12px 8px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 30px;
+  color: var(--color-navy);
+  cursor: pointer;
+  list-style: none;
+}
+
+.accordion-faq .accordion-faq-item-label::-webkit-details-marker {
+  display: none;
+}
+
+/* chevron: down when closed, up when open (two cross-fading icons, as on the source) */
+.accordion-faq .accordion-faq-item-label::before,
+.accordion-faq .accordion-faq-item-label::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: no-repeat center / 24px 24px;
+  transform: translateY(-50%);
+  transition: opacity 0.2s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.accordion-faq .accordion-faq-item-label::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%23051C2C' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.accordion-faq .accordion-faq-item-label::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%23051C2C' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m18 15-6-6-6 6'/%3E%3C/svg%3E");
+  opacity: 0;
+}
+
+.accordion-faq .accordion-faq-item-empty > .accordion-faq-item-label {
+  cursor: default;
+}
+
+.accordion-faq .accordion-faq-item-empty > .accordion-faq-item-label::before,
+.accordion-faq .accordion-faq-item-empty > .accordion-faq-item-label::after {
+  display: none;
+}
+
+.accordion-faq .accordion-faq-item[open] > .accordion-faq-item-label::before {
+  opacity: 0;
+}
+
+.accordion-faq .accordion-faq-item[open] > .accordion-faq-item-label::after {
+  opacity: 1;
+}
+
+/* answer panel */
+.accordion-faq .accordion-faq-item-body {
+  padding: 0 32px 12px 8px;
+  color: var(--color-navy);
+}
+
+.accordion-faq .accordion-faq-item:not([open]) .accordion-faq-item-body {
+  display: none;
+}
+
+.accordion-faq .accordion-faq-item-body p {
+  margin: 0 0 16px;
+}
+
+.accordion-faq .accordion-faq-item-body ul,
+.accordion-faq .accordion-faq-item-body ol {
+  margin: 0 0 16px;
+  padding-left: 32px;
+}
+
+.accordion-faq .accordion-faq-item-body ul {
+  list-style: disc;
+}
+
+.accordion-faq .accordion-faq-item-body li ul,
+.accordion-faq .accordion-faq-item-body li ol {
+  margin-bottom: 0;
+}
+
+.accordion-faq .accordion-faq-item-body > :last-child,
+.accordion-faq .accordion-faq-item-body > .prosemirror-editor:last-child :is(p, ul, ol) {
+  margin-bottom: 0;
+}
+
+.accordion-faq .accordion-faq-item-body a:any-link {
+  color: var(--color-cobalt);
+  font-size: 16px;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+/* inline badges authored as code inside a label (red-light: "RECOMMENDED", "Legacy") */
+.accordion-faq .accordion-faq-item-label code {
+  display: inline;
+  margin: 0 0 0 4px;
+  padding: 2px 6px;
+  border: 1px solid var(--color-slate);
+  border-radius: 4px;
+  background-color: var(--color-grey-light);
+  color: var(--color-navy);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.accordion-faq .accordion-faq-item-label code.accordion-faq-badge-accent {
+  border-color: var(--color-poppy-red);
+  background-color: var(--color-poppy-red);
+  color: var(--color-white);
+}
+
+@media (width >= 900px) {
+  .accordion-faq.accordion-faq-has-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    row-gap: 0;
+  }
+
+  .accordion-faq.accordion-faq-has-intro .accordion-faq-items {
+    padding-top: 32px;
+  }
+
+  /* red-light keeps a 32px gutter between the columns (4/12 + 8/12 with gutters) */
+  .accordion-faq.red-light.accordion-faq-has-intro {
+    grid-template-columns: calc((100% + 32px) / 3 - 32px) minmax(0, 1fr);
+    column-gap: 32px;
+  }
+
+  .accordion-faq.accordion-faq-has-intro .accordion-faq-intro {
+    padding-bottom: 32px;
+    text-align: left;
+  }
+
+  .accordion-faq .accordion-faq-intro h2 {
+    padding-top: 16px;
+    font-size: 42px;
+    line-height: 50.4px;
+  }
+
+  .accordion-faq .accordion-faq-item-label {
+    padding: 16px 32px 16px 0;
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  .accordion-faq .accordion-faq-item-body {
+    padding: 0 32px 16px 0;
+  }
+}

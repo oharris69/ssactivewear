@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/adidas/ab603",
+  "path": "p/adidas/ab603",
+  "timestamp": "2026-12-01T23:08:13.401Z",
+  "title": "Adidas AB603 - Defender 5 Small Duffel Bag",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "notice",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

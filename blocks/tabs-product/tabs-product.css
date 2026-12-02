@@ -1,0 +1,67 @@
+.tabs-product .tabs-product-list {
+  display: flex;
+  gap: 0.5ch;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.tabs-product .tabs-product-list button {
+  flex: 0 0 max-content;
+  margin: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 0.5em 1em;
+  background: transparent;
+  color: inherit;
+  line-height: unset;
+  text-align: initial;
+  white-space: unset;
+  cursor: pointer;
+}
+
+.tabs-product .tabs-product-list button p {
+  margin: 0;
+}
+
+.tabs-product .tabs-product-list button[aria-selected='true'] {
+  border-bottom-color: currentcolor;
+  cursor: default;
+}
+
+.tabs-product .tabs-product-panel {
+  padding: 24px 0;
+  overflow: auto;
+}
+
+.tabs-product .tabs-product-panel[aria-hidden='true'] {
+  display: none;
+}
+
+.tabs-product .tabs-product-panel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabs-product .tabs-product-panel th,
+.tabs-product .tabs-product-panel td {
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* one authored panel: no tab strip needed */
+.tabs-product.tabs-product-single .tabs-product-list {
+  display: none;
+}
+
+.tabs-product.tabs-product-single .tabs-product-panel {
+  padding-top: 0;
+}
+
+/* alt-2: panel content (e.g. link lists) flows in columns */
+.tabs-product.alt-2 .tabs-product-panel ul {
+  columns: 3 200px;
+  padding: 0;
+  list-style: none;
+}

@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/bottoms-shorts",
+  "path": "ps/bottoms-shorts",
+  "timestamp": "2026-12-01T23:48:50.526Z",
+  "title": "Wholesale Shorts - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "df5f85e48ef9"
+}

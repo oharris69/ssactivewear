@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/richardson/110",
+  "path": "p/richardson/110",
+  "timestamp": "2026-12-01T23:12:53.639Z",
+  "title": "Richardson 110 R-Flex Trucker Cap | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs"
+  ],
+  "importScript": "0392be922a00"
+}

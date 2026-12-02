@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/bayside/ba750",
+  "path": "p/bayside/ba750",
+  "timestamp": "2026-12-01T23:09:33.062Z",
+  "title": "Bayside BA750 - USA-Made Canvas Medium Gusset Tote Bag",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

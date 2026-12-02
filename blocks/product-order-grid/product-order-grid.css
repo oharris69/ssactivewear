@@ -1,0 +1,56 @@
+.product-order-grid .product-order-grid-scroller {
+  overflow-x: auto;
+}
+
+.product-order-grid .product-order-grid-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.product-order-grid .product-order-grid-table th,
+.product-order-grid .product-order-grid-table td {
+  padding: 4px 8px;
+  vertical-align: top;
+  text-align: center;
+}
+
+.product-order-grid .product-order-grid-table tbody tr {
+  border-top: 1px solid currentcolor;
+}
+
+.product-order-grid .product-order-grid-color {
+  min-width: 120px;
+  text-align: left;
+  font-weight: inherit;
+}
+
+.product-order-grid .product-order-grid-color p {
+  margin: 0;
+}
+
+.product-order-grid .product-order-grid-color img {
+  display: block;
+  width: 54px;
+  height: 34px;
+  object-fit: cover;
+}
+
+.product-order-grid .product-order-grid-label {
+  width: 20%;
+  text-align: left;
+}
+
+.product-order-grid .product-order-grid-size {
+  width: 70px;
+}
+
+.product-order-grid .product-order-grid-price {
+  display: block;
+}
+
+.product-order-grid .product-order-grid-size input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 48px;
+  height: 28px;
+}

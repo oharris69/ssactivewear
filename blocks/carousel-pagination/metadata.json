@@ -1,0 +1,22 @@
+{
+  "variantName": "carousel-pagination",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "list + button",
+    "purpose": "Horizontally scrolling item carousel with prev/next arrows and page dots"
+  },
+  "contentPattern": {
+    "structure": "one row per item; the cells of a row are stacked inside the item (picture-only cells become the item image)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_274948fe2aa3"
+  ],
+  "usage": "Product tile sliders on product detail pages (only the pagination dots were captured in the catalog)",
+  "reuseGuidance": "Use when many items scroll horizontally with page dots; for a static grid use cards-product."
+}

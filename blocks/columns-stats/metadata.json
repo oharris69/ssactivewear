@@ -1,0 +1,23 @@
+{
+  "variantName": "columns-stats",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading"
+  },
+  "contentPattern": {
+    "structure": "One row, two cells: a text cell (heading, paragraphs) and a stats panel cell of figure/caption pairs (e.g. \"99.9%\" paragraph or heading, then caption paragraph)",
+    "rows": "1 row",
+    "cells": "2"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_e99e7f1860ea"
+  ],
+  "usage": "Narrative copy beside a panel of supporting headline figures.",
+  "reuseGuidance": "Use when stats support a text story. For a stand-alone grid of figures use stats."
+}

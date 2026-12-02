@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/q_tees/q2115",
+  "path": "p/q-tees/q2115",
+  "timestamp": "2026-12-01T23:12:44.494Z",
+  "title": "Q-Tees Q2115 - Waist Apron with Pockets",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

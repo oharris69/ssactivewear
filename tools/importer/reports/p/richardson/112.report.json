@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/richardson/112",
+  "path": "p/richardson/112",
+  "timestamp": "2026-12-01T23:12:57.689Z",
+  "title": "Richardson 112 Snapback Trucker Cap | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

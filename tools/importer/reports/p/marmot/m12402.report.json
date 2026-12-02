@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/marmot/m12402",
+  "path": "p/marmot/m12402",
+  "timestamp": "2026-12-01T23:12:18.693Z",
+  "title": "Marmot M12402 - Women's Rocklin Jacket",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "notice",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

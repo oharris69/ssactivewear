@@ -1,0 +1,23 @@
+{
+  "variantName": "stats",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": ""
+  },
+  "contentPattern": {
+    "structure": "One cell per stat, any number of rows/columns: figure (e.g. \"2.06M\") then caption. An optional cell holding only an image becomes the background. A cell with several figure/caption pairs is split into one stat per figure",
+    "rows": "1+ rows",
+    "cells": "1+ per row"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_d5b49cb88636"
+  ],
+  "usage": "Grid of big figures with captions, optionally over a background photo.",
+  "reuseGuidance": "Use for 2 to 6 stand-alone headline figures. When the figures sit beside narrative copy use columns-stats."
+}

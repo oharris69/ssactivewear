@@ -1,0 +1,22 @@
+{
+  "variantName": "cards-logos",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + icon",
+    "purpose": "Grid of linked brand logo tiles"
+  },
+  "contentPattern": {
+    "structure": "each non-empty cell is one tile: a logo image (SVG/PNG) plus an optional link; one or many tiles per row"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_ab55a1ca4020"
+  ],
+  "usage": "Featured brands strip on the homepage and welcome page",
+  "reuseGuidance": "Use for logo walls; the whole tile becomes the link."
+}

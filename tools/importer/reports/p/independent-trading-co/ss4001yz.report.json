@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/independent_trading_co/ss4001yz",
+  "path": "p/independent-trading-co/ss4001yz",
+  "timestamp": "2026-12-01T23:11:50.078Z",
+  "title": "Independent Trading Co. SS4001YZ - Youth 8.5 oz. Midweight Full-Zip Hooded Sweatshirt",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

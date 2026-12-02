@@ -1,0 +1,78 @@
+.table-comparison {
+  color: var(--color-navy);
+}
+
+.table-comparison .table-comparison-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-comparison table {
+  width: 100%;
+  min-width: 600px;
+  border: 1px solid #c9c9c9;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--body-font-size-m);
+  line-height: 24px;
+}
+
+.table-comparison th,
+.table-comparison td {
+  padding: 12px;
+  border: 1px solid #c9c9c9;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table-comparison tbody th {
+  text-align: center;
+}
+
+.table-comparison thead th {
+  font-weight: 700;
+}
+
+.table-comparison thead th:first-child {
+  text-align: center;
+}
+
+.table-comparison tbody tr:nth-child(odd) {
+  background-color: #f2f2f2;
+}
+
+.table-comparison :is(th, td) p {
+  margin: 0;
+}
+
+.table-comparison :is(th, td) picture {
+  display: block;
+}
+
+.table-comparison :is(th, td) img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.table-comparison :is(th, td) :is(em, code) {
+  margin-inline-start: 4px;
+  padding: 2px 6px;
+  border: 1px solid var(--color-slate);
+  border-radius: 4px;
+  background-color: var(--color-grey-light);
+  color: var(--color-navy);
+  font-family: inherit;
+  font-size: var(--body-font-size-xs);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.table-comparison :is(th, td) .table-comparison-badge-highlight {
+  border-color: var(--color-poppy-red);
+  background-color: var(--color-poppy-red);
+  color: var(--color-white);
+}

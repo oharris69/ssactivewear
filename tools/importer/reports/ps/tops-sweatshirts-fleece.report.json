@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/tops-sweatshirts_fleece",
+  "path": "ps/tops-sweatshirts-fleece",
+  "timestamp": "2026-12-01T23:51:12.591Z",
+  "title": "Wholesale Hoodies & Fleece | Filter by Fit & Fabric - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "category-banner",
+    "accordion-faq"
+  ],
+  "importScript": "df5f85e48ef9"
+}

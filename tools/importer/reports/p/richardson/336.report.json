@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/richardson/336",
+  "path": "p/richardson/336",
+  "timestamp": "2026-12-01T23:13:04.983Z",
+  "title": "Richardson 336 Burnside Cap | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs"
+  ],
+  "importScript": "0392be922a00"
+}

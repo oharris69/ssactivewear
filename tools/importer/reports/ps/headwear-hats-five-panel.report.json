@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/headwear-hats-five_panel",
+  "path": "ps/headwear-hats-five-panel",
+  "timestamp": "2026-12-01T23:49:24.866Z",
+  "title": "Wholesale Five-Panel Hats - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "df5f85e48ef9"
+}

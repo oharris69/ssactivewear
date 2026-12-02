@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/bottoms-pants",
+  "path": "ps/bottoms-pants",
+  "timestamp": "2026-12-01T23:48:47.535Z",
+  "title": "Wholesale Pants | Joggers, Sweatpants & Workwear - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "df5f85e48ef9"
+}

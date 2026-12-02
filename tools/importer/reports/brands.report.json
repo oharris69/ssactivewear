@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/brands",
+  "path": "brands",
+  "timestamp": "2026-12-01T23:59:34.366Z",
+  "title": "All Brands | Wholesale Apparel & Headwear | S&S",
+  "template": "directory-page",
+  "blocks": [
+    "cards-feature",
+    "product-color-swatches"
+  ],
+  "importScript": "f33aed253d16"
+}

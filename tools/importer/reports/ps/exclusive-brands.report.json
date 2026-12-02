@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/exclusive_brands",
+  "path": "ps/exclusive-brands",
+  "timestamp": "2026-12-01T23:49:00.544Z",
+  "title": "Exclusive Brands at S&S - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "df5f85e48ef9"
+}

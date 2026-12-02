@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ninja_transfers_samples_form",
+  "path": "ninja-transfers-samples-form",
+  "timestamp": "2026-12-01T23:59:39.076Z",
+  "title": "Ninja Transfers - Sample Form",
+  "template": "directory-page",
+  "blocks": [
+    "embed-iframe"
+  ],
+  "importScript": "f33aed253d16"
+}

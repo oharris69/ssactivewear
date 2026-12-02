@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/about/sitemap",
+  "path": "about/sitemap",
+  "timestamp": "2026-12-01T23:59:20.051Z",
+  "title": "Site Map",
+  "template": "two-column-utility",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav"
+  ],
+  "fragments": [
+    "fragments/sidebar-nav"
+  ],
+  "importScript": "e06df9198bf0"
+}

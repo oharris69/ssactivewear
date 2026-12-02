@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/bayside/x3825",
+  "path": "p/bayside/x3825",
+  "timestamp": "2026-12-01T23:09:36.103Z",
+  "title": "Bayside 3825 - USA-Made 12'' Knit Cuffed Beanie",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

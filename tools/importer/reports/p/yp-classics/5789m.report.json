@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/yp_classics/5789m",
+  "path": "p/yp-classics/5789m",
+  "timestamp": "2026-12-01T23:13:33.539Z",
+  "title": "YP Classics 5789M Premium Five-Panel Curved Bill Snapback Cap | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

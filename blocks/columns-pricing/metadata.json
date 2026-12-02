@@ -1,0 +1,23 @@
+{
+  "variantName": "columns-pricing",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + heading"
+  },
+  "contentPattern": {
+    "structure": "One row, one cell per tier. Each cell: optional image, heading with tier name and price, description paragraphs, optional blockquote callout, closing note",
+    "rows": "1 row",
+    "cells": "2+ (one per tier)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_50e2dc086578"
+  ],
+  "usage": "Side-by-side service tiers or pricing levels.",
+  "reuseGuidance": "Use for a small fixed set of tiers compared side by side. For many repeated items use cards."
+}

@@ -1,0 +1,26 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/marketing/edi",
+  "path": "marketing/edi",
+  "timestamp": "2026-12-01T23:58:38.500Z",
+  "title": "Business Solutions | Customer Integrations (API) | S&S",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "columns-media",
+    "cards-feature",
+    "cards-feature",
+    "product-color-swatches",
+    "accordion-faq",
+    "steps",
+    "table-comparison",
+    "cards-feature",
+    "cards-feature"
+  ],
+  "fragments": [
+    "fragments/sidebar-nav"
+  ],
+  "importScript": "f2d1bf62a729"
+}

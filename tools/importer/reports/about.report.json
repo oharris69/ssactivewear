@@ -1,0 +1,29 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/about",
+  "path": "about",
+  "timestamp": "2026-12-01T23:58:59.724Z",
+  "title": "About Us | Wholesale Apparel Distributor | S&S",
+  "template": "about-landing",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "hero-banner",
+    "hero-banner",
+    "columns-media",
+    "columns-media",
+    "columns-media",
+    "columns-media",
+    "cards-logos",
+    "product-color-swatches",
+    "cards-feature",
+    "cards-feature",
+    "steps",
+    "accordion-faq"
+  ],
+  "fragments": [
+    "fragments/sidebar-nav"
+  ],
+  "importScript": "3ea2d8bb592a"
+}

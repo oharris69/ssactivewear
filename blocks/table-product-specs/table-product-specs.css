@@ -1,0 +1,110 @@
+.table-product-specs .table-product-specs-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-product-specs table {
+  width: 100%;
+  border-collapse: collapse;
+  color: inherit;
+  font: inherit;
+}
+
+.table-product-specs th,
+.table-product-specs td {
+  padding: 0.25em 0.75em 0.75em 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table-product-specs th {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.table-product-specs th p {
+  margin: 0;
+}
+
+/* paragraphs in a value cell: small gap between them (no sibling selector: editor-safe) */
+.table-product-specs td p {
+  margin: 0 0 0.25em;
+}
+
+.table-product-specs td :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 0.25em;
+}
+
+/* numbered step rows ("1." | heading + text): match product-color-swatches steps */
+.table-product-specs.table-product-specs-steps {
+  margin-block: 24px;
+}
+
+.table-product-specs.table-product-specs-steps table {
+  display: block;
+}
+
+.table-product-specs.table-product-specs-steps tbody {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.table-product-specs.table-product-specs-steps tr {
+  display: flex;
+  gap: 16px;
+}
+
+.table-product-specs.table-product-specs-steps th,
+.table-product-specs.table-product-specs-steps td {
+  padding: 0;
+}
+
+.table-product-specs.table-product-specs-steps th {
+  flex-shrink: 0;
+  width: auto;
+  min-width: 24px;
+  color: var(--color-matcha-green);
+  font-size: calc(1.3rem + 0.6vw);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.table-product-specs.table-product-specs-steps th p {
+  color: inherit;
+  font: inherit;
+}
+
+.table-product-specs.table-product-specs-steps td {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.table-product-specs.table-product-specs-steps td :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-size: calc(1.2875rem + 0.45vw);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.table-product-specs.table-product-specs-steps td p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 27px;
+}
+
+.table-product-specs.table-product-specs-steps .prosemirror-editor {
+  display: contents;
+}
+
+@media (width >= 1200px) {
+  .table-product-specs.table-product-specs-steps th {
+    font-size: 28px;
+  }
+
+  .table-product-specs.table-product-specs-steps td :is(h1, h2, h3, h4, h5, h6) {
+    font-size: 26px;
+  }
+}

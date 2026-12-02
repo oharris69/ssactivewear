@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/champion/ch1000",
+  "path": "p/champion/ch1000",
+  "timestamp": "2026-12-01T23:10:02.075Z",
+  "title": "Champion CH1000 - Unisex Jersey T-Shirt",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

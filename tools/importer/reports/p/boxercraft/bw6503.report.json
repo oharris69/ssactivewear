@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/boxercraft/bw6503",
+  "path": "p/boxercraft/bw6503",
+  "timestamp": "2026-12-01T23:09:38.103Z",
+  "title": "Boxercraft BW6503 - Women's French Terry Safari Shorts",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "notice",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

@@ -1,0 +1,22 @@
+{
+  "variantName": "product-order-grid",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "field",
+    "purpose": "per-colour order matrix with prices and quantity inputs per size"
+  },
+  "contentPattern": {
+    "structure": "optional first row of size headers; then one row per colour: [swatch image + colour name] [optional label e.g. Price] [one cell per size with its price; empty cell = unavailable]."
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_4c5bc2b4bcd0"
+  ],
+  "usage": "Product detail pages, below the gallery and swatches.",
+  "reuseGuidance": "Use for price/quantity matrices. Inputs are not wired to a cart; commerce integration is out of scope."
+}

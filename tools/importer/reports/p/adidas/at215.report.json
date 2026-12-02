@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/adidas/at215",
+  "path": "p/adidas/at215",
+  "timestamp": "2026-12-01T23:08:19.222Z",
+  "title": "Adidas AT215 - Men's Fleece Sweatpants",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "notice",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

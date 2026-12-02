@@ -1,0 +1,39 @@
+{
+  "variantName": "cards-feature",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading",
+    "purpose": "Grid of feature/info cards with optional image or icon, heading, text and one or more link buttons"
+  },
+  "contentPattern": {
+    "structure": "one row per card: optional image/icon cell, body cell (heading, text, links); links are grouped at the card bottom"
+  },
+  "options": [
+    {
+      "class": "shadow",
+      "label": "Shadow"
+    },
+    {
+      "class": "blue",
+      "label": "Blue"
+    },
+    {
+      "class": "press-release",
+      "label": "Press Release"
+    }
+  ],
+  "memberVariantIds": [
+    "v_8fad75d3102e",
+    "v_0b200a97f362",
+    "v_1cb6db366eb1",
+    "v_5c5503894818",
+    "v_7c37abcb228f"
+  ],
+  "usage": "Pillar cards on sustainability pages, resource cards (shadow), policy cards, brand-shop promos (blue), press release lists (press-release)",
+  "reuseGuidance": "Default for image-over-text cards. shadow = centered raised cards with stacked buttons; blue = horizontal icon + text tile; press-release = bordered cards with title rule and full-width button."
+}

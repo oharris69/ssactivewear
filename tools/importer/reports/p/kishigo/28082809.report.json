@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/kishigo/28082809",
+  "path": "p/kishigo/28082809",
+  "timestamp": "2026-12-01T22:36:32.833Z",
+  "title": "Login | Access Your Wholesale Account | S&S",
+  "template": "embedded-tool-page",
+  "blocks": [
+    "login-form"
+  ],
+  "importScript": "65be74d151c0"
+}

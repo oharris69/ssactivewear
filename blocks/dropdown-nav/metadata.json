@@ -1,0 +1,22 @@
+{
+  "variantName": "dropdown-nav",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "field",
+    "purpose": "Collapsible \"My Account\"-style toggle that reveals a list of section links"
+  },
+  "contentPattern": {
+    "structure": "one row; label text (heading or paragraph) and a bulleted list of links, in one or two cells. With no links only the label renders"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_ec797758f04b"
+  ],
+  "usage": "Sidebar section menu on About / business-solutions pages.",
+  "reuseGuidance": "Use for compact collapsible link menus in sidebars; keep the label short."
+}

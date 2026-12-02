@@ -1,0 +1,202 @@
+.product-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-gallery ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-gallery .product-gallery-stage {
+  position: relative;
+}
+
+.product-gallery .product-gallery-slide {
+  position: relative;
+}
+
+.product-gallery .product-gallery-slide[aria-hidden='true'] {
+  display: none;
+}
+
+.product-gallery .product-gallery-media {
+  display: block;
+  color: inherit;
+}
+
+.product-gallery .product-gallery-media picture,
+.product-gallery .product-gallery-media img,
+.product-gallery .product-gallery-thumb picture,
+.product-gallery .product-gallery-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.product-gallery .product-gallery-media img {
+  object-fit: contain;
+}
+
+.product-gallery .product-gallery-caption {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 40%;
+  padding: 24px;
+}
+
+.product-gallery .product-gallery-nav {
+  position: absolute;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.product-gallery .product-gallery-nav::before {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: auto;
+  border-top: 2px solid currentcolor;
+  border-right: 2px solid currentcolor;
+}
+
+.product-gallery .product-gallery-prev {
+  left: 0;
+}
+
+.product-gallery .product-gallery-prev::before {
+  transform: rotate(-135deg);
+}
+
+.product-gallery .product-gallery-next {
+  right: 0;
+}
+
+.product-gallery .product-gallery-next::before {
+  transform: rotate(45deg);
+}
+
+.product-gallery .product-gallery-strip {
+  position: relative;
+}
+
+.product-gallery .product-gallery-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.product-gallery .product-gallery-thumbs > li {
+  flex: 0 0 64px;
+  scroll-snap-align: start;
+}
+
+.product-gallery .product-gallery-thumb {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.product-gallery .product-gallery-thumb[aria-current='true'] {
+  border-bottom-color: currentcolor;
+}
+
+.product-gallery .product-gallery-media-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* thumbnail-strip: scrollable strip only, arrows scroll the strip */
+.product-gallery.thumbnail-strip .product-gallery-strip {
+  padding: 0 32px;
+}
+
+.product-gallery.thumbnail-strip .product-gallery-thumbs > li {
+  flex-basis: 72px;
+}
+
+/* a single image has nothing to switch to: drop the one-thumb strip */
+.product-gallery.product-gallery-single .product-gallery-strip {
+  display: none;
+}
+
+/*
+ * Banner shape: one image plus a heading row (e.g. "How It Works" on zero-touch).
+ * Source shows it only at >= 992px; below that the authored mobile heading and
+ * image that follow the block show instead.
+ */
+.product-gallery-wrapper:has(.product-gallery.product-gallery-single .product-gallery-intro h2) {
+  display: none;
+}
+
+@media (width >= 992px) {
+  .product-gallery-wrapper:has(.product-gallery.product-gallery-single .product-gallery-intro h2) {
+    display: block;
+  }
+
+  /* the mobile copy the source hides on desktop */
+  .product-gallery-wrapper:has(.product-gallery.product-gallery-single .product-gallery-intro h2)
+    + .default-content-wrapper :is(h2, p:has(picture)) {
+    display: none;
+  }
+
+  /* bleed to the band edges, flush under its top border, like the source */
+  .product-gallery.product-gallery-single:has(.product-gallery-intro h2) {
+    display: block;
+    position: relative;
+    margin: calc(-1 * var(--band-padding)) calc(-1 * var(--band-padding)) var(--band-padding);
+  }
+
+  .product-gallery.product-gallery-single:has(.product-gallery-intro h2) .product-gallery-intro {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 50%;
+    padding: 0 32px 0 64px;
+    background-color: rgb(5 28 44 / 52%);
+    background-image:
+      linear-gradient(rgb(5 28 44 / 52%) 0%, rgb(5 28 44 / 52%) 100%),
+      linear-gradient(rgb(5 28 44 / 52%) 0%, rgb(5 28 44 / 52%) 100%);
+  }
+
+  .product-gallery.product-gallery-single:has(.product-gallery-intro h2) .product-gallery-intro h2 {
+    margin: 0;
+    color: var(--color-white);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .product-gallery.product-gallery-single:has(.product-gallery-intro h2) .product-gallery-media img {
+    object-fit: fill;
+  }
+}

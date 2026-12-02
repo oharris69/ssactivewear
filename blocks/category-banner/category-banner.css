@@ -1,0 +1,91 @@
+.category-banner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.category-banner .category-banner-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px 24px;
+  background-color: var(--color-grey-bg, #f2f2f2);
+}
+
+.category-banner .category-banner-title > :first-child {
+  margin-top: 0;
+}
+
+.category-banner .category-banner-title > :last-child {
+  margin-bottom: 0;
+}
+
+.category-banner .category-banner-promo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 240px;
+  overflow: hidden;
+}
+
+.category-banner .category-banner-promo-media {
+  position: absolute;
+  inset: 0;
+}
+
+.category-banner .category-banner-promo-media picture,
+.category-banner .category-banner-promo-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category-banner .category-banner-promo-content {
+  position: relative;
+  padding: 24px;
+}
+
+.category-banner .category-banner-promo-content > :first-child {
+  margin-top: 0;
+}
+
+.category-banner .category-banner-promo-content > :last-child {
+  margin-bottom: 0;
+}
+
+@media (width >= 900px) {
+  .category-banner {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .category-banner.no-promo {
+    grid-template-columns: 1fr;
+  }
+
+  .category-banner .category-banner-title {
+    padding: 48px;
+  }
+}
+
+/* S&S design: grey title panel with navy accent bar; promo tile with white overlay text and pill CTA */
+.category-banner .category-banner-title h2 {
+  margin: 0;
+  padding-left: 20px;
+  border-left: 4px solid var(--color-navy, #051c2c);
+  font-size: 30px;
+}
+
+.category-banner .category-banner-promo-content h3 {
+  color: var(--color-white, #fff);
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.category-banner .category-banner-promo-content a.button:any-link,
+.category-banner .category-banner-promo-content a:any-link {
+  border-color: var(--color-white, #fff);
+  background-color: var(--color-white, #fff);
+  color: var(--color-navy, #051c2c);
+}

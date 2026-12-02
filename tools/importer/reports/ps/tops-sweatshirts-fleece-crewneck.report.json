@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/tops-sweatshirts_fleece-crewneck",
+  "path": "ps/tops-sweatshirts-fleece-crewneck",
+  "timestamp": "2026-12-01T23:51:17.070Z",
+  "title": "Wholesale Crewneck Sweatshirts & Fleece - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "df5f85e48ef9"
+}

@@ -1,0 +1,55 @@
+{
+  "variantName": "product-listing",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "list + link + button + text + image",
+    "purpose": "product listing grid of product cards, with optional filter/intro content and a load-more action"
+  },
+  "contentPattern": {
+    "structure": "one row per product: [image (optional badge text)] [details: style number, price, brand, linked product name, swatch list, sizes]. Rows without an image become intro/filter content; rows containing only links become actions (e.g. Load More)."
+  },
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    },
+    {
+      "class": "alt-2",
+      "label": "Alt 2"
+    },
+    {
+      "class": "orange",
+      "label": "Orange"
+    },
+    {
+      "class": "alt-3",
+      "label": "Alt 3"
+    },
+    {
+      "class": "orange-2",
+      "label": "Orange 2"
+    }
+  ],
+  "memberVariantIds": [
+    "v_5701c8a9d477",
+    "v_5701c8a9d477-4",
+    "v_5701c8a9d477-1",
+    "v_5701c8a9d477-5",
+    "v_5701c8a9d477-7",
+    "v_5701c8a9d477-2",
+    "v_5701c8a9d477-8",
+    "v_5701c8a9d477-9",
+    "v_5701c8a9d477-10",
+    "v_5701c8a9d477-11",
+    "v_5701c8a9d477-12",
+    "v_5701c8a9d477-3",
+    "v_5701c8a9d477-6"
+  ],
+  "usage": "Category, brand and search listing pages.",
+  "reuseGuidance": "Use for grids of products. Option classes are carried from source variants and receive styling in the design pass."
+}

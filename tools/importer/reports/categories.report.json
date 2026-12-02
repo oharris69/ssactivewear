@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/categories",
+  "path": "categories",
+  "timestamp": "2026-12-01T23:59:36.431Z",
+  "title": "Categories",
+  "template": "directory-page",
+  "blocks": [
+    "category-directory",
+    "accordion-faq"
+  ],
+  "importScript": "f33aed253d16"
+}

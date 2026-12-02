@@ -1,0 +1,23 @@
+{
+  "variantName": "steps",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + list"
+  },
+  "contentPattern": {
+    "structure": "One row per step. Either two cells (title | body) or one cell whose first heading is the title and the rest (text, lists, links) the body. A leading \"1.\" in the title sets the number; otherwise steps are numbered in order",
+    "rows": "1 per step",
+    "cells": "1 or 2"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_a0a5ebc22636"
+  ],
+  "usage": "Numbered how-to or process instructions.",
+  "reuseGuidance": "Use for ordered procedures with rich step bodies. A plain numbered list in default content is enough for one-line steps."
+}

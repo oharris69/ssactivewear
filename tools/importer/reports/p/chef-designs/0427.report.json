@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/chef_designs/0427",
+  "path": "p/chef-designs/0427",
+  "timestamp": "2026-12-01T23:10:04.717Z",
+  "title": "Chef Designs 0427 - Black Knot Button Chef Coat",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

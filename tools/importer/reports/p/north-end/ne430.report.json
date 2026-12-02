@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/north_end/ne430",
+  "path": "p/north-end/ne430",
+  "timestamp": "2026-12-01T23:12:39.430Z",
+  "title": "North End NE430 - Men's Terrain Bonded Fleece Hooded Jacket",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

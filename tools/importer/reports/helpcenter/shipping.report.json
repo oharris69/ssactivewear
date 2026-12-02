@@ -1,0 +1,21 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/helpcenter/shipping",
+  "path": "helpcenter/shipping",
+  "timestamp": "2026-12-01T23:58:30.427Z",
+  "title": "Shipping Help | Transit Times & Tracking | S&S",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "columns-media",
+    "product-color-swatches",
+    "zip-lookup",
+    "cards-feature"
+  ],
+  "fragments": [
+    "fragments/sidebar-nav"
+  ],
+  "importScript": "f2d1bf62a729"
+}

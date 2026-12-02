@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/artisan_collection_by_reprime/rp664",
+  "path": "p/artisan-collection-by-reprime/rp664",
+  "timestamp": "2026-12-01T23:09:04.450Z",
+  "title": "Artisan Collection by Reprime RP664 - Unisex Ten Studded Front Short Sleeve Chef Coat",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

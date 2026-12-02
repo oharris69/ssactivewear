@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/badger/1215",
+  "path": "p/badger/1215",
+  "timestamp": "2026-12-01T23:09:19.950Z",
+  "title": "Badger 1215 - Men's Sport Athletic Fleece Joggers",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

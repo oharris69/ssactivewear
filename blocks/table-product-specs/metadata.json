@@ -1,0 +1,22 @@
+{
+  "variantName": "table-product-specs",
+  "baseBlock": "table",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading",
+    "purpose": "label/value rows, used for product spec sheets and numbered step lists"
+  },
+  "contentPattern": {
+    "structure": "each row: label (e.g. spec name or step number \"1.\") | value (text, or heading + text)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_5385b3f354fa"
+  ],
+  "usage": "Product detail spec tables and numbered process steps on business-solutions and help pages.",
+  "reuseGuidance": "Use for any two-column label/value list without a header row. Use table-comparison when a header row is needed."
+}

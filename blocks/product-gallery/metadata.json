@@ -1,0 +1,30 @@
+{
+  "variantName": "product-gallery",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + button",
+    "purpose": "product image gallery with main image, prev/next arrows and thumbnails"
+  },
+  "contentPattern": {
+    "structure": "one row per image: [image] [optional caption or link]. A row with only a link (e.g. product video) becomes a text thumbnail. Rows without image or link render as intro content."
+  },
+  "options": [
+    {
+      "class": "thumbnail-strip",
+      "label": "Thumbnail Strip"
+    }
+  ],
+  "memberVariantIds": [
+    "v_cf177052f592",
+    "v_26d908212a87",
+    "v_f0f6805358e3",
+    "v_225c222f4af5"
+  ],
+  "usage": "Product detail pages (main gallery); thumbnail-strip for the horizontal thumbnails-only strip, including a video link.",
+  "reuseGuidance": "Use for any set of images where one is shown at a time. Single-image galleries render without navigation."
+}

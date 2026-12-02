@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/badger/7925",
+  "path": "p/badger/7925",
+  "timestamp": "2026-12-01T23:09:30.926Z",
+  "title": "Badger 7925 - Women's On The Rise Outercore Warm-Up Jacket",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

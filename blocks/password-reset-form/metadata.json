@@ -1,0 +1,22 @@
+{
+  "variantName": "password-reset-form",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + text + link + table + field",
+    "purpose": "intro copy followed by a centered email form to request a password reset"
+  },
+  "contentPattern": {
+    "structure": "intro text rows; heading row (titles the form when directly before the first field); \"Email Address:\" field row; optional \"Captcha:\" row (dropped); submit row (\"Reset Password\", or a link whose URL becomes the form action)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_6785c2356ccc"
+  ],
+  "usage": "Help-center forgot-password page.",
+  "reuseGuidance": "Use for one-field request forms with intro copy. Use login-form when a password field and image panel are needed."
+}

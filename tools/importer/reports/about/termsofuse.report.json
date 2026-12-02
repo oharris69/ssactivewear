@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/about/termsofuse",
+  "path": "about/termsofuse",
+  "timestamp": "2026-12-01T23:58:07.939Z",
+  "title": "Terms Of Use",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav"
+  ],
+  "fragments": [
+    "fragments/sidebar-nav"
+  ],
+  "importScript": "f2d1bf62a729"
+}

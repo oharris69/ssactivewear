@@ -1,0 +1,22 @@
+{
+  "variantName": "category-banner",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + image + link",
+    "purpose": "Product-listing category header: title panel beside a promo photo tile with heading and CTA"
+  },
+  "contentPattern": {
+    "structure": "one row; cell 1 = category title (heading, optional text); cell 2 = promo picture + heading + link"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_36e3132eeeb1"
+  ],
+  "usage": "Top of product-listing category pages (/ps/*), above the product grid.",
+  "reuseGuidance": "Use for any category or listing page header that pairs a title with a promo tile. Omit cell 2 for a title-only banner."
+}

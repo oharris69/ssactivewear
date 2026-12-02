@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/headwear-workwear",
+  "path": "ps/headwear-workwear",
+  "timestamp": "2026-12-01T23:46:01.303Z",
+  "title": "Wholesale Workwear Hats - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "df5f85e48ef9"
+}

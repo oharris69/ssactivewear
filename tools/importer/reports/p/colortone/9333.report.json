@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/colortone/9333",
+  "path": "p/colortone/9333",
+  "timestamp": "2026-12-01T23:10:13.885Z",
+  "title": "Colortone 9333 - Tie-Dye Bandana",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs"
+  ],
+  "importScript": "0392be922a00"
+}

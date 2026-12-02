@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/artisan_collection_by_reprime/rp657",
+  "path": "p/artisan-collection-by-reprime/rp657",
+  "timestamp": "2026-12-01T23:09:02.320Z",
+  "title": "Artisan Collection by Reprime RP657 - Unisex Recycled Chef Coat",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

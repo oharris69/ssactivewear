@@ -1,0 +1,33 @@
+{
+  "variantName": "notice",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "",
+    "purpose": "callout: text-only notice, a list of image + link items, or an image beside a promo panel"
+  },
+  "contentPattern": {
+    "structure": "one row of text (optional :icon:) for a notice; one row \"image | heading + text + link\" for a split promo; several rows \"image | title + link\" for a list of items"
+  },
+  "options": [
+    {
+      "class": "dark",
+      "label": "Dark"
+    },
+    {
+      "class": "blue",
+      "label": "Blue"
+    }
+  ],
+  "memberVariantIds": [
+    "v_02643f10db99",
+    "v_948f3ea23f85",
+    "v_c9f9f7cd4c15"
+  ],
+  "usage": "Product-page brand restriction notices (default), lookbook/catalog cover lists (dark), homepage registration promo (blue).",
+  "reuseGuidance": "Add `dark` for the item list styling and `blue` for the coloured promo panel; plain notice otherwise."
+}

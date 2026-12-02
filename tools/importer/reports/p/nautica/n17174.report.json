@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/nautica/n17174",
+  "path": "p/nautica/n17174",
+  "timestamp": "2026-12-01T23:12:32.129Z",
+  "title": "Nautica N17174 - Unisex Windward Anorak Hooded Quarter-Zip Jacket",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs"
+  ],
+  "importScript": "0392be922a00"
+}

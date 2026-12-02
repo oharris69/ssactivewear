@@ -1,0 +1,54 @@
+{
+  "variantName": "cards-product",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + list",
+    "purpose": "Product tile grid: image with optional badges, style number link, price, brand, name, colour swatches and size range"
+  },
+  "contentPattern": {
+    "structure": "one row per product: image cell (picture + optional badge paragraphs like Sale/Closeout/New), body cell (style # link, price, brand, name, list of swatch colours as #hex or \"#hex / #hex\", size range)"
+  },
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    },
+    {
+      "class": "image-orange",
+      "label": "Image Orange"
+    },
+    {
+      "class": "image-blue",
+      "label": "Image Blue"
+    },
+    {
+      "class": "image-blue-orange",
+      "label": "Image Blue Orange"
+    },
+    {
+      "class": "image-red",
+      "label": "Image Red"
+    },
+    {
+      "class": "image-orange-red",
+      "label": "Image Orange Red"
+    }
+  ],
+  "memberVariantIds": [
+    "v_92c10788a7d5",
+    "v_d2045d38ca66",
+    "v_acb6efb7d548-1",
+    "v_acb6efb7d548",
+    "v_92c10788a7d5-1",
+    "v_2bcac7487db5",
+    "v_92c10788a7d5-2",
+    "v_d32f27c2fb55"
+  ],
+  "usage": "Related/similar product grids on product detail and listing pages",
+  "reuseGuidance": "Badge colour options (image-orange, image-blue, image-red, image-blue-orange, image-orange-red) only select badge colour sets; alt is for two-tone swatches with a \"+N\" overflow counter."
+}

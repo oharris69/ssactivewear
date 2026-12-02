@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/tri_dri/td042",
+  "path": "p/tri-dri/td042",
+  "timestamp": "2026-12-01T23:13:22.752Z",
+  "title": "TriDri TD042 - Women's Knot Back Venus Tank Top",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/outerwear-jackets-shirt_jacket",
+  "path": "ps/outerwear-jackets-shirt-jacket",
+  "timestamp": "2026-12-01T23:50:23.560Z",
+  "title": "Wholesale Shirt Jackets - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "df5f85e48ef9"
+}

@@ -1,0 +1,22 @@
+{
+  "variantName": "table-comparison",
+  "baseBlock": "table",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "table",
+    "purpose": "feature comparison data table with a header row and striped body rows"
+  },
+  "contentPattern": {
+    "structure": "first row: column headings; each further row: row label then one value per column (badges as emphasis or code)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_e8af67c14933"
+  ],
+  "usage": "Integration options comparison on the EDI marketing page.",
+  "reuseGuidance": "Use for multi-column comparisons with a header row. Use table-product-specs for label/value lists without a header."
+}

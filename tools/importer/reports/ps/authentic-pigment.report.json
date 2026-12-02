@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/authentic_pigment",
+  "path": "ps/authentic-pigment",
+  "timestamp": "2026-12-01T23:48:26.956Z",
+  "title": "Authentic Pigment | Wholesale Headwear - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "df5f85e48ef9"
+}

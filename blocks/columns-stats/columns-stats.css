@@ -1,0 +1,96 @@
+/* mobile base: text above a full-bleed navy stats panel, stats centred */
+.columns-stats > .columns-stats-row {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.columns-stats > .columns-stats-row + .columns-stats-row {
+  margin-top: 32px;
+}
+
+.columns-stats .columns-stats-row > div {
+  min-width: 0;
+}
+
+.columns-stats .columns-stats-text h2 {
+  margin: 0 0 16px;
+}
+
+.columns-stats .columns-stats-text p {
+  margin: 0 0 16px;
+}
+
+.columns-stats .columns-stats-text > :last-child,
+.columns-stats .columns-stats-text > .prosemirror-editor:last-child > * {
+  margin-bottom: 0;
+}
+
+.columns-stats .columns-stats-text strong {
+  font-weight: 600;
+}
+
+.columns-stats .columns-stats-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  /* bleed to the band edges (section padding is 28px on mobile) */
+  box-sizing: border-box;
+  margin-inline: -28px;
+  padding: 32px 0;
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.columns-stats .columns-stats-item p,
+.columns-stats .columns-stats-item h2,
+.columns-stats .columns-stats-item h3,
+.columns-stats .columns-stats-item h4 {
+  margin: 0;
+}
+
+main .columns-stats .columns-stats-item .columns-stats-value {
+  font-size: 30.99px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #89bde9;
+}
+
+.columns-stats .columns-stats-value strong {
+  font-weight: inherit;
+}
+
+main .columns-stats .columns-stats-item .columns-stats-label {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--color-white);
+}
+
+@media (width >= 900px) {
+  .columns-stats > .columns-stats-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 64px;
+    padding: 24px 0 20px;
+  }
+
+  .columns-stats .columns-stats-text {
+    flex: 1 1 0;
+  }
+
+  /* 4/12 of the band, flush with its right edge (section padding is 64px) */
+  .columns-stats .columns-stats-panel {
+    flex: 0 0 calc(31% + 64px);
+    justify-content: center;
+    margin-inline: 0 -64px;
+    padding: 64px 0 64px 32px;
+    text-align: start;
+  }
+
+  main .columns-stats .columns-stats-item .columns-stats-value {
+    font-size: 48px;
+  }
+}

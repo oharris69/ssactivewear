@@ -1,0 +1,104 @@
+.columns-comparison {
+  --columns-comparison-cols: 2;
+
+  display: flex;
+  flex-direction: column;
+  max-width: 1000px;
+  margin: 40px auto 0;
+  text-align: left;
+}
+
+.columns-comparison > .columns-comparison-row {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.columns-comparison .columns-comparison-cell {
+  padding: 24px 32px;
+  min-width: 0;
+}
+
+.columns-comparison .columns-comparison-has-marker {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-content: start;
+}
+
+.columns-comparison .columns-comparison-has-marker > :not(.columns-comparison-marker) {
+  grid-column: 2;
+}
+
+.columns-comparison .columns-comparison-marker {
+  grid-column: 1;
+  grid-row: 1 / span 10;
+  margin: 0;
+}
+
+.columns-comparison .columns-comparison-marker img {
+  display: block;
+  width: 20px;
+  height: auto;
+}
+
+.columns-comparison .columns-comparison-cell > :first-child {
+  margin-top: 0;
+}
+
+.columns-comparison .columns-comparison-cell > :last-child {
+  margin-bottom: 0;
+}
+
+@media (width >= 900px) {
+  .columns-comparison > .columns-comparison-row {
+    grid-template-columns: repeat(var(--columns-comparison-cols), 1fr);
+  }
+
+  .columns-comparison .columns-comparison-cell {
+    padding: 24px 48px;
+  }
+}
+
+/* source look: slate "alternative" column beside a raised white S&S column, left-aligned rows */
+.columns-comparison .columns-comparison-col-1 {
+  background-color: var(--color-slate);
+  color: var(--color-white);
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+}
+
+.columns-comparison .columns-comparison-col-2 {
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  border-bottom: 1px solid var(--color-grey-mid);
+}
+
+.columns-comparison :is(h3, p) {
+  color: inherit;
+  margin: 0 0 4px;
+}
+
+.columns-comparison p {
+  font-size: 14px;
+}
+
+.columns-comparison p strong {
+  font-size: 16px;
+}
+
+.columns-comparison .columns-comparison-header .columns-comparison-cell {
+  padding-top: 32px;
+}
+
+.columns-comparison .columns-comparison-header h3 {
+  font-size: 22px;
+}
+
+@media (width >= 900px) {
+  .columns-comparison > .columns-comparison-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .columns-comparison > .columns-comparison-row:last-child .columns-comparison-col-1 {
+    border-bottom: 0;
+  }
+}

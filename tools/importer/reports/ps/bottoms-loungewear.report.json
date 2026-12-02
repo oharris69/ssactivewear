@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/bottoms-loungewear",
+  "path": "ps/bottoms-loungewear",
+  "timestamp": "2026-12-01T23:48:44.821Z",
+  "title": "Wholesale Loungewear | Comfortable Styles for Everyday Wear - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "df5f85e48ef9"
+}

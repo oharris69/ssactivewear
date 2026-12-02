@@ -1,0 +1,129 @@
+.carousel-pagination {
+  position: relative;
+}
+
+.carousel-pagination .carousel-pagination-slides-container {
+  position: relative;
+}
+
+.carousel-pagination .carousel-pagination-slides {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel-pagination .carousel-pagination-slides::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-pagination .carousel-pagination-slide {
+  flex: 0 0 calc((100% - 24px) / 2);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.carousel-pagination .carousel-pagination-slide-image {
+  line-height: 0;
+}
+
+.carousel-pagination .carousel-pagination-slide-image img {
+  width: 100%;
+  height: auto;
+}
+
+.carousel-pagination .carousel-pagination-slide-content p {
+  margin: 0 0 4px;
+}
+
+.carousel-pagination .carousel-pagination-navigation-buttons {
+  position: absolute;
+  top: 25%;
+  left: 4px;
+  right: 4px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.carousel-pagination .carousel-pagination-navigation-buttons button {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.carousel-pagination .carousel-pagination-navigation-buttons button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 2px);
+  width: 8px;
+  height: 8px;
+  border: solid currentcolor;
+  border-width: 2px 0 0 2px;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.carousel-pagination .carousel-pagination-navigation-buttons button.slide-next::after {
+  left: calc(50% - 2px);
+  transform: translate(-50%, -50%) rotate(135deg);
+}
+
+.carousel-pagination nav {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.carousel-pagination .carousel-pagination-indicators {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 16px;
+  list-style: none;
+  border-radius: 999px;
+  line-height: 0;
+}
+
+.carousel-pagination .carousel-pagination-indicator button {
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0.5;
+}
+
+.carousel-pagination .carousel-pagination-indicator button[aria-current='true'] {
+  opacity: 1;
+}
+
+.carousel-pagination.carousel-pagination-single .carousel-pagination-navigation-buttons,
+.carousel-pagination.carousel-pagination-single nav {
+  display: none;
+}
+
+@media (width >= 600px) {
+  .carousel-pagination .carousel-pagination-slide {
+    flex-basis: calc((100% - 72px) / 4);
+  }
+}
+
+@media (width >= 900px) {
+  .carousel-pagination .carousel-pagination-slide {
+    flex-basis: calc((100% - 144px) / 7);
+  }
+}

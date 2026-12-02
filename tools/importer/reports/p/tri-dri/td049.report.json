@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/tri_dri/td049",
+  "path": "p/tri-dri/td049",
+  "timestamp": "2026-12-01T23:13:25.099Z",
+  "title": "TriDri TD049 - Women's Running Shorts",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

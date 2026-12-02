@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/team_365/tt11y",
+  "path": "p/team-365/tt11y",
+  "timestamp": "2026-12-01T23:13:18.456Z",
+  "title": "Team 365 TT11Y - Youth Zone Performance T-Shirt",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

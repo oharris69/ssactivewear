@@ -1,0 +1,22 @@
+{
+  "variantName": "carousel-testimonials",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + button + image",
+    "purpose": "Rotating customer quotes with a heading column and prev/next buttons"
+  },
+  "contentPattern": {
+    "structure": "optional first row with one cell (heading); then one row per testimonial: quote cell, logo picture cell, attribution cell (name, company, customer since)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_5d81dd005fb8"
+  ],
+  "usage": "Homepage \"What Our Customers Are Saying\"",
+  "reuseGuidance": "Use for one-at-a-time quotes; buttons appear only with two or more testimonials."
+}

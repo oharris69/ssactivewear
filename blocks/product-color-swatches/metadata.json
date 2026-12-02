@@ -1,0 +1,28 @@
+{
+  "variantName": "product-color-swatches",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "",
+    "purpose": "grid of colour swatches (chip + name), or a text/link grid such as brand downloads or an A-Z index"
+  },
+  "contentPattern": {
+    "structure": "one row per item: [swatch image or colour value (#hex/rgb)] [label, optionally linked]. Rows may hold only a label or link."
+  },
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    }
+  ],
+  "memberVariantIds": [
+    "v_9ccb7b8d62d7",
+    "v_94bee3b88e47"
+  ],
+  "usage": "Colour family pages and product detail colour pickers; alt for link-only grids (brand download buttons, alphabet index).",
+  "reuseGuidance": "Use for any repeating set of small labelled chips. Use the alt option when items have no swatch image."
+}

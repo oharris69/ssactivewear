@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/augusta_sportswear/6206",
+  "path": "p/augusta-sportswear/6206",
+  "timestamp": "2026-12-01T23:09:17.418Z",
+  "title": "Augusta Sportswear 6206 - Youth Six-Panel Cotton Twill Low-Profile Cap",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs"
+  ],
+  "importScript": "0392be922a00"
+}

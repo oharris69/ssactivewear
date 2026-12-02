@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/shaka_wear/shgmc",
+  "path": "p/shaka-wear/shgmc",
+  "timestamp": "2026-12-01T23:13:15.927Z",
+  "title": "Shaka Wear SHGMC - Unisex Max Heavy Garment-Dyed Crewneck Sweatshirt",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

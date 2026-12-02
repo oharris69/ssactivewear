@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/accessories-towels",
+  "path": "ps/accessories-towels",
+  "timestamp": "2026-12-01T23:48:02.996Z",
+  "title": "Wholesale Towels - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "df5f85e48ef9"
+}

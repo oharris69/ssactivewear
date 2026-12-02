@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/anetik",
+  "path": "ps/anetik",
+  "timestamp": "2026-12-01T23:48:17.329Z",
+  "title": "Anetik Wholesale Performance Apparel - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "accordion-faq"
+  ],
+  "importScript": "df5f85e48ef9"
+}

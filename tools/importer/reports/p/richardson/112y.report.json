@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/richardson/112y",
+  "path": "p/richardson/112y",
+  "timestamp": "2026-12-01T23:13:00.030Z",
+  "title": "Richardson 112Y Youth Trucker Snapback Cap | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

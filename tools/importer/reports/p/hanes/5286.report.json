@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/hanes/5286",
+  "path": "p/hanes/5286",
+  "timestamp": "2026-12-01T23:11:12.194Z",
+  "title": "Hanes 5286 Essential-T LS Tee | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

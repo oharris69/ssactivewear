@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/tops-wovens-fishingshirts",
+  "path": "ps/tops-wovens-fishingshirts",
+  "timestamp": "2026-12-01T23:51:48.679Z",
+  "title": "Wholesale Fishing Shirts - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "df5f85e48ef9"
+}

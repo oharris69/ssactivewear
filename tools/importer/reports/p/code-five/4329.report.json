@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/code_five/4329",
+  "path": "p/code-five/4329",
+  "timestamp": "2026-12-01T23:10:08.760Z",
+  "title": "Code Five 4329 - Infant Star Print Bodysuit",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

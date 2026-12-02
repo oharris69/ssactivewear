@@ -1,0 +1,74 @@
+/* S&S Activewear brand tokens, measured from https://www.ssactivewear.com/ (migration-work/brand.json) */
+:root {
+  /* palette */
+  --color-navy: #051c2c;
+  --color-poppy-red: #dc3205;
+  --color-matcha-green: #d4ec8e;
+  --color-slate: #4c5f71;
+  --color-cobalt: #003da5;
+  --color-sky-blue: #6cace4;
+  --color-grey-light: #ebebeb;
+  --color-grey-mid: #d3d3d3;
+  --color-grey-border: #b0b0b0;
+  --color-grey-text: #636363;
+  --color-white: #fff;
+
+  /* semantic colors */
+  --background-color: var(--color-white);
+  --light-color: var(--color-grey-light);
+  --dark-color: var(--color-slate);
+  --text-color: var(--color-navy);
+  --link-color: var(--color-navy);
+  --link-hover-color: var(--color-cobalt);
+
+  /* fonts */
+  --body-font-family: poppins, poppins-fallback, sans-serif;
+  --heading-font-family: poppins, poppins-fallback, sans-serif;
+
+  /* body sizes (mobile first) */
+  --body-font-size-m: 16px;
+  --body-font-size-s: 14px;
+  --body-font-size-xs: 12px;
+  --body-line-height: 1.5;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 36px;
+  --heading-font-size-xl: 28px;
+  --heading-font-size-l: 24px;
+  --heading-font-size-m: 20px;
+  --heading-font-size-s: 18px;
+  --heading-font-size-xs: 16px;
+  --heading-font-weight: 600;
+  --heading-line-height: 1.2;
+
+  /* layout */
+  --content-max-width: 1130px;
+  --page-max-width: 1320px;
+  --sidebar-width: 250px;
+  --section-gap: 40px;
+  --band-padding: 40px 28px;
+  --band-border-width: 12px;
+
+  /* buttons */
+  --button-radius: 40px;
+  --button-padding: 8px 20px;
+  --button-font-weight: 600;
+  --button-shadow: 0 1px 3px 0 rgb(16 24 40 / 10%), 0 1px 2px 0 rgb(16 24 40 / 4%);
+  --button-transition: color 0.2s cubic-bezier(0.4, 0, 1, 1), background-color 0.2s cubic-bezier(0.4, 0, 1, 1), border-color 0.2s cubic-bezier(0.4, 0, 1, 1);
+
+  /* nav height (header block manages its own height) */
+  --nav-height: 113px;
+}
+
+@media (width >= 900px) {
+  :root {
+    --heading-font-size-xxl: 42px;
+    --heading-font-size-xl: 36px;
+    --heading-font-size-l: 22px;
+    --heading-font-size-m: 18px;
+    --heading-font-size-s: 16px;
+    --heading-font-size-xs: 14px;
+    --section-gap: 64px;
+    --band-padding: 64px;
+  }
+}

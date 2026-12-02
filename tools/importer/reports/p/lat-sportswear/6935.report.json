@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/lat_sportswear/6935",
+  "path": "p/lat-sportswear/6935",
+  "timestamp": "2026-12-01T23:12:10.334Z",
+  "title": "Live & Tell by LAT 6935 - Unisex Vintage Wash Crewneck Sweatshirt",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

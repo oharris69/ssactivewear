@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/47_brand",
+  "path": "ps/47-brand",
+  "timestamp": "2026-12-01T23:47:33.312Z",
+  "title": "’47 Brand Wholesale | Premium Headwear - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "accordion-faq"
+  ],
+  "importScript": "df5f85e48ef9"
+}

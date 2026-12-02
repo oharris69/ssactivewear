@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/artisan_collection_by_reprime/rp131",
+  "path": "p/artisan-collection-by-reprime/rp131",
+  "timestamp": "2026-12-01T23:09:00.116Z",
+  "title": "Artisan Collection by Reprime RP131 - Calibre Heavy Cotton Canvas Waist Apron",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

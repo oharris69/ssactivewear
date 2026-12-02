@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/core365/ce520w",
+  "path": "p/core365/ce520w",
+  "timestamp": "2026-12-01T23:10:43.589Z",
+  "title": "CORE365 CE520W - Women's Ultra UVP® Shoreline Short Sleeve Staff Shirt",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

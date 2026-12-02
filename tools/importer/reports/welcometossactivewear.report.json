@@ -1,0 +1,22 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/welcometossactivewear",
+  "path": "welcometossactivewear",
+  "timestamp": "2026-12-01T23:58:47.716Z",
+  "title": "Welcome | Get Started Wholesale | S&S",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "cards-feature",
+    "cards-feature",
+    "stats",
+    "accordion-faq",
+    "cards-logos"
+  ],
+  "fragments": [
+    "fragments/sidebar-nav"
+  ],
+  "importScript": "f2d1bf62a729"
+}

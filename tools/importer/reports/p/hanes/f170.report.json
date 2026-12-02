@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/hanes/f170",
+  "path": "p/hanes/f170",
+  "timestamp": "2026-12-01T23:11:18.753Z",
+  "title": "Hanes F170 Unisex Ultimate Cotton® Hooded Sweatshirt | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

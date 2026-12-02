@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/yp_classics/1501p",
+  "path": "p/yp-classics/1501p",
+  "timestamp": "2026-12-01T23:13:30.422Z",
+  "title": "YP Classics 1501P Pom-Pom Cuffed Knit Beanie | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

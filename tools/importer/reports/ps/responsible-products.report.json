@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/responsible_products",
+  "path": "ps/responsible-products",
+  "timestamp": "2026-12-01T23:55:04.577Z",
+  "title": "Wholesale Responsible Apparel & Certified Products - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "76b4d516a9c9"
+}

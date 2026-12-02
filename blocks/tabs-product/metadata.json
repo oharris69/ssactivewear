@@ -1,0 +1,48 @@
+{
+  "variantName": "tabs-product",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + list + link",
+    "purpose": "tabbed panels for product description, specifications and similar content"
+  },
+  "contentPattern": {
+    "structure": "one row per tab: [tab label] [panel content]. A single-cell row uses its first heading as the label. A panel containing only a /fragments/ link is filled from that fragment."
+  },
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    },
+    {
+      "class": "blue",
+      "label": "Blue"
+    },
+    {
+      "class": "alt-2",
+      "label": "Alt 2"
+    },
+    {
+      "class": "shadow",
+      "label": "Shadow"
+    },
+    {
+      "class": "red",
+      "label": "Red"
+    }
+  ],
+  "memberVariantIds": [
+    "v_c9bbbad5ae1c",
+    "v_253733fe10e4",
+    "v_9acbe0805767",
+    "v_0f2a231cc2d6",
+    "v_3768f30e6824",
+    "v_d5bafcd7eaf7"
+  ],
+  "usage": "Product detail pages (description, specs table) and content pages with tabbed sections.",
+  "reuseGuidance": "Use for switchable panels. Put complex content (other blocks) in a fragment and link it from the panel cell."
+}

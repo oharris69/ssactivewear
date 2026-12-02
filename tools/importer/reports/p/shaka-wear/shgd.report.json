@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/shaka_wear/shgd",
+  "path": "p/shaka-wear/shgd",
+  "timestamp": "2026-12-01T23:13:13.820Z",
+  "title": "Shaka Wear SHGD | Wholesale | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

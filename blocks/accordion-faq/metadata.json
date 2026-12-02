@@ -1,0 +1,28 @@
+{
+  "variantName": "accordion-faq",
+  "baseBlock": "accordion",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading",
+    "purpose": "FAQ / resource list of expandable questions with an optional heading column beside it"
+  },
+  "contentPattern": {
+    "structure": "optional first row with one cell (heading + intro text); then one row per item: cell 1 = question label (may include inline badges as code), cell 2 = answer"
+  },
+  "options": [
+    {
+      "class": "red-light",
+      "label": "Red Light"
+    }
+  ],
+  "memberVariantIds": [
+    "v_eabee5f94a11",
+    "v_be86d96a07af"
+  ],
+  "usage": "FAQ sections on about/sustainability pages; developer resources list (red-light)",
+  "reuseGuidance": "Use for any expandable Q/A list. Use red-light when labels carry inline badges such as \"Recommended\" or \"Legacy\"."
+}

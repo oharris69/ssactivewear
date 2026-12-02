@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/bulwark/ced2",
+  "path": "p/bulwark/ced2",
+  "timestamp": "2026-12-01T23:09:42.984Z",
+  "title": "Bulwark CED2 - Men's Flame Resistant Coverall",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

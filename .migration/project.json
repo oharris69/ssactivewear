@@ -1,0 +1,12 @@
+{
+  "type": "da",
+  "sites": {
+    "ssactivewear": {
+      "previewOrg": "oharris69",
+      "previewSite": "ssactivewear",
+      "contentHostUrl": "https://content.da.live/oharris69/ssactivewear/",
+      "botProtected": true,
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json"
+    }
+  }
+}

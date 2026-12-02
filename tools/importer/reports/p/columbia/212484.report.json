@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/columbia/212484",
+  "path": "p/columbia/212484",
+  "timestamp": "2026-12-01T23:10:22.988Z",
+  "title": "Columbia 212484 - Men's PFG Slack Tide™ Camp Shirt",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "notice",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

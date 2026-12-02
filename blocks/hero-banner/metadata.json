@@ -1,0 +1,28 @@
+{
+  "variantName": "hero-banner",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "image + heading + link",
+    "purpose": "Full-width photo hero with headline, supporting text and CTA overlaid on the image"
+  },
+  "contentPattern": {
+    "structure": "one row with a background picture and the content (heading, text, link) in one or two cells; or a picture row followed by a content row"
+  },
+  "options": [
+    {
+      "class": "centered",
+      "label": "Centered"
+    }
+  ],
+  "memberVariantIds": [
+    "v_71c48435f2f0",
+    "v_a1b8b8409f0a"
+  ],
+  "usage": "Homepage opening hero; Help Center contact-us banner (centered).",
+  "reuseGuidance": "Use for page-opening photo heroes. Add the centered option for centred, shorter banners."
+}

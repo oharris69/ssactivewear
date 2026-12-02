@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/outerwear-jackets",
+  "path": "ps/outerwear-jackets",
+  "timestamp": "2026-12-01T23:50:17.183Z",
+  "title": "Wholesale Jackets | Lightweight, Insulated & Performance Styles - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "accordion-faq"
+  ],
+  "importScript": "df5f85e48ef9"
+}

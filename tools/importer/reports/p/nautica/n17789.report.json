@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/nautica/n17789",
+  "path": "p/nautica/n17789",
+  "timestamp": "2026-12-01T23:12:34.881Z",
+  "title": "Nautica N17789 - Men's Wavestorm Hooded Soft Shell Jacket",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

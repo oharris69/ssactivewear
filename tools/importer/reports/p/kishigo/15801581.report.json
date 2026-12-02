@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/kishigo/15801581",
+  "path": "p/kishigo/15801581",
+  "timestamp": "2026-12-01T23:17:44.895Z",
+  "title": "Kishigo 1580-1581 - Unisex 6 Pocket Contrast Class 2 Vest",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "ae56e790950d"
+}

@@ -1,0 +1,22 @@
+{
+  "variantName": "zip-lookup",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "field + link",
+    "purpose": "inline zip-code field with a Go button for shipping lookup"
+  },
+  "contentPattern": {
+    "structure": "one row: \"Enter Zip Code:\" | \"Go\" (a link in the second cell becomes the GET form action; the zip is sent as `zip`)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_fb6c8602c954"
+  ],
+  "usage": "Help-center shipping page.",
+  "reuseGuidance": "Use for any single inline lookup field with a button."
+}

@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/new",
+  "path": "ps/new",
+  "timestamp": "2026-12-01T23:46:04.080Z",
+  "title": "New Wholesale Apparel & Accessories - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "df5f85e48ef9"
+}

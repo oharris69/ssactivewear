@@ -1,0 +1,22 @@
+{
+  "variantName": "category-directory",
+  "baseBlock": "custom",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "list + link + heading",
+    "purpose": "All-categories index: jump strip of category anchors and one panel of subcategory link columns per category"
+  },
+  "contentPattern": {
+    "structure": "one row per category; cell 1 = icon (optional) + category heading; cells 2+ = link columns (lists of links, optional sub-headings). A single-cell row without a heading becomes intro text"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_7b183b73019a-1"
+  ],
+  "usage": "The /categories directory page.",
+  "reuseGuidance": "Use for large link directories grouped by category; the jump strip and Back to top links are generated automatically when there are 2+ panels."
+}

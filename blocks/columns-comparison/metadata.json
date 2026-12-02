@@ -1,0 +1,23 @@
+{
+  "variantName": "columns-comparison",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + icon"
+  },
+  "contentPattern": {
+    "structure": "Optional header row: one heading per column (e.g. \"The Alternative\" | \"S&S\"). Then one row per comparison line: one cell per side, each with an optional leading icon, a bold title and a short description",
+    "rows": "header row + N comparison rows",
+    "cells": "2 per row"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_31bc7464e464"
+  ],
+  "usage": "Contrast a competitor or status-quo approach against the S&S offering, line by line.",
+  "reuseGuidance": "Use for two-sided \"them vs. us\" comparisons. For tabular data with many columns use a table; for unrelated side-by-side content use columns."
+}

@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/youth-bottoms",
+  "path": "ps/youth-bottoms",
+  "timestamp": "2026-12-01T23:51:55.091Z",
+  "title": "Wholesale Youth Bottoms - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "df5f85e48ef9"
+}

@@ -1,0 +1,29 @@
+{
+  "variantName": "embed-iframe",
+  "baseBlock": "embed",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "video",
+    "purpose": "Embeds third-party iframes: YouTube/Vimeo videos, Google Maps, or any external page (e.g. help-center or events widgets)"
+  },
+  "contentPattern": {
+    "structure": "one row per embed; a link to the URL to embed (required), optional poster picture (click to load), optional size cell (\"16:9\" ratio or a height like \"1200px\"), other text becomes a caption. 2+ rows render as a grid"
+  },
+  "options": [
+    {
+      "class": "light",
+      "label": "Light"
+    }
+  ],
+  "memberVariantIds": [
+    "v_5236f47fa6d6",
+    "v_547fa5bcf6a0",
+    "v_ae0596d4784d"
+  ],
+  "usage": "Careers and tradeshows pages (external widgets), Ninja Transfers videos, Contact Us locations map (light).",
+  "reuseGuidance": "Use for any iframe embed. Add a size cell for tall external pages; default heights are 16:9 for video, 3:2 for maps and 800px for pages."
+}

@@ -1,0 +1,22 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/helpcenter/inventoryreservations",
+  "path": "helpcenter/inventoryreservations",
+  "timestamp": "2026-12-01T23:58:26.154Z",
+  "title": "Inventory Reservations",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "product-gallery",
+    "table-product-specs",
+    "table-product-specs",
+    "accordion-faq",
+    "steps"
+  ],
+  "fragments": [
+    "fragments/sidebar-nav"
+  ],
+  "importScript": "f2d1bf62a729"
+}

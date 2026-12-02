@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/anetik/wsbrzh0",
+  "path": "p/anetik/wsbrzh0",
+  "timestamp": "2026-12-01T23:08:53.346Z",
+  "title": "ANETIK WSBRZH0 - Women's Breeze Tech Hooded Long Sleeve T-Shirt",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

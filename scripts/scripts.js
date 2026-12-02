@@ -10,6 +10,9 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  readBlockConfig,
+  toCamelCase,
+  toClassName,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -143,6 +146,46 @@ function decorateButtons(main) {
 }
 
 /**
+ * Applies Section Metadata blocks to their section (style classes and data attributes),
+ * then removes them. The vendored aem.js decorateSections does not handle them.
+ * @param {Element} main The main element
+ */
+function decorateSectionMetadata(main) {
+  main.querySelectorAll(':scope > div.section div.section-metadata').forEach((sectionMeta) => {
+    const section = sectionMeta.closest('.section');
+    const meta = readBlockConfig(sectionMeta);
+    Object.keys(meta).forEach((key) => {
+      if (key === 'style') {
+        meta.style.split(',').filter((style) => style).map((style) => toClassName(style.trim()))
+          .forEach((style) => section.classList.add(style));
+      } else {
+        section.dataset[toCamelCase(key)] = meta[key];
+      }
+    });
+    const wrapper = sectionMeta.parentElement;
+    sectionMeta.remove();
+    if (wrapper && wrapper !== section && !wrapper.children.length) wrapper.remove();
+  });
+}
+
+/**
+ * Marks default content made of exactly a lone photo followed by the page h1 (careers-style
+ * page title), so CSS can style it without sibling selectors (which break in the editor).
+ * @param {Element} main The main element
+ */
+function decorateHeroTitles(main) {
+  main.querySelectorAll(':scope > .section > .default-content-wrapper').forEach((wrapper) => {
+    const [image, title, ...rest] = wrapper.children;
+    if (rest.length || image?.tagName !== 'P' || title?.tagName !== 'H1') return;
+    const onlyPicture = image.children.length === 1 && image.firstElementChild.tagName === 'PICTURE'
+      && !image.textContent.trim();
+    if (!onlyPicture) return;
+    wrapper.classList.add('hero-title');
+    image.classList.add('hero-title-image');
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -151,6 +194,8 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateSectionMetadata(main);
+  decorateHeroTitles(main);
   decorateBlocks(main);
   decorateButtons(main);
 }

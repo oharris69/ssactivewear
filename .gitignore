@@ -11,3 +11,9 @@ helix-importer-ui
 # Ensure these files are tracked
 !CLAUDE.md
 !AGENTS.md
+
+# import working data (not served, not committed)
+tools/importer/bd-snapshots/
+migration-work/
+migration-work/navigation-validation/
+migration-work/footer-validation/

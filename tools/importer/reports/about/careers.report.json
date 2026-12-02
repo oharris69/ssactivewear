@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/about/careers",
+  "path": "about/careers",
+  "timestamp": "2026-12-01T23:59:04.402Z",
+  "title": "Careers | Warehouse & Corporate Jobs | S&S",
+  "template": "sidebar-hero-text",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "embed-iframe"
+  ],
+  "fragments": [
+    "fragments/sidebar-nav"
+  ],
+  "importScript": "be3aab220632"
+}

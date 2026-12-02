@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/american_apparel",
+  "path": "ps/american-apparel",
+  "timestamp": "2026-12-01T23:48:14.561Z",
+  "title": "American Apparel Wholesale Apparel | Premium Basics - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "accordion-faq"
+  ],
+  "importScript": "df5f85e48ef9"
+}

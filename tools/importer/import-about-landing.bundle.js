@@ -1,0 +1,3007 @@
+/* eslint-disable */
+var CustomImportScript = (() => {
+  var __defProp = Object.defineProperty;
+  var __defProps = Object.defineProperties;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __propIsEnum = Object.prototype.propertyIsEnumerable;
+  var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __spreadValues = (a, b) => {
+    for (var prop in b || (b = {}))
+      if (__hasOwnProp.call(b, prop))
+        __defNormalProp(a, prop, b[prop]);
+    if (__getOwnPropSymbols)
+      for (var prop of __getOwnPropSymbols(b)) {
+        if (__propIsEnum.call(b, prop))
+          __defNormalProp(a, prop, b[prop]);
+      }
+    return a;
+  };
+  var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // tools/importer/import-about-landing.js
+  var import_about_landing_exports = {};
+  __export(import_about_landing_exports, {
+    default: () => import_about_landing_default
+  });
+
+  // tools/importer/parsers/dropdown-nav.js
+  function parse(element, { document }) {
+    const labelEl = element.querySelector(":scope > label, label.label_plus, label") || element.querySelector("h1, h2, h3, h4, h5, h6, strong");
+    const labelText = labelEl ? labelEl.textContent.replace(/\s+/g, " ").trim() : "";
+    const labelCell = document.createElement("p");
+    labelCell.textContent = labelText || "Menu";
+    let list = element.querySelector("article ul, article ol, ul, ol");
+    if (list) {
+      list = list.cloneNode(true);
+    } else {
+      list = document.createElement("ul");
+      element.querySelectorAll("a[href]").forEach((a) => {
+        const li = document.createElement("li");
+        li.append(a.cloneNode(true));
+        list.append(li);
+      });
+    }
+    const listed = new Set([...list.querySelectorAll("a[href]")].map((a) => a.getAttribute("href") + a.textContent.trim()));
+    element.querySelectorAll("a[href]").forEach((a) => {
+      const key = a.getAttribute("href") + a.textContent.trim();
+      if (!listed.has(key) && !a.closest("ul, ol")) {
+        const li = document.createElement("li");
+        li.append(a.cloneNode(true));
+        list.append(li);
+        listed.add(key);
+      }
+    });
+    const cells = [];
+    if (list.querySelector("a[href]") || list.textContent.trim()) {
+      cells.push([labelCell, list]);
+    } else {
+      cells.push([labelCell, ""]);
+    }
+    const block = WebImporter.Blocks.createBlock(document, { name: "dropdown-nav", cells });
+    element.replaceWith(block);
+  }
+
+  // tools/importer/parsers/hero-banner.js
+  var VARIANTS = [
+    ["/helpcenter/contact-us", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_bg-help-img.rm_border-top.rm_border-12.rm_border-sky-blue.rm_d-flex-column.rm_align-items-center.rm_justify-content-center", "centered"]
+  ];
+  var SKIP_TAGS = /* @__PURE__ */ new Set(["SCRIPT", "STYLE", "NOSCRIPT", "SVG", "INPUT", "TEMPLATE", "LINK", "META"]);
+  var INLINE_TAGS = /* @__PURE__ */ new Set(["A", "SPAN", "STRONG", "B", "EM", "I", "U", "BR", "SUP", "SUB", "SMALL", "CODE", "MARK", "ABBR", "LABEL", "S", "DEL", "INS", "TIME", "FONT"]);
+  var KEEP_BLOCK_TAGS = /* @__PURE__ */ new Set(["P", "UL", "OL", "TABLE", "BLOCKQUOTE", "PRE", "HR"]);
+  function imgSrc(img) {
+    return img.getAttribute("data-src") || img.getAttribute("src") || "";
+  }
+  function makeImg(document, src, alt) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = alt || "";
+    return img;
+  }
+  function trimEdges(el) {
+    el.normalize();
+    const texts = [];
+    const walk = (n) => n.childNodes.forEach((c) => {
+      if (c.nodeType === 3) texts.push(c);
+      else if (c.nodeType === 1) walk(c);
+    });
+    walk(el);
+    if (!texts.length) return;
+    texts.forEach((t) => {
+      t.textContent = t.textContent.replace(/\s+/g, " ");
+    });
+    texts[0].textContent = texts[0].textContent.replace(/^\s+/, "");
+    for (let i = texts.length - 1; i >= 0; i -= 1) {
+      texts[i].textContent = texts[i].textContent.replace(/\s+$/, "");
+      if (texts[i].textContent) break;
+    }
+  }
+  function cleanClone(node) {
+    const clone = node.cloneNode(true);
+    clone.querySelectorAll && clone.querySelectorAll("svg, script, style, noscript, input, template").forEach((n) => n.remove());
+    const imgs = clone.tagName === "IMG" ? [clone] : [...clone.querySelectorAll ? clone.querySelectorAll("img") : []];
+    imgs.forEach((img) => {
+      const src = imgSrc(img);
+      if (src) img.setAttribute("src", src);
+      img.removeAttribute("srcset");
+      img.removeAttribute("data-src");
+    });
+    const all = clone.querySelectorAll ? [clone, ...clone.querySelectorAll("*")] : [];
+    all.forEach((n) => {
+      ["class", "style", "id", "tabindex", "aria-labelledby", "data-option-value"].forEach((a) => n.removeAttribute && n.removeAttribute(a));
+    });
+    all.filter((n) => n.tagName === "A").forEach(trimEdges);
+    return clone;
+  }
+  function headingLevel(el) {
+    const m = /^H([1-6])$/.exec(el.tagName);
+    if (m) return +m[1];
+    const c = [...el.classList || []].find((k) => /^rm_h[1-6]$/.test(k));
+    return c ? +c.slice(-1) : 0;
+  }
+  function bgImage(el, document) {
+    const style = el.getAttribute && el.getAttribute("style");
+    const m = style && /background(?:-image)?\s*:[^;]*url\(\s*['"]?([^'")]+)['"]?\s*\)/i.exec(style);
+    return m ? makeImg(document, m[1], "") : null;
+  }
+  function isInlineOnly(node) {
+    return [...node.childNodes].every((c) => {
+      if (c.nodeType === 3 || c.nodeType === 8) return true;
+      if (c.nodeType !== 1) return true;
+      if (SKIP_TAGS.has(c.tagName.toUpperCase())) return true;
+      if (c.tagName === "IMG" || c.tagName === "PICTURE") return false;
+      if (!INLINE_TAGS.has(c.tagName)) return false;
+      if (headingLevel(c)) return false;
+      return isInlineOnly(c);
+    });
+  }
+  function toContent(root, document, out = []) {
+    let inline = [];
+    const flush = () => {
+      if (!inline.length) return;
+      const p = document.createElement("p");
+      inline.forEach((n) => p.append(n.nodeType === 1 ? cleanClone(n) : n.cloneNode(true)));
+      if (p.textContent.trim() || p.querySelector("img")) {
+        trimEdges(p);
+        out.push(p);
+      }
+      inline = [];
+    };
+    [...root.childNodes].forEach((node) => {
+      if (node.nodeType === 3) {
+        if (node.textContent.trim()) inline.push(node);
+        else if (inline.length) inline.push(node);
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      const tag = node.tagName.toUpperCase();
+      if (SKIP_TAGS.has(tag)) return;
+      const level = headingLevel(node);
+      if (level) {
+        flush();
+        if (!node.textContent.trim()) return;
+        if (/^H[1-6]$/.test(tag) || isInlineOnly(node)) {
+          const h = document.createElement(`h${level}`);
+          [...cleanClone(node).childNodes].forEach((c) => h.append(c));
+          out.push(h);
+        } else {
+          toContent(node, document, out);
+        }
+        return;
+      }
+      if (tag === "IMG") {
+        flush();
+        const src = imgSrc(node);
+        if (src) out.push(makeImg(document, src, node.getAttribute("alt")));
+        return;
+      }
+      if (tag === "PICTURE") {
+        flush();
+        const img = node.querySelector("img");
+        if (img && imgSrc(img)) out.push(makeImg(document, imgSrc(img), img.getAttribute("alt")));
+        return;
+      }
+      if (tag === "IFRAME") {
+        flush();
+        const src = node.getAttribute("src") || node.getAttribute("data-src");
+        if (src) {
+          const p = document.createElement("p");
+          const a = document.createElement("a");
+          a.href = src;
+          a.textContent = src;
+          p.append(a);
+          out.push(p);
+        }
+        return;
+      }
+      if (tag === "BUTTON") {
+        flush();
+        const t = node.textContent.replace(/\s+/g, " ").trim();
+        if (t) {
+          const p = document.createElement("p");
+          p.textContent = t;
+          out.push(p);
+        }
+        return;
+      }
+      if (tag === "SELECT") {
+        flush();
+        const opts = [...node.querySelectorAll("option")].map((o) => o.textContent.trim()).filter(Boolean);
+        if (opts.length) {
+          const ul = document.createElement("ul");
+          opts.forEach((t) => {
+            const li = document.createElement("li");
+            li.textContent = t;
+            ul.append(li);
+          });
+          out.push(ul);
+        }
+        return;
+      }
+      if (KEEP_BLOCK_TAGS.has(tag)) {
+        flush();
+        if (tag === "HR") return;
+        if (tag === "P" && !isInlineOnly(node)) {
+          toContent(node, document, out);
+          return;
+        }
+        if (node.textContent.trim() || node.querySelector("img")) out.push(cleanClone(node));
+        return;
+      }
+      if (INLINE_TAGS.has(tag) && isInlineOnly(node)) {
+        if (tag === "A" && inline.some((n) => n.nodeType === 1 && n.tagName === "A") && !inline.some((n) => n.nodeType === 3 && n.textContent.trim())) {
+          flush();
+        }
+        if (node.textContent.trim() || tag === "BR" && inline.length) inline.push(node);
+        return;
+      }
+      if (tag === "A") {
+        flush();
+        const href = node.getAttribute("href");
+        const inner = toContent(node, document, []);
+        const imgs = inner.filter((n) => n.tagName === "IMG");
+        inner.forEach((n) => {
+          if (n.tagName === "IMG" || !href || n.querySelector("a")) {
+            out.push(n);
+            return;
+          }
+          const a = document.createElement("a");
+          a.href = href;
+          [...n.childNodes].forEach((c) => a.append(c));
+          n.append(a);
+          out.push(n);
+        });
+        if (!inner.length && href) {
+          const p = document.createElement("p");
+          const a = document.createElement("a");
+          a.href = href;
+          a.textContent = node.getAttribute("title") || node.getAttribute("aria-label") || href;
+          p.append(a);
+          out.push(p);
+        }
+        return;
+      }
+      const bg = bgImage(node, document);
+      if (isInlineOnly(node)) {
+        flush();
+        if (bg) out.push(bg);
+        if (node.textContent.trim()) toContent(node, document, out);
+        return;
+      }
+      flush();
+      if (bg) out.push(bg);
+      toContent(node, document, out);
+    });
+    flush();
+    return out;
+  }
+  function pagePath(document, params) {
+    const cands = [
+      params && params.originalURL,
+      document.querySelector && document.querySelector('link[rel="canonical"]') && document.querySelector('link[rel="canonical"]').getAttribute("href"),
+      document.querySelector && document.querySelector('meta[property="og:url"]') && document.querySelector('meta[property="og:url"]').getAttribute("content"),
+      document.location && document.location.href
+    ];
+    const hit = cands.find((c) => c && /^https?:\/\//.test(c) && !/localhost|127\.0\.0\.1/.test(c));
+    if (!hit) return "";
+    try {
+      return new URL(hit).pathname.replace(/\/+$/, "").toLowerCase();
+    } catch (e) {
+      return "";
+    }
+  }
+  function resolveVariant(element, document, params, map, fallback = null) {
+    const path = pagePath(document, params);
+    let best = fallback;
+    let bestScore = 0;
+    map.forEach(([p, sel, v]) => {
+      if (path && p !== path) return;
+      let nodes = [];
+      try {
+        nodes = [...document.querySelectorAll(sel)];
+      } catch (e) {
+        return;
+      }
+      nodes.forEach((n) => {
+        let score = 0;
+        if (n === element) score = 3;
+        else if (element.contains(n)) score = 2;
+        else if (path && n.contains(element)) score = 1;
+        if (score > bestScore) {
+          best = v;
+          bestScore = score;
+        }
+      });
+    });
+    return best;
+  }
+  function blockName(base, variant) {
+    return variant ? `${base} (${variant})` : base;
+  }
+  function parse2(element, { document, params }) {
+    const content = toContent(element, document, []);
+    let img = content.find((n) => n.tagName === "IMG");
+    if (!img) img = bgImage(element, document) || [...element.querySelectorAll('[style*="background"]')].map((n) => bgImage(n, document)).find(Boolean) || null;
+    const body = content.filter((n) => n !== img);
+    const cells = img ? [[img], [body.length ? body : ""]] : [[body.length ? body : ""]];
+    const helpLook = element.matches(".rm_bg-help-img") || !!element.querySelector(".rm_bg-help-img");
+    const variant = resolveVariant(element, document, params, VARIANTS, helpLook ? "centered" : null);
+    const block = WebImporter.Blocks.createBlock(document, { name: blockName("hero-banner", variant), cells });
+    element.replaceWith(block);
+  }
+
+  // tools/importer/parsers/columns-media.js
+  var VARIANTS2 = [
+    ["/about/business-solutions/fast", "#schedule-demo", null],
+    ["/about/business-solutions/zero-touch", "#talk-specialist", null],
+    ["/marketing/edi", "#talk-specialist", null],
+    ["/about/business-solutions/zero-touch", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_d-flex.rm_flex-column.rm_flex-lg-row.rm_gap-11", "dark"],
+    ["/embellishmentsolutions", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_bg-quaternary.rm_pt-10.rm_pb-9.rm_px-7.rm_p-lg-12.rm_border-top.rm_border-12.rm_border-matcha-green > div > div.rm_row.rm_gx-lg-9.rm_gy-9.rm_gy-lg-0.rm_align-items-stretch", "image"],
+    ["/about/sustainability/corporate-responsibility", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-10.rm_text-primary > div:nth-child(7)", "image-left"],
+    ["/about/business-solutions/fast", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div:nth-child(8) > div > div", "image"],
+    ["/about/business-solutions/fast", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_d-flex.rm_flex-column.rm_flex-lg-row.rm_gap-11", "dark"],
+    ["/helpcenter", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div:nth-child(3) > div > div.rm_grid.rm_gap-8.rm_align-items-center", "grey"],
+    ["/helpcenter/shipping", "#ship_cov > div:nth-child(2) > div > div.rm_grid.rm_gap-8.rm_align-items-center", "dark-2"]
+  ];
+  var SKIP_TAGS2 = /* @__PURE__ */ new Set(["SCRIPT", "STYLE", "NOSCRIPT", "SVG", "INPUT", "TEMPLATE", "LINK", "META"]);
+  var INLINE_TAGS2 = /* @__PURE__ */ new Set(["A", "SPAN", "STRONG", "B", "EM", "I", "U", "BR", "SUP", "SUB", "SMALL", "CODE", "MARK", "ABBR", "LABEL", "S", "DEL", "INS", "TIME", "FONT"]);
+  var KEEP_BLOCK_TAGS2 = /* @__PURE__ */ new Set(["P", "UL", "OL", "TABLE", "BLOCKQUOTE", "PRE", "HR"]);
+  function imgSrc2(img) {
+    return img.getAttribute("data-src") || img.getAttribute("src") || "";
+  }
+  function makeImg2(document, src, alt) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = alt || "";
+    return img;
+  }
+  function trimEdges2(el) {
+    el.normalize();
+    const texts = [];
+    const walk = (n) => n.childNodes.forEach((c) => {
+      if (c.nodeType === 3) texts.push(c);
+      else if (c.nodeType === 1) walk(c);
+    });
+    walk(el);
+    if (!texts.length) return;
+    texts.forEach((t) => {
+      t.textContent = t.textContent.replace(/\s+/g, " ");
+    });
+    texts[0].textContent = texts[0].textContent.replace(/^\s+/, "");
+    for (let i = texts.length - 1; i >= 0; i -= 1) {
+      texts[i].textContent = texts[i].textContent.replace(/\s+$/, "");
+      if (texts[i].textContent) break;
+    }
+  }
+  function cleanClone2(node) {
+    const clone = node.cloneNode(true);
+    clone.querySelectorAll && clone.querySelectorAll("svg, script, style, noscript, input, template").forEach((n) => n.remove());
+    const imgs = clone.tagName === "IMG" ? [clone] : [...clone.querySelectorAll ? clone.querySelectorAll("img") : []];
+    imgs.forEach((img) => {
+      const src = imgSrc2(img);
+      if (src) img.setAttribute("src", src);
+      img.removeAttribute("srcset");
+      img.removeAttribute("data-src");
+    });
+    const all = clone.querySelectorAll ? [clone, ...clone.querySelectorAll("*")] : [];
+    all.forEach((n) => {
+      ["class", "style", "id", "tabindex", "aria-labelledby", "data-option-value"].forEach((a) => n.removeAttribute && n.removeAttribute(a));
+    });
+    all.filter((n) => n.tagName === "A").forEach(trimEdges2);
+    return clone;
+  }
+  function headingLevel2(el) {
+    const m = /^H([1-6])$/.exec(el.tagName);
+    if (m) return +m[1];
+    const c = [...el.classList || []].find((k) => /^rm_h[1-6]$/.test(k));
+    return c ? +c.slice(-1) : 0;
+  }
+  function bgImage2(el, document) {
+    const style = el.getAttribute && el.getAttribute("style");
+    const m = style && /background(?:-image)?\s*:[^;]*url\(\s*['"]?([^'")]+)['"]?\s*\)/i.exec(style);
+    return m ? makeImg2(document, m[1], "") : null;
+  }
+  function isInlineOnly2(node) {
+    return [...node.childNodes].every((c) => {
+      if (c.nodeType === 3 || c.nodeType === 8) return true;
+      if (c.nodeType !== 1) return true;
+      if (SKIP_TAGS2.has(c.tagName.toUpperCase())) return true;
+      if (c.tagName === "IMG" || c.tagName === "PICTURE") return false;
+      if (!INLINE_TAGS2.has(c.tagName)) return false;
+      if (headingLevel2(c)) return false;
+      return isInlineOnly2(c);
+    });
+  }
+  function toContent2(root, document, out = []) {
+    let inline = [];
+    const flush = () => {
+      if (!inline.length) return;
+      const p = document.createElement("p");
+      inline.forEach((n) => p.append(n.nodeType === 1 ? cleanClone2(n) : n.cloneNode(true)));
+      if (p.textContent.trim() || p.querySelector("img")) {
+        trimEdges2(p);
+        out.push(p);
+      }
+      inline = [];
+    };
+    [...root.childNodes].forEach((node) => {
+      if (node.nodeType === 3) {
+        if (node.textContent.trim()) inline.push(node);
+        else if (inline.length) inline.push(node);
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      const tag = node.tagName.toUpperCase();
+      if (SKIP_TAGS2.has(tag)) return;
+      const level = headingLevel2(node);
+      if (level) {
+        flush();
+        if (!node.textContent.trim()) return;
+        if (/^H[1-6]$/.test(tag) || isInlineOnly2(node)) {
+          const h = document.createElement(`h${level}`);
+          [...cleanClone2(node).childNodes].forEach((c) => h.append(c));
+          out.push(h);
+        } else {
+          toContent2(node, document, out);
+        }
+        return;
+      }
+      if (tag === "IMG") {
+        flush();
+        const src = imgSrc2(node);
+        if (src) out.push(makeImg2(document, src, node.getAttribute("alt")));
+        return;
+      }
+      if (tag === "PICTURE") {
+        flush();
+        const img = node.querySelector("img");
+        if (img && imgSrc2(img)) out.push(makeImg2(document, imgSrc2(img), img.getAttribute("alt")));
+        return;
+      }
+      if (tag === "IFRAME") {
+        flush();
+        const src = node.getAttribute("src") || node.getAttribute("data-src");
+        if (src) {
+          const p = document.createElement("p");
+          const a = document.createElement("a");
+          a.href = src;
+          a.textContent = src;
+          p.append(a);
+          out.push(p);
+        }
+        return;
+      }
+      if (tag === "BUTTON") {
+        flush();
+        const t = node.textContent.replace(/\s+/g, " ").trim();
+        if (t) {
+          const p = document.createElement("p");
+          p.textContent = t;
+          out.push(p);
+        }
+        return;
+      }
+      if (tag === "SELECT") {
+        flush();
+        const opts = [...node.querySelectorAll("option")].map((o) => o.textContent.trim()).filter(Boolean);
+        if (opts.length) {
+          const ul = document.createElement("ul");
+          opts.forEach((t) => {
+            const li = document.createElement("li");
+            li.textContent = t;
+            ul.append(li);
+          });
+          out.push(ul);
+        }
+        return;
+      }
+      if (KEEP_BLOCK_TAGS2.has(tag)) {
+        flush();
+        if (tag === "HR") return;
+        if (tag === "P" && !isInlineOnly2(node)) {
+          toContent2(node, document, out);
+          return;
+        }
+        if (node.textContent.trim() || node.querySelector("img")) out.push(cleanClone2(node));
+        return;
+      }
+      if (INLINE_TAGS2.has(tag) && isInlineOnly2(node)) {
+        if (tag === "A" && inline.some((n) => n.nodeType === 1 && n.tagName === "A") && !inline.some((n) => n.nodeType === 3 && n.textContent.trim())) {
+          flush();
+        }
+        if (node.textContent.trim() || tag === "BR" && inline.length) inline.push(node);
+        return;
+      }
+      if (tag === "A") {
+        flush();
+        const href = node.getAttribute("href");
+        const inner = toContent2(node, document, []);
+        const imgs = inner.filter((n) => n.tagName === "IMG");
+        inner.forEach((n) => {
+          if (n.tagName === "IMG" || !href || n.querySelector("a")) {
+            out.push(n);
+            return;
+          }
+          const a = document.createElement("a");
+          a.href = href;
+          [...n.childNodes].forEach((c) => a.append(c));
+          n.append(a);
+          out.push(n);
+        });
+        if (!inner.length && href) {
+          const p = document.createElement("p");
+          const a = document.createElement("a");
+          a.href = href;
+          a.textContent = node.getAttribute("title") || node.getAttribute("aria-label") || href;
+          p.append(a);
+          out.push(p);
+        }
+        return;
+      }
+      const bg = bgImage2(node, document);
+      if (isInlineOnly2(node)) {
+        flush();
+        if (bg) out.push(bg);
+        if (node.textContent.trim()) toContent2(node, document, out);
+        return;
+      }
+      flush();
+      if (bg) out.push(bg);
+      toContent2(node, document, out);
+    });
+    flush();
+    return out;
+  }
+  function unwrap(el) {
+    let cur = el;
+    while (cur.children.length === 1 && !cur.children[0].matches("img, picture, iframe, a, h1, h2, h3, h4, h5, h6, p, ul, ol, table") && cur.textContent.trim() === cur.children[0].textContent.trim()) {
+      cur = cur.children[0];
+    }
+    return cur;
+  }
+  function pagePath2(document, params) {
+    const cands = [
+      params && params.originalURL,
+      document.querySelector && document.querySelector('link[rel="canonical"]') && document.querySelector('link[rel="canonical"]').getAttribute("href"),
+      document.querySelector && document.querySelector('meta[property="og:url"]') && document.querySelector('meta[property="og:url"]').getAttribute("content"),
+      document.location && document.location.href
+    ];
+    const hit = cands.find((c) => c && /^https?:\/\//.test(c) && !/localhost|127\.0\.0\.1/.test(c));
+    if (!hit) return "";
+    try {
+      return new URL(hit).pathname.replace(/\/+$/, "").toLowerCase();
+    } catch (e) {
+      return "";
+    }
+  }
+  function resolveVariant2(element, document, params, map, fallback = null) {
+    const path = pagePath2(document, params);
+    let best = fallback;
+    let bestScore = 0;
+    map.forEach(([p, sel, v]) => {
+      if (path && p !== path) return;
+      let nodes = [];
+      try {
+        nodes = [...document.querySelectorAll(sel)];
+      } catch (e) {
+        return;
+      }
+      nodes.forEach((n) => {
+        let score = 0;
+        if (n === element) score = 3;
+        else if (element.contains(n)) score = 2;
+        else if (path && n.contains(element)) score = 1;
+        if (score > bestScore) {
+          best = v;
+          bestScore = score;
+        }
+      });
+    });
+    return best;
+  }
+  function blockName2(base, variant) {
+    return variant ? `${base} (${variant})` : base;
+  }
+  function desktopOrder(col, i) {
+    const c = [...col.classList].find((k) => /^rm_order-lg-\d+$/.test(k));
+    return c ? +c.split("-").pop() : i + 1;
+  }
+  function parse3(element, { document, params }) {
+    const root = unwrap(element);
+    let columns = [...root.children].filter((c) => !SKIP_TAGS2.has(c.tagName.toUpperCase()));
+    if (columns.length < 2) columns = [root];
+    columns = columns.map((col, i) => ({ col, order: desktopOrder(col, i), i })).sort((a, b) => a.order - b.order || a.i - b.i).map((o) => o.col);
+    const row = columns.map((col) => {
+      const content = toContent2(col, document, []);
+      const bg = bgImage2(col, document);
+      if (bg && !content.some((n) => n.tagName === "IMG")) content.unshift(bg);
+      return content.length ? content : "";
+    });
+    while (row.length < 2) row.push("");
+    const cells = [row];
+    const variant = resolveVariant2(element, document, params, VARIANTS2);
+    const block = WebImporter.Blocks.createBlock(document, { name: blockName2("columns-media", variant), cells });
+    element.replaceWith(block);
+  }
+
+  // tools/importer/parsers/cards-logos.js
+  var SKIP_TAGS3 = /* @__PURE__ */ new Set(["SCRIPT", "STYLE", "NOSCRIPT", "SVG", "INPUT", "TEMPLATE", "LINK", "META"]);
+  var INLINE_TAGS3 = /* @__PURE__ */ new Set(["A", "SPAN", "STRONG", "B", "EM", "I", "U", "BR", "SUP", "SUB", "SMALL", "CODE", "MARK", "ABBR", "LABEL", "S", "DEL", "INS", "TIME", "FONT"]);
+  var KEEP_BLOCK_TAGS3 = /* @__PURE__ */ new Set(["P", "UL", "OL", "TABLE", "BLOCKQUOTE", "PRE", "HR"]);
+  function imgSrc3(img) {
+    return img.getAttribute("data-src") || img.getAttribute("src") || "";
+  }
+  function makeImg3(document, src, alt) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = alt || "";
+    return img;
+  }
+  function trimEdges3(el) {
+    el.normalize();
+    const texts = [];
+    const walk = (n) => n.childNodes.forEach((c) => {
+      if (c.nodeType === 3) texts.push(c);
+      else if (c.nodeType === 1) walk(c);
+    });
+    walk(el);
+    if (!texts.length) return;
+    texts.forEach((t) => {
+      t.textContent = t.textContent.replace(/\s+/g, " ");
+    });
+    texts[0].textContent = texts[0].textContent.replace(/^\s+/, "");
+    for (let i = texts.length - 1; i >= 0; i -= 1) {
+      texts[i].textContent = texts[i].textContent.replace(/\s+$/, "");
+      if (texts[i].textContent) break;
+    }
+  }
+  function cleanClone3(node) {
+    const clone = node.cloneNode(true);
+    clone.querySelectorAll && clone.querySelectorAll("svg, script, style, noscript, input, template").forEach((n) => n.remove());
+    const imgs = clone.tagName === "IMG" ? [clone] : [...clone.querySelectorAll ? clone.querySelectorAll("img") : []];
+    imgs.forEach((img) => {
+      const src = imgSrc3(img);
+      if (src) img.setAttribute("src", src);
+      img.removeAttribute("srcset");
+      img.removeAttribute("data-src");
+    });
+    const all = clone.querySelectorAll ? [clone, ...clone.querySelectorAll("*")] : [];
+    all.forEach((n) => {
+      ["class", "style", "id", "tabindex", "aria-labelledby", "data-option-value"].forEach((a) => n.removeAttribute && n.removeAttribute(a));
+    });
+    all.filter((n) => n.tagName === "A").forEach(trimEdges3);
+    return clone;
+  }
+  function headingLevel3(el) {
+    const m = /^H([1-6])$/.exec(el.tagName);
+    if (m) return +m[1];
+    const c = [...el.classList || []].find((k) => /^rm_h[1-6]$/.test(k));
+    return c ? +c.slice(-1) : 0;
+  }
+  function bgImage3(el, document) {
+    const style = el.getAttribute && el.getAttribute("style");
+    const m = style && /background(?:-image)?\s*:[^;]*url\(\s*['"]?([^'")]+)['"]?\s*\)/i.exec(style);
+    return m ? makeImg3(document, m[1], "") : null;
+  }
+  function isInlineOnly3(node) {
+    return [...node.childNodes].every((c) => {
+      if (c.nodeType === 3 || c.nodeType === 8) return true;
+      if (c.nodeType !== 1) return true;
+      if (SKIP_TAGS3.has(c.tagName.toUpperCase())) return true;
+      if (c.tagName === "IMG" || c.tagName === "PICTURE") return false;
+      if (!INLINE_TAGS3.has(c.tagName)) return false;
+      if (headingLevel3(c)) return false;
+      return isInlineOnly3(c);
+    });
+  }
+  function toContent3(root, document, out = []) {
+    let inline = [];
+    const flush = () => {
+      if (!inline.length) return;
+      const p = document.createElement("p");
+      inline.forEach((n) => p.append(n.nodeType === 1 ? cleanClone3(n) : n.cloneNode(true)));
+      if (p.textContent.trim() || p.querySelector("img")) {
+        trimEdges3(p);
+        out.push(p);
+      }
+      inline = [];
+    };
+    [...root.childNodes].forEach((node) => {
+      if (node.nodeType === 3) {
+        if (node.textContent.trim()) inline.push(node);
+        else if (inline.length) inline.push(node);
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      const tag = node.tagName.toUpperCase();
+      if (SKIP_TAGS3.has(tag)) return;
+      const level = headingLevel3(node);
+      if (level) {
+        flush();
+        if (!node.textContent.trim()) return;
+        if (/^H[1-6]$/.test(tag) || isInlineOnly3(node)) {
+          const h = document.createElement(`h${level}`);
+          [...cleanClone3(node).childNodes].forEach((c) => h.append(c));
+          out.push(h);
+        } else {
+          toContent3(node, document, out);
+        }
+        return;
+      }
+      if (tag === "IMG") {
+        flush();
+        const src = imgSrc3(node);
+        if (src) out.push(makeImg3(document, src, node.getAttribute("alt")));
+        return;
+      }
+      if (tag === "PICTURE") {
+        flush();
+        const img = node.querySelector("img");
+        if (img && imgSrc3(img)) out.push(makeImg3(document, imgSrc3(img), img.getAttribute("alt")));
+        return;
+      }
+      if (tag === "IFRAME") {
+        flush();
+        const src = node.getAttribute("src") || node.getAttribute("data-src");
+        if (src) {
+          const p = document.createElement("p");
+          const a = document.createElement("a");
+          a.href = src;
+          a.textContent = src;
+          p.append(a);
+          out.push(p);
+        }
+        return;
+      }
+      if (tag === "BUTTON") {
+        flush();
+        const t = node.textContent.replace(/\s+/g, " ").trim();
+        if (t) {
+          const p = document.createElement("p");
+          p.textContent = t;
+          out.push(p);
+        }
+        return;
+      }
+      if (tag === "SELECT") {
+        flush();
+        const opts = [...node.querySelectorAll("option")].map((o) => o.textContent.trim()).filter(Boolean);
+        if (opts.length) {
+          const ul = document.createElement("ul");
+          opts.forEach((t) => {
+            const li = document.createElement("li");
+            li.textContent = t;
+            ul.append(li);
+          });
+          out.push(ul);
+        }
+        return;
+      }
+      if (KEEP_BLOCK_TAGS3.has(tag)) {
+        flush();
+        if (tag === "HR") return;
+        if (tag === "P" && !isInlineOnly3(node)) {
+          toContent3(node, document, out);
+          return;
+        }
+        if (node.textContent.trim() || node.querySelector("img")) out.push(cleanClone3(node));
+        return;
+      }
+      if (INLINE_TAGS3.has(tag) && isInlineOnly3(node)) {
+        if (tag === "A" && inline.some((n) => n.nodeType === 1 && n.tagName === "A") && !inline.some((n) => n.nodeType === 3 && n.textContent.trim())) {
+          flush();
+        }
+        if (node.textContent.trim() || tag === "BR" && inline.length) inline.push(node);
+        return;
+      }
+      if (tag === "A") {
+        flush();
+        const href = node.getAttribute("href");
+        const inner = toContent3(node, document, []);
+        const imgs = inner.filter((n) => n.tagName === "IMG");
+        inner.forEach((n) => {
+          if (n.tagName === "IMG" || !href || n.querySelector("a")) {
+            out.push(n);
+            return;
+          }
+          const a = document.createElement("a");
+          a.href = href;
+          [...n.childNodes].forEach((c) => a.append(c));
+          n.append(a);
+          out.push(n);
+        });
+        if (!inner.length && href) {
+          const p = document.createElement("p");
+          const a = document.createElement("a");
+          a.href = href;
+          a.textContent = node.getAttribute("title") || node.getAttribute("aria-label") || href;
+          p.append(a);
+          out.push(p);
+        }
+        return;
+      }
+      const bg = bgImage3(node, document);
+      if (isInlineOnly3(node)) {
+        flush();
+        if (bg) out.push(bg);
+        if (node.textContent.trim()) toContent3(node, document, out);
+        return;
+      }
+      flush();
+      if (bg) out.push(bg);
+      toContent3(node, document, out);
+    });
+    flush();
+    return out;
+  }
+  function unwrap2(el) {
+    let cur = el;
+    while (cur.children.length === 1 && !cur.children[0].matches("img, picture, iframe, a, h1, h2, h3, h4, h5, h6, p, ul, ol, table") && cur.textContent.trim() === cur.children[0].textContent.trim()) {
+      cur = cur.children[0];
+    }
+    return cur;
+  }
+  var SPRITE_LINKS = {
+    "adidas-2": "/ps/adidas",
+    "american_apparel-2": "/ps/american_apparel",
+    tultex: "/ps/tultex",
+    gildan: "/ps/gildan",
+    yp_classics: "/ps/yp_classics",
+    core365: "/ps/core365",
+    columbia: "/ps/columbia",
+    "next_level-2": "/ps/next_level",
+    "comfort_colors-1": "/ps/comfort_colors",
+    "independent_trading_company-1": "/ps/independent_trading_co",
+    richardson: "/ps/richardson",
+    "team_365-2": "/ps/team_365"
+  };
+  function brandName(key) {
+    const k = (key || "").replace(/__\w+$/, "").replace(/-\d+$/, "");
+    return k.split(/[_-]+/).filter(Boolean).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+  }
+  function abs(href) {
+    return /^https?:/.test(href) ? href : `https://www.ssactivewear.com${href}`;
+  }
+  function parse4(element, { document }) {
+    let root = unwrap2(element);
+    let tiles = [...root.children];
+    if (tiles.length === 1) tiles = [...tiles[0].children];
+    const cells = [];
+    tiles.forEach((tile) => {
+      const a = tile.querySelector("a[href]");
+      const use = tile.querySelector("svg use");
+      const spriteId = use ? (use.getAttribute("href") || use.getAttribute("xlink:href") || "").replace(/^#/, "") : "";
+      const spriteKey = spriteId.replace(/__\w+$/, "");
+      const img = tile.querySelector("img");
+      let href = a ? a.getAttribute("href") : "";
+      if (!href && SPRITE_LINKS[spriteKey]) href = abs(SPRITE_LINKS[spriteKey]);
+      if (!href && spriteKey) href = abs(`/ps/${spriteKey.replace(/-\d+$/, "")}`);
+      let label = a ? a.textContent.trim() : "";
+      if (!label && a) {
+        const al = a.getAttribute("aria-label") || a.getAttribute("aria-labelledby") || a.getAttribute("title") || "";
+        const m = /view\s+(.+?)\s+products/i.exec(al);
+        if (m) label = brandName(m[1]);
+      }
+      if (!label && img) label = img.getAttribute("alt") || "";
+      if (!label && spriteKey) label = brandName(spriteKey);
+      if (!label && href) label = brandName(href.split("/").filter(Boolean).pop());
+      if (!label) label = tile.textContent.replace(/\s+/g, " ").trim();
+      if (!label && !img) return;
+      const cell = [];
+      if (img && (img.getAttribute("data-src") || img.getAttribute("src"))) {
+        cell.push(makeImg3(document, img.getAttribute("data-src") || img.getAttribute("src"), img.getAttribute("alt") || label));
+      }
+      const p = document.createElement("p");
+      if (href) {
+        const link = document.createElement("a");
+        link.href = href;
+        link.textContent = label || href;
+        p.append(link);
+      } else {
+        p.textContent = label;
+      }
+      cell.push(p);
+      cells.push([cell]);
+    });
+    if (!cells.length) cells.push([toContent3(element, document, [])]);
+    const block = WebImporter.Blocks.createBlock(document, { name: "cards-logos", cells });
+    element.replaceWith(block);
+  }
+
+  // tools/importer/parsers/product-color-swatches.js
+  var VARIANTS3 = [
+    ["/brands", "main.content > div.brand-navigation", "alt"],
+    ["/about/business-solutions/fast", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_bg-quaternary.rm_border-top.rm_border-12.rm_border-matcha-green > div.rm_mw-lg-75.rm_mx-auto > div > div > div:nth-child(2)", null],
+    ["/about/business-solutions/fast", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_bg-quaternary.rm_border-top.rm_border-12.rm_border-matcha-green > div.rm_mw-lg-75.rm_mx-auto > div > div > div:nth-child(3)", null],
+    ["/about/business-solutions/zero-touch", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_bg-quaternary.rm_border-top.rm_border-12.rm_border-matcha-green > div.rm_mw-lg-75.rm_mx-auto > div > div > div:nth-child(2)", null],
+    ["/about/business-solutions/zero-touch", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_bg-quaternary.rm_border-top.rm_border-12.rm_border-matcha-green > div.rm_mw-lg-75.rm_mx-auto > div > div > div:nth-child(3)", null],
+    ["/embellishmentsolutions", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div:nth-child(2) > div.rm_mw-lg-75.rm_mx-auto > div > div > div:nth-child(2)", null],
+    ["/embellishmentsolutions", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div:nth-child(2) > div.rm_mw-lg-75.rm_mx-auto > div > div > div:nth-child(3)", null],
+    ["/embellishmentsolutions", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div:nth-child(2) > div.rm_mw-lg-75.rm_mx-auto > div > div > div:nth-child(4)", null],
+    ["/embellishmentsolutions", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div:nth-child(2) > div.rm_mw-lg-75.rm_mx-auto > div > div > div:nth-child(5)", null],
+    ["/marketing/edi", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_d-flex.rm_flex-column.rm_flex-lg-row.rm_gap-11", null],
+    ["/download/printingtips", "#res_mod > div > div.rm_d-flex-column.rm_gap-10.rm_px-7.rm_pe-md-0.rm_ps-md-6.rm_ps-lg-9.rm_text-primary > div.rm_row.rm_row-cols-1.rm_row-cols-md-2.rm_row-cols-lg-3.rm_gy-6.rm_undefined", "alt"],
+    ["/helpcenter", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div:nth-child(1) > div > div", "alt"],
+    ["/helpcenter/shipping", "#ship_cov > div:nth-child(2) > div > div.rm_d-flex-column.rm_gap-8.rm_align-items-center > div.rm_row.rm_justify-content-center.rm_w-100.rm_mw-lg-75.rm_mw-xl-50.rm_bullets", "alt"],
+    ["/marketing/eswatches", "#res_mod > div > div.rm_d-flex-column.rm_gap-10.rm_px-7.rm_pe-md-0.rm_ps-md-6.rm_ps-lg-9.rm_text-primary > div.rm_row.rm_row-cols-1.rm_row-cols-md-2.rm_row-cols-lg-3.rm_gy-6.rm_undefined", "alt"]
+  ];
+  var SKIP_TAGS4 = /* @__PURE__ */ new Set(["SCRIPT", "STYLE", "NOSCRIPT", "SVG", "INPUT", "TEMPLATE", "LINK", "META"]);
+  var INLINE_TAGS4 = /* @__PURE__ */ new Set(["A", "SPAN", "STRONG", "B", "EM", "I", "U", "BR", "SUP", "SUB", "SMALL", "CODE", "MARK", "ABBR", "LABEL", "S", "DEL", "INS", "TIME", "FONT"]);
+  var KEEP_BLOCK_TAGS4 = /* @__PURE__ */ new Set(["P", "UL", "OL", "TABLE", "BLOCKQUOTE", "PRE", "HR"]);
+  function imgSrc4(img) {
+    return img.getAttribute("data-src") || img.getAttribute("src") || "";
+  }
+  function makeImg4(document, src, alt) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = alt || "";
+    return img;
+  }
+  function trimEdges4(el) {
+    el.normalize();
+    const texts = [];
+    const walk = (n) => n.childNodes.forEach((c) => {
+      if (c.nodeType === 3) texts.push(c);
+      else if (c.nodeType === 1) walk(c);
+    });
+    walk(el);
+    if (!texts.length) return;
+    texts.forEach((t) => {
+      t.textContent = t.textContent.replace(/\s+/g, " ");
+    });
+    texts[0].textContent = texts[0].textContent.replace(/^\s+/, "");
+    for (let i = texts.length - 1; i >= 0; i -= 1) {
+      texts[i].textContent = texts[i].textContent.replace(/\s+$/, "");
+      if (texts[i].textContent) break;
+    }
+  }
+  function cleanClone4(node) {
+    const clone = node.cloneNode(true);
+    clone.querySelectorAll && clone.querySelectorAll("svg, script, style, noscript, input, template").forEach((n) => n.remove());
+    const imgs = clone.tagName === "IMG" ? [clone] : [...clone.querySelectorAll ? clone.querySelectorAll("img") : []];
+    imgs.forEach((img) => {
+      const src = imgSrc4(img);
+      if (src) img.setAttribute("src", src);
+      img.removeAttribute("srcset");
+      img.removeAttribute("data-src");
+    });
+    const all = clone.querySelectorAll ? [clone, ...clone.querySelectorAll("*")] : [];
+    all.forEach((n) => {
+      ["class", "style", "id", "tabindex", "aria-labelledby", "data-option-value"].forEach((a) => n.removeAttribute && n.removeAttribute(a));
+    });
+    all.filter((n) => n.tagName === "A").forEach(trimEdges4);
+    return clone;
+  }
+  function headingLevel4(el) {
+    const m = /^H([1-6])$/.exec(el.tagName);
+    if (m) return +m[1];
+    const c = [...el.classList || []].find((k) => /^rm_h[1-6]$/.test(k));
+    return c ? +c.slice(-1) : 0;
+  }
+  function bgImage4(el, document) {
+    const style = el.getAttribute && el.getAttribute("style");
+    const m = style && /background(?:-image)?\s*:[^;]*url\(\s*['"]?([^'")]+)['"]?\s*\)/i.exec(style);
+    return m ? makeImg4(document, m[1], "") : null;
+  }
+  function isInlineOnly4(node) {
+    return [...node.childNodes].every((c) => {
+      if (c.nodeType === 3 || c.nodeType === 8) return true;
+      if (c.nodeType !== 1) return true;
+      if (SKIP_TAGS4.has(c.tagName.toUpperCase())) return true;
+      if (c.tagName === "IMG" || c.tagName === "PICTURE") return false;
+      if (!INLINE_TAGS4.has(c.tagName)) return false;
+      if (headingLevel4(c)) return false;
+      return isInlineOnly4(c);
+    });
+  }
+  function toContent4(root, document, out = []) {
+    let inline = [];
+    const flush = () => {
+      if (!inline.length) return;
+      const p = document.createElement("p");
+      inline.forEach((n) => p.append(n.nodeType === 1 ? cleanClone4(n) : n.cloneNode(true)));
+      if (p.textContent.trim() || p.querySelector("img")) {
+        trimEdges4(p);
+        out.push(p);
+      }
+      inline = [];
+    };
+    [...root.childNodes].forEach((node) => {
+      if (node.nodeType === 3) {
+        if (node.textContent.trim()) inline.push(node);
+        else if (inline.length) inline.push(node);
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      const tag = node.tagName.toUpperCase();
+      if (SKIP_TAGS4.has(tag)) return;
+      const level = headingLevel4(node);
+      if (level) {
+        flush();
+        if (!node.textContent.trim()) return;
+        if (/^H[1-6]$/.test(tag) || isInlineOnly4(node)) {
+          const h = document.createElement(`h${level}`);
+          [...cleanClone4(node).childNodes].forEach((c) => h.append(c));
+          out.push(h);
+        } else {
+          toContent4(node, document, out);
+        }
+        return;
+      }
+      if (tag === "IMG") {
+        flush();
+        const src = imgSrc4(node);
+        if (src) out.push(makeImg4(document, src, node.getAttribute("alt")));
+        return;
+      }
+      if (tag === "PICTURE") {
+        flush();
+        const img = node.querySelector("img");
+        if (img && imgSrc4(img)) out.push(makeImg4(document, imgSrc4(img), img.getAttribute("alt")));
+        return;
+      }
+      if (tag === "IFRAME") {
+        flush();
+        const src = node.getAttribute("src") || node.getAttribute("data-src");
+        if (src) {
+          const p = document.createElement("p");
+          const a = document.createElement("a");
+          a.href = src;
+          a.textContent = src;
+          p.append(a);
+          out.push(p);
+        }
+        return;
+      }
+      if (tag === "BUTTON") {
+        flush();
+        const t = node.textContent.replace(/\s+/g, " ").trim();
+        if (t) {
+          const p = document.createElement("p");
+          p.textContent = t;
+          out.push(p);
+        }
+        return;
+      }
+      if (tag === "SELECT") {
+        flush();
+        const opts = [...node.querySelectorAll("option")].map((o) => o.textContent.trim()).filter(Boolean);
+        if (opts.length) {
+          const ul = document.createElement("ul");
+          opts.forEach((t) => {
+            const li = document.createElement("li");
+            li.textContent = t;
+            ul.append(li);
+          });
+          out.push(ul);
+        }
+        return;
+      }
+      if (KEEP_BLOCK_TAGS4.has(tag)) {
+        flush();
+        if (tag === "HR") return;
+        if (tag === "P" && !isInlineOnly4(node)) {
+          toContent4(node, document, out);
+          return;
+        }
+        if (node.textContent.trim() || node.querySelector("img")) out.push(cleanClone4(node));
+        return;
+      }
+      if (INLINE_TAGS4.has(tag) && isInlineOnly4(node)) {
+        if (tag === "A" && inline.some((n) => n.nodeType === 1 && n.tagName === "A") && !inline.some((n) => n.nodeType === 3 && n.textContent.trim())) {
+          flush();
+        }
+        if (node.textContent.trim() || tag === "BR" && inline.length) inline.push(node);
+        return;
+      }
+      if (tag === "A") {
+        flush();
+        const href = node.getAttribute("href");
+        const inner = toContent4(node, document, []);
+        const imgs = inner.filter((n) => n.tagName === "IMG");
+        inner.forEach((n) => {
+          if (n.tagName === "IMG" || !href || n.querySelector("a")) {
+            out.push(n);
+            return;
+          }
+          const a = document.createElement("a");
+          a.href = href;
+          [...n.childNodes].forEach((c) => a.append(c));
+          n.append(a);
+          out.push(n);
+        });
+        if (!inner.length && href) {
+          const p = document.createElement("p");
+          const a = document.createElement("a");
+          a.href = href;
+          a.textContent = node.getAttribute("title") || node.getAttribute("aria-label") || href;
+          p.append(a);
+          out.push(p);
+        }
+        return;
+      }
+      const bg = bgImage4(node, document);
+      if (isInlineOnly4(node)) {
+        flush();
+        if (bg) out.push(bg);
+        if (node.textContent.trim()) toContent4(node, document, out);
+        return;
+      }
+      flush();
+      if (bg) out.push(bg);
+      toContent4(node, document, out);
+    });
+    flush();
+    return out;
+  }
+  function unwrap3(el) {
+    let cur = el;
+    while (cur.children.length === 1 && !cur.children[0].matches("img, picture, iframe, a, h1, h2, h3, h4, h5, h6, p, ul, ol, table") && cur.textContent.trim() === cur.children[0].textContent.trim()) {
+      cur = cur.children[0];
+    }
+    return cur;
+  }
+  function pagePath3(document, params) {
+    const cands = [
+      params && params.originalURL,
+      document.querySelector && document.querySelector('link[rel="canonical"]') && document.querySelector('link[rel="canonical"]').getAttribute("href"),
+      document.querySelector && document.querySelector('meta[property="og:url"]') && document.querySelector('meta[property="og:url"]').getAttribute("content"),
+      document.location && document.location.href
+    ];
+    const hit = cands.find((c) => c && /^https?:\/\//.test(c) && !/localhost|127\.0\.0\.1/.test(c));
+    if (!hit) return "";
+    try {
+      return new URL(hit).pathname.replace(/\/+$/, "").toLowerCase();
+    } catch (e) {
+      return "";
+    }
+  }
+  function resolveVariant3(element, document, params, map, fallback = null) {
+    const path = pagePath3(document, params);
+    let best = fallback;
+    let bestScore = 0;
+    map.forEach(([p, sel, v]) => {
+      if (path && p !== path) return;
+      let nodes = [];
+      try {
+        nodes = [...document.querySelectorAll(sel)];
+      } catch (e) {
+        return;
+      }
+      nodes.forEach((n) => {
+        let score = 0;
+        if (n === element) score = 3;
+        else if (element.contains(n)) score = 2;
+        else if (path && n.contains(element)) score = 1;
+        if (score > bestScore) {
+          best = v;
+          bestScore = score;
+        }
+      });
+    });
+    return best;
+  }
+  function blockName3(base, variant) {
+    return variant ? `${base} (${variant})` : base;
+  }
+  var STEP_NUM_RE = /^\s*\d{1,3}\s*[.)]?\s*$/;
+  function readStep(element, document) {
+    const root = unwrap3(element);
+    const kids = [...root.children].filter((c) => c.textContent.trim() || c.querySelector("img"));
+    if (kids.length < 2) return null;
+    const first = kids[0];
+    if (!STEP_NUM_RE.test(first.textContent) || first.querySelector("img")) return null;
+    const body = [];
+    kids.slice(1).forEach((k) => toContent4(wrapOne(k, document), document, body));
+    return { number: first.textContent.trim(), body };
+  }
+  function wrapOne(node, document) {
+    const w = document.createElement("div");
+    w.append(node.cloneNode(true));
+    return w;
+  }
+  function colorOf(el) {
+    const nodes = [el, ...el.querySelectorAll("[style]")];
+    for (const n of nodes) {
+      const st = n.getAttribute("style") || "";
+      const m = /background(?:-color)?\s*:\s*(#[0-9a-f]{3,8}|rgba?\([^)]*\)|hsla?\([^)]*\))/i.exec(st);
+      if (m) return m[1];
+    }
+    return "";
+  }
+  function itemRow(item, document) {
+    const content = toContent4(wrapOne(item, document), document, []);
+    const img = content.find((n) => n.tagName === "IMG");
+    const rest = content.filter((n) => n !== img);
+    const color = !img && colorOf(item);
+    let chip = "";
+    if (img) chip = img;
+    else if (color) {
+      chip = document.createElement("p");
+      chip.textContent = color;
+    }
+    return [chip, rest.length ? rest : ""];
+  }
+  function bgUrl(el) {
+    const st = el.getAttribute("style") || "";
+    const m = /background(?:-image)?\s*:[^;]*url\(\s*(?:&quot;|['"])?([^'")&]+)(?:&quot;|['"])?\s*\)/i.exec(st);
+    return m ? m[1] : "";
+  }
+  function parseProductSwatches(element, document) {
+    const holder = element.id === "colorSwatch" ? element : element.querySelector("#colorSwatch, .itemColors");
+    if (!holder) return false;
+    const cells = [];
+    const intro = element.querySelector(".colorname");
+    if (intro && intro.textContent.trim()) {
+      const p = document.createElement("p");
+      p.textContent = intro.textContent.replace(/\s+/g, " ").trim();
+      cells.push(["", p]);
+    }
+    let items = [...holder.querySelectorAll(":scope > a, a")];
+    if (!items.length) items = [...holder.querySelectorAll(":scope > span, :scope > strong")];
+    if (!items.length) items = [...holder.children];
+    items.forEach((a) => {
+      const name = (a.textContent || "").replace(/\s+/g, " ").trim();
+      const img = a.querySelector && a.querySelector("img");
+      const url = bgUrl(a) || img && (img.getAttribute("data-src") || img.getAttribute("src")) || "";
+      if (!name && !url) return;
+      const chip = url ? makeImg4(document, url, name) : "";
+      const label = document.createElement("p");
+      label.textContent = name;
+      const pms = (a.getAttribute("title") || "").trim();
+      if (chip && pms) chip.alt = `${name} (${pms})`;
+      cells.push([chip, label]);
+    });
+    [...element.querySelectorAll("p")].filter((p) => !holder.contains(p) && p.textContent.trim()).forEach((p) => {
+      const note = document.createElement("p");
+      note.textContent = p.textContent.replace(/\s+/g, " ").trim();
+      cells.push(["", note]);
+    });
+    if (!cells.length) cells.push(["", ""]);
+    const block = WebImporter.Blocks.createBlock(document, { name: "product-color-swatches", cells });
+    element.replaceWith(block);
+    return true;
+  }
+  function parse5(element, { document, params }) {
+    if (parseProductSwatches(element, document)) return;
+    const cells = [];
+    const step = readStep(element, document);
+    if (step) {
+      const label = document.createElement("p");
+      label.textContent = step.number;
+      cells.push([label, step.body.length ? step.body : ""]);
+    } else {
+      const root = unwrap3(element);
+      let items = [...root.querySelectorAll("li")].filter((li) => !li.querySelector("li"));
+      if (!items.length) {
+        const links = [...root.querySelectorAll("a[href]")];
+        items = links.map((a) => {
+          let cur = a;
+          while (cur.parentElement && cur.parentElement !== root && cur.parentElement.querySelectorAll("a[href]").length === 1) cur = cur.parentElement;
+          return cur;
+        });
+      }
+      if (!items.length) {
+        items = [...root.children].filter((c) => c.textContent.trim() || c.querySelector("img") || colorOf(c));
+      }
+      items.forEach((item) => cells.push(itemRow(item, document)));
+      const used = new Set(items);
+      const extra = [];
+      [...root.childNodes].forEach((n) => {
+        if (n.nodeType === 1 && [...used].some((u) => n === u || n.contains(u) || u.contains(n))) return;
+        if (n.textContent.trim()) toContent4(wrapOne(n, document), document, extra);
+      });
+      if (extra.length) cells.unshift(["", extra]);
+    }
+    if (!cells.length) cells.push(["", ""]);
+    if (!step && cells.every((r) => r[0] === "")) cells.forEach((r) => r.splice(0, 1));
+    const variant = resolveVariant3(element, document, params, VARIANTS3);
+    const block = WebImporter.Blocks.createBlock(document, { name: blockName3("product-color-swatches", variant), cells });
+    element.replaceWith(block);
+  }
+
+  // tools/importer/parsers/cards-feature.js
+  var VARIANTS4 = [
+    ["/brands", "#res_mod > div > div.rm_d-flex-column.rm_flex-lg-row.rm_gap-9.rm_my-9", "blue"],
+    ["/about/pressroom", "div.rm_text-primary > div.rm_grid.rm_border-bottom", "press-release"],
+    ["/about", "div.rm_s4-cnt > div.rm_bg-cobalt > div.rm_row", "transparent"],
+    ["/about", "div.rm_s4-cnt > div.rm_bg-primary-solid > div.rm_row", "transparent"],
+    ["/about/business-solutions/fast", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_bg-secondary.rm_border-sky-blue.rm_border-top.rm_border-12.rm_px-7.rm_pb-9.rm_pt-10.rm_p-lg-12 > div > div.rm_grid.rm_gap-7", null],
+    ["/about/business-solutions/zero-touch", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div:nth-child(7) > div > div.rm_grid.rm_gap-7", null],
+    ["/about/business-solutions/zero-touch", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_d-flex-column.rm_bg-actions-img.rm_pt-10.rm_pb-9.rm_px-7.rm_p-lg-12.rm_border-top.rm_border-12.rm_border-poppy-red.rm_gap-8 > div > div.rm_bg-primary.rm_p-8.rm_p-lg-10.rm_d-flex-column.rm_gap-5 > div.rm_gx-9.rm_mt-6", null],
+    ["/about/sustainability/corporate-responsibility", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-10.rm_text-primary > div.rm_bg-primary-solid.rm_pt-10.rm_pb-9.rm_px-7.rm_p-lg-12.rm_border-top.rm_border-12.rm_border-matcha-green > div > div > div > div > div:nth-child(2)", null],
+    ["/embellishmentsolutions", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_bg-primary-solid.rm_border-top.rm_border-12.rm_border-poppy-red.rm_d-flex-column.rm_align-items-center.rm_justify-content-center.rm_bg-actions-img > div > div > div:nth-child(3)", null],
+    ["/embellishmentsolutions", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_d-flex-column.rm_gap-9 > div", null],
+    ["/marketing/edi", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_bg-cobalt.rm_border-sky-blue.rm_border-top.rm_border-12.rm_px-7.rm_pb-9.rm_pt-10.rm_p-lg-12 > div > div.rm_grid.rm_gap-7", null],
+    ["/marketing/edi", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_d-flex-column.rm_gap-11.rm_bg-primary-solid.rm_border-top.rm_border-12.rm_border-matcha-green.rm_px-7.rm_pb-9.rm_pt-10.rm_p-lg-12 > div:nth-child(2)", null],
+    ["/samples", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_px-7.rm_pe-md-0.rm_ps-md-6.rm_ps-lg-9.rm_text-primary > div:nth-child(1) > div", null],
+    ["/welcometossactivewear", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-10.rm_text-primary > div.rm_d-flex-column.rm_gap-9 > div", null],
+    ["/welcometossactivewear", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-10.rm_text-primary > div.rm_d-flex-column.rm_bg-secondary.rm_pt-10.rm_pb-9.rm_px-7.rm_p-lg-12.rm_border-top.rm_border-12.rm_border-sky-blue.rm_gap-8 > div:nth-child(2)", null],
+    ["/marketing", "#res_mod > div > div.rm_d-flex-column.rm_gap-10.rm_px-7.rm_pe-md-0.rm_ps-md-6.rm_ps-lg-9.rm_text-primary > div.rm_row.rm_row-cols.rm_row-cols-1.rm_row-cols-md-2.rm_align-content-stretch.rm_mw-xl.rm_mx-auto.rm_gy-8", "shadow"],
+    ["/helpcenter", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_bg-primary-solid.rm_border-top.rm_border-12.rm_border-poppy-red.rm_px-7.rm_pb-9.rm_pt-10.rm_py-lg-14.rm_px-lg-12 > div > div.rm_grid.rm_gap-7", null]
+  ];
+  var SKIP_TAGS5 = /* @__PURE__ */ new Set(["SCRIPT", "STYLE", "NOSCRIPT", "SVG", "INPUT", "TEMPLATE", "LINK", "META"]);
+  var INLINE_TAGS5 = /* @__PURE__ */ new Set(["A", "SPAN", "STRONG", "B", "EM", "I", "U", "BR", "SUP", "SUB", "SMALL", "CODE", "MARK", "ABBR", "LABEL", "S", "DEL", "INS", "TIME", "FONT"]);
+  var KEEP_BLOCK_TAGS5 = /* @__PURE__ */ new Set(["P", "UL", "OL", "TABLE", "BLOCKQUOTE", "PRE", "HR"]);
+  function imgSrc5(img) {
+    return img.getAttribute("data-src") || img.getAttribute("src") || "";
+  }
+  function makeImg5(document, src, alt) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = alt || "";
+    return img;
+  }
+  function trimEdges5(el) {
+    el.normalize();
+    const texts = [];
+    const walk = (n) => n.childNodes.forEach((c) => {
+      if (c.nodeType === 3) texts.push(c);
+      else if (c.nodeType === 1) walk(c);
+    });
+    walk(el);
+    if (!texts.length) return;
+    texts.forEach((t) => {
+      t.textContent = t.textContent.replace(/\s+/g, " ");
+    });
+    texts[0].textContent = texts[0].textContent.replace(/^\s+/, "");
+    for (let i = texts.length - 1; i >= 0; i -= 1) {
+      texts[i].textContent = texts[i].textContent.replace(/\s+$/, "");
+      if (texts[i].textContent) break;
+    }
+  }
+  function cleanClone5(node) {
+    const clone = node.cloneNode(true);
+    clone.querySelectorAll && clone.querySelectorAll("svg, script, style, noscript, input, template").forEach((n) => n.remove());
+    const imgs = clone.tagName === "IMG" ? [clone] : [...clone.querySelectorAll ? clone.querySelectorAll("img") : []];
+    imgs.forEach((img) => {
+      const src = imgSrc5(img);
+      if (src) img.setAttribute("src", src);
+      img.removeAttribute("srcset");
+      img.removeAttribute("data-src");
+    });
+    const all = clone.querySelectorAll ? [clone, ...clone.querySelectorAll("*")] : [];
+    all.forEach((n) => {
+      ["class", "style", "id", "tabindex", "aria-labelledby", "data-option-value"].forEach((a) => n.removeAttribute && n.removeAttribute(a));
+    });
+    all.filter((n) => n.tagName === "A").forEach(trimEdges5);
+    return clone;
+  }
+  function headingLevel5(el) {
+    const m = /^H([1-6])$/.exec(el.tagName);
+    if (m) return +m[1];
+    const c = [...el.classList || []].find((k) => /^rm_h[1-6]$/.test(k));
+    return c ? +c.slice(-1) : 0;
+  }
+  function bgImage5(el, document) {
+    const style = el.getAttribute && el.getAttribute("style");
+    const m = style && /background(?:-image)?\s*:[^;]*url\(\s*['"]?([^'")]+)['"]?\s*\)/i.exec(style);
+    return m ? makeImg5(document, m[1], "") : null;
+  }
+  function isInlineOnly5(node) {
+    return [...node.childNodes].every((c) => {
+      if (c.nodeType === 3 || c.nodeType === 8) return true;
+      if (c.nodeType !== 1) return true;
+      if (SKIP_TAGS5.has(c.tagName.toUpperCase())) return true;
+      if (c.tagName === "IMG" || c.tagName === "PICTURE") return false;
+      if (!INLINE_TAGS5.has(c.tagName)) return false;
+      if (headingLevel5(c)) return false;
+      return isInlineOnly5(c);
+    });
+  }
+  function toContent5(root, document, out = []) {
+    let inline = [];
+    const flush = () => {
+      if (!inline.length) return;
+      const p = document.createElement("p");
+      inline.forEach((n) => p.append(n.nodeType === 1 ? cleanClone5(n) : n.cloneNode(true)));
+      if (p.textContent.trim() || p.querySelector("img")) {
+        trimEdges5(p);
+        out.push(p);
+      }
+      inline = [];
+    };
+    [...root.childNodes].forEach((node) => {
+      if (node.nodeType === 3) {
+        if (node.textContent.trim()) inline.push(node);
+        else if (inline.length) inline.push(node);
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      const tag = node.tagName.toUpperCase();
+      if (SKIP_TAGS5.has(tag)) return;
+      const level = headingLevel5(node);
+      if (level) {
+        flush();
+        if (!node.textContent.trim()) return;
+        if (/^H[1-6]$/.test(tag) || isInlineOnly5(node)) {
+          const h = document.createElement(`h${level}`);
+          [...cleanClone5(node).childNodes].forEach((c) => h.append(c));
+          out.push(h);
+        } else {
+          toContent5(node, document, out);
+        }
+        return;
+      }
+      if (tag === "IMG") {
+        flush();
+        const src = imgSrc5(node);
+        if (src) out.push(makeImg5(document, src, node.getAttribute("alt")));
+        return;
+      }
+      if (tag === "PICTURE") {
+        flush();
+        const img = node.querySelector("img");
+        if (img && imgSrc5(img)) out.push(makeImg5(document, imgSrc5(img), img.getAttribute("alt")));
+        return;
+      }
+      if (tag === "IFRAME") {
+        flush();
+        const src = node.getAttribute("src") || node.getAttribute("data-src");
+        if (src) {
+          const p = document.createElement("p");
+          const a = document.createElement("a");
+          a.href = src;
+          a.textContent = src;
+          p.append(a);
+          out.push(p);
+        }
+        return;
+      }
+      if (tag === "BUTTON") {
+        flush();
+        const t = node.textContent.replace(/\s+/g, " ").trim();
+        if (t) {
+          const p = document.createElement("p");
+          p.textContent = t;
+          out.push(p);
+        }
+        return;
+      }
+      if (tag === "SELECT") {
+        flush();
+        const opts = [...node.querySelectorAll("option")].map((o) => o.textContent.trim()).filter(Boolean);
+        if (opts.length) {
+          const ul = document.createElement("ul");
+          opts.forEach((t) => {
+            const li = document.createElement("li");
+            li.textContent = t;
+            ul.append(li);
+          });
+          out.push(ul);
+        }
+        return;
+      }
+      if (KEEP_BLOCK_TAGS5.has(tag)) {
+        flush();
+        if (tag === "HR") return;
+        if (tag === "P" && !isInlineOnly5(node)) {
+          toContent5(node, document, out);
+          return;
+        }
+        if (node.textContent.trim() || node.querySelector("img")) out.push(cleanClone5(node));
+        return;
+      }
+      if (INLINE_TAGS5.has(tag) && isInlineOnly5(node)) {
+        if (tag === "A" && inline.some((n) => n.nodeType === 1 && n.tagName === "A") && !inline.some((n) => n.nodeType === 3 && n.textContent.trim())) {
+          flush();
+        }
+        if (node.textContent.trim() || tag === "BR" && inline.length) inline.push(node);
+        return;
+      }
+      if (tag === "A") {
+        flush();
+        const href = node.getAttribute("href");
+        const inner = toContent5(node, document, []);
+        const imgs = inner.filter((n) => n.tagName === "IMG");
+        inner.forEach((n) => {
+          if (n.tagName === "IMG" || !href || n.querySelector("a")) {
+            out.push(n);
+            return;
+          }
+          const a = document.createElement("a");
+          a.href = href;
+          [...n.childNodes].forEach((c) => a.append(c));
+          n.append(a);
+          out.push(n);
+        });
+        if (!inner.length && href) {
+          const p = document.createElement("p");
+          const a = document.createElement("a");
+          a.href = href;
+          a.textContent = node.getAttribute("title") || node.getAttribute("aria-label") || href;
+          p.append(a);
+          out.push(p);
+        }
+        return;
+      }
+      const bg = bgImage5(node, document);
+      if (isInlineOnly5(node)) {
+        flush();
+        if (bg) out.push(bg);
+        if (node.textContent.trim()) toContent5(node, document, out);
+        return;
+      }
+      flush();
+      if (bg) out.push(bg);
+      toContent5(node, document, out);
+    });
+    flush();
+    return out;
+  }
+  function unwrap4(el) {
+    let cur = el;
+    while (cur.children.length === 1 && !cur.children[0].matches("img, picture, iframe, a, h1, h2, h3, h4, h5, h6, p, ul, ol, table") && cur.textContent.trim() === cur.children[0].textContent.trim()) {
+      cur = cur.children[0];
+    }
+    return cur;
+  }
+  function pagePath4(document, params) {
+    const cands = [
+      params && params.originalURL,
+      document.querySelector && document.querySelector('link[rel="canonical"]') && document.querySelector('link[rel="canonical"]').getAttribute("href"),
+      document.querySelector && document.querySelector('meta[property="og:url"]') && document.querySelector('meta[property="og:url"]').getAttribute("content"),
+      document.location && document.location.href
+    ];
+    const hit = cands.find((c) => c && /^https?:\/\//.test(c) && !/localhost|127\.0\.0\.1/.test(c));
+    if (!hit) return "";
+    try {
+      return new URL(hit).pathname.replace(/\/+$/, "").toLowerCase();
+    } catch (e) {
+      return "";
+    }
+  }
+  function resolveVariant4(element, document, params, map, fallback = null) {
+    const path = pagePath4(document, params);
+    let best = fallback;
+    let bestScore = 0;
+    map.forEach(([p, sel, v]) => {
+      if (path && p !== path) return;
+      let nodes = [];
+      try {
+        nodes = [...document.querySelectorAll(sel)];
+      } catch (e) {
+        return;
+      }
+      nodes.forEach((n) => {
+        let score = 0;
+        if (n === element) score = 3;
+        else if (element.contains(n)) score = 2;
+        else if (path && n.contains(element)) score = 1;
+        if (score > bestScore) {
+          best = v;
+          bestScore = score;
+        }
+      });
+    });
+    return best;
+  }
+  function blockName4(base, variant) {
+    return variant ? `${base} (${variant})` : base;
+  }
+  function findCards(element) {
+    let root = unwrap4(element);
+    for (let guard = 0; guard < 6; guard += 1) {
+      const kids = [...root.children].filter((c) => c.textContent.trim() || c.querySelector("img"));
+      if (kids.length > 1) return kids;
+      if (kids.length === 1) root = kids[0];
+      else break;
+    }
+    return [root];
+  }
+  function parse6(element, { document, params }) {
+    const cards = findCards(element);
+    const items = cards.map((card) => {
+      const content = toContent5(card, document, []);
+      const image = content.find((n) => n.tagName === "IMG");
+      const body = content.filter((n) => n !== image);
+      return { image, body };
+    }).filter((c) => c.image || c.body.length);
+    const withImages = items.some((c) => c.image);
+    const cells = items.map((c) => withImages ? [c.image || "", c.body.length ? c.body : ""] : [c.body]);
+    const variant = resolveVariant4(element, document, params, VARIANTS4);
+    const block = WebImporter.Blocks.createBlock(document, { name: blockName4("cards-feature", variant), cells });
+    element.replaceWith(block);
+  }
+
+  // tools/importer/parsers/steps.js
+  var SKIP_TAGS6 = /* @__PURE__ */ new Set(["SCRIPT", "STYLE", "NOSCRIPT", "SVG", "INPUT", "TEMPLATE", "LINK", "META"]);
+  var INLINE_TAGS6 = /* @__PURE__ */ new Set(["A", "SPAN", "STRONG", "B", "EM", "I", "U", "BR", "SUP", "SUB", "SMALL", "CODE", "MARK", "ABBR", "LABEL", "S", "DEL", "INS", "TIME", "FONT"]);
+  var KEEP_BLOCK_TAGS6 = /* @__PURE__ */ new Set(["P", "UL", "OL", "TABLE", "BLOCKQUOTE", "PRE", "HR"]);
+  function imgSrc6(img) {
+    return img.getAttribute("data-src") || img.getAttribute("src") || "";
+  }
+  function makeImg6(document, src, alt) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = alt || "";
+    return img;
+  }
+  function trimEdges6(el) {
+    el.normalize();
+    const texts = [];
+    const walk = (n) => n.childNodes.forEach((c) => {
+      if (c.nodeType === 3) texts.push(c);
+      else if (c.nodeType === 1) walk(c);
+    });
+    walk(el);
+    if (!texts.length) return;
+    texts.forEach((t) => {
+      t.textContent = t.textContent.replace(/\s+/g, " ");
+    });
+    texts[0].textContent = texts[0].textContent.replace(/^\s+/, "");
+    for (let i = texts.length - 1; i >= 0; i -= 1) {
+      texts[i].textContent = texts[i].textContent.replace(/\s+$/, "");
+      if (texts[i].textContent) break;
+    }
+  }
+  function cleanClone6(node) {
+    const clone = node.cloneNode(true);
+    clone.querySelectorAll && clone.querySelectorAll("svg, script, style, noscript, input, template").forEach((n) => n.remove());
+    const imgs = clone.tagName === "IMG" ? [clone] : [...clone.querySelectorAll ? clone.querySelectorAll("img") : []];
+    imgs.forEach((img) => {
+      const src = imgSrc6(img);
+      if (src) img.setAttribute("src", src);
+      img.removeAttribute("srcset");
+      img.removeAttribute("data-src");
+    });
+    const all = clone.querySelectorAll ? [clone, ...clone.querySelectorAll("*")] : [];
+    all.forEach((n) => {
+      ["class", "style", "id", "tabindex", "aria-labelledby", "data-option-value"].forEach((a) => n.removeAttribute && n.removeAttribute(a));
+    });
+    all.filter((n) => n.tagName === "A").forEach(trimEdges6);
+    return clone;
+  }
+  function headingLevel6(el) {
+    const m = /^H([1-6])$/.exec(el.tagName);
+    if (m) return +m[1];
+    const c = [...el.classList || []].find((k) => /^rm_h[1-6]$/.test(k));
+    return c ? +c.slice(-1) : 0;
+  }
+  function bgImage6(el, document) {
+    const style = el.getAttribute && el.getAttribute("style");
+    const m = style && /background(?:-image)?\s*:[^;]*url\(\s*['"]?([^'")]+)['"]?\s*\)/i.exec(style);
+    return m ? makeImg6(document, m[1], "") : null;
+  }
+  function isInlineOnly6(node) {
+    return [...node.childNodes].every((c) => {
+      if (c.nodeType === 3 || c.nodeType === 8) return true;
+      if (c.nodeType !== 1) return true;
+      if (SKIP_TAGS6.has(c.tagName.toUpperCase())) return true;
+      if (c.tagName === "IMG" || c.tagName === "PICTURE") return false;
+      if (!INLINE_TAGS6.has(c.tagName)) return false;
+      if (headingLevel6(c)) return false;
+      return isInlineOnly6(c);
+    });
+  }
+  function toContent6(root, document, out = []) {
+    let inline = [];
+    const flush = () => {
+      if (!inline.length) return;
+      const p = document.createElement("p");
+      inline.forEach((n) => p.append(n.nodeType === 1 ? cleanClone6(n) : n.cloneNode(true)));
+      if (p.textContent.trim() || p.querySelector("img")) {
+        trimEdges6(p);
+        out.push(p);
+      }
+      inline = [];
+    };
+    [...root.childNodes].forEach((node) => {
+      if (node.nodeType === 3) {
+        if (node.textContent.trim()) inline.push(node);
+        else if (inline.length) inline.push(node);
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      const tag = node.tagName.toUpperCase();
+      if (SKIP_TAGS6.has(tag)) return;
+      const level = headingLevel6(node);
+      if (level) {
+        flush();
+        if (!node.textContent.trim()) return;
+        if (/^H[1-6]$/.test(tag) || isInlineOnly6(node)) {
+          const h = document.createElement(`h${level}`);
+          [...cleanClone6(node).childNodes].forEach((c) => h.append(c));
+          out.push(h);
+        } else {
+          toContent6(node, document, out);
+        }
+        return;
+      }
+      if (tag === "IMG") {
+        flush();
+        const src = imgSrc6(node);
+        if (src) out.push(makeImg6(document, src, node.getAttribute("alt")));
+        return;
+      }
+      if (tag === "PICTURE") {
+        flush();
+        const img = node.querySelector("img");
+        if (img && imgSrc6(img)) out.push(makeImg6(document, imgSrc6(img), img.getAttribute("alt")));
+        return;
+      }
+      if (tag === "IFRAME") {
+        flush();
+        const src = node.getAttribute("src") || node.getAttribute("data-src");
+        if (src) {
+          const p = document.createElement("p");
+          const a = document.createElement("a");
+          a.href = src;
+          a.textContent = src;
+          p.append(a);
+          out.push(p);
+        }
+        return;
+      }
+      if (tag === "BUTTON") {
+        flush();
+        const t = node.textContent.replace(/\s+/g, " ").trim();
+        if (t) {
+          const p = document.createElement("p");
+          p.textContent = t;
+          out.push(p);
+        }
+        return;
+      }
+      if (tag === "SELECT") {
+        flush();
+        const opts = [...node.querySelectorAll("option")].map((o) => o.textContent.trim()).filter(Boolean);
+        if (opts.length) {
+          const ul = document.createElement("ul");
+          opts.forEach((t) => {
+            const li = document.createElement("li");
+            li.textContent = t;
+            ul.append(li);
+          });
+          out.push(ul);
+        }
+        return;
+      }
+      if (KEEP_BLOCK_TAGS6.has(tag)) {
+        flush();
+        if (tag === "HR") return;
+        if (tag === "P" && !isInlineOnly6(node)) {
+          toContent6(node, document, out);
+          return;
+        }
+        if (node.textContent.trim() || node.querySelector("img")) out.push(cleanClone6(node));
+        return;
+      }
+      if (INLINE_TAGS6.has(tag) && isInlineOnly6(node)) {
+        if (tag === "A" && inline.some((n) => n.nodeType === 1 && n.tagName === "A") && !inline.some((n) => n.nodeType === 3 && n.textContent.trim())) {
+          flush();
+        }
+        if (node.textContent.trim() || tag === "BR" && inline.length) inline.push(node);
+        return;
+      }
+      if (tag === "A") {
+        flush();
+        const href = node.getAttribute("href");
+        const inner = toContent6(node, document, []);
+        const imgs = inner.filter((n) => n.tagName === "IMG");
+        inner.forEach((n) => {
+          if (n.tagName === "IMG" || !href || n.querySelector("a")) {
+            out.push(n);
+            return;
+          }
+          const a = document.createElement("a");
+          a.href = href;
+          [...n.childNodes].forEach((c) => a.append(c));
+          n.append(a);
+          out.push(n);
+        });
+        if (!inner.length && href) {
+          const p = document.createElement("p");
+          const a = document.createElement("a");
+          a.href = href;
+          a.textContent = node.getAttribute("title") || node.getAttribute("aria-label") || href;
+          p.append(a);
+          out.push(p);
+        }
+        return;
+      }
+      const bg = bgImage6(node, document);
+      if (isInlineOnly6(node)) {
+        flush();
+        if (bg) out.push(bg);
+        if (node.textContent.trim()) toContent6(node, document, out);
+        return;
+      }
+      flush();
+      if (bg) out.push(bg);
+      toContent6(node, document, out);
+    });
+    flush();
+    return out;
+  }
+  function unwrap5(el) {
+    let cur = el;
+    while (cur.children.length === 1 && !cur.children[0].matches("img, picture, iframe, a, h1, h2, h3, h4, h5, h6, p, ul, ol, table") && cur.textContent.trim() === cur.children[0].textContent.trim()) {
+      cur = cur.children[0];
+    }
+    return cur;
+  }
+  var STEP_NUM_RE2 = /^\s*\d{1,3}\s*[.)]?\s*$/;
+  function readStep2(element, document) {
+    const root = unwrap5(element);
+    const kids = [...root.children].filter((c) => c.textContent.trim() || c.querySelector("img"));
+    if (kids.length < 2) return null;
+    const first = kids[0];
+    if (!STEP_NUM_RE2.test(first.textContent) || first.querySelector("img")) return null;
+    const body = [];
+    kids.slice(1).forEach((k) => toContent6(wrapOne2(k, document), document, body));
+    return { number: first.textContent.trim(), body };
+  }
+  function wrapOne2(node, document) {
+    const w = document.createElement("div");
+    w.append(node.cloneNode(true));
+    return w;
+  }
+  function stepRow(step) {
+    const body = [...step.body];
+    const titleIdx = body.findIndex((n) => /^H[1-6]$/.test(n.tagName));
+    const titleNode = titleIdx >= 0 ? body.splice(titleIdx, 1)[0] : null;
+    const title = step.document.createElement(titleNode ? titleNode.tagName.toLowerCase() : "p");
+    title.append(`${step.number} `);
+    if (titleNode) [...titleNode.childNodes].forEach((c) => title.append(c));
+    return [title, body.length ? body : ""];
+  }
+  function parse7(element, { document }) {
+    const cells = [];
+    const listSteps = [...unwrap5(element).children].map((child) => readStep2(child, document)).filter(Boolean);
+    if (listSteps.length > 1) {
+      listSteps.forEach((st) => cells.push(stepRow(__spreadProps(__spreadValues({}, st), { document }))));
+      const block2 = WebImporter.Blocks.createBlock(document, { name: "steps", cells });
+      element.replaceWith(block2);
+      return;
+    }
+    const step = readStep2(element, document);
+    if (step) {
+      const body = [...step.body];
+      const titleIdx = body.findIndex((n) => /^H[1-6]$/.test(n.tagName));
+      const titleNode = titleIdx >= 0 ? body.splice(titleIdx, 1)[0] : null;
+      const title = document.createElement(titleNode ? titleNode.tagName.toLowerCase() : "p");
+      title.append(`${step.number} `);
+      if (titleNode) [...titleNode.childNodes].forEach((c) => title.append(c));
+      cells.push([title, body.length ? body : ""]);
+    } else {
+      const content = toContent6(element, document, []);
+      const titleIdx = content.findIndex((n) => /^H[1-6]$/.test(n.tagName));
+      if (titleIdx >= 0 && content.length > 1) {
+        const [title] = content.splice(titleIdx, 1);
+        cells.push([title, content]);
+      } else {
+        cells.push([content.length ? content : "", ""]);
+      }
+    }
+    const block = WebImporter.Blocks.createBlock(document, { name: "steps", cells });
+    element.replaceWith(block);
+  }
+
+  // tools/importer/parsers/accordion-faq.js
+  var VARIANTS5 = [
+    ["/about/sustainability/compliance", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-10.rm_text-primary > div.rm_my-n9", null],
+    ["/about/sustainability/corporate-responsibility", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-10.rm_text-primary > div.rm_my-n9", null],
+    ["/about/sustainability/responsible-products", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-10.rm_text-primary > div.rm_my-n9", null],
+    ["/catalogs", "#res_mod > div > div.rm_row.rm_gx-0.rm_gap-9.rm_gap-lg-0.rm_py-9", null],
+    ["/embellishmentsolutions", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_my-n9", null],
+    ["/helpcenter", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_row.rm_gx-0.rm_gap-9.rm_gap-lg-0.rm_py-9", null],
+    ["/helpcenter/contact-us", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_row.rm_gx-0.rm_gap-9.rm_gap-lg-0.rm_py-9", null],
+    ["/helpcenter/inventoryreservations", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-10.rm_text-primary > div.rm_row.rm_gx-0.rm_gap-9.rm_gap-lg-0.rm_py-9", null],
+    ["/welcometossactivewear", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-10.rm_text-primary > div.rm_my-n9", null],
+    ["/marketing/edi", "#res_mod > div > div.rm_d-flex-column.rm_gap-9.rm_gap-lg-12.rm_text-primary > div.rm_my-n9", "red-light"]
+  ];
+  var SKIP_TAGS7 = /* @__PURE__ */ new Set(["SCRIPT", "STYLE", "NOSCRIPT", "SVG", "INPUT", "TEMPLATE", "LINK", "META"]);
+  var INLINE_TAGS7 = /* @__PURE__ */ new Set(["A", "SPAN", "STRONG", "B", "EM", "I", "U", "BR", "SUP", "SUB", "SMALL", "CODE", "MARK", "ABBR", "LABEL", "S", "DEL", "INS", "TIME", "FONT"]);
+  var KEEP_BLOCK_TAGS7 = /* @__PURE__ */ new Set(["P", "UL", "OL", "TABLE", "BLOCKQUOTE", "PRE", "HR"]);
+  function imgSrc7(img) {
+    return img.getAttribute("data-src") || img.getAttribute("src") || "";
+  }
+  function makeImg7(document, src, alt) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = alt || "";
+    return img;
+  }
+  function trimEdges7(el) {
+    el.normalize();
+    const texts = [];
+    const walk = (n) => n.childNodes.forEach((c) => {
+      if (c.nodeType === 3) texts.push(c);
+      else if (c.nodeType === 1) walk(c);
+    });
+    walk(el);
+    if (!texts.length) return;
+    texts.forEach((t) => {
+      t.textContent = t.textContent.replace(/\s+/g, " ");
+    });
+    texts[0].textContent = texts[0].textContent.replace(/^\s+/, "");
+    for (let i = texts.length - 1; i >= 0; i -= 1) {
+      texts[i].textContent = texts[i].textContent.replace(/\s+$/, "");
+      if (texts[i].textContent) break;
+    }
+  }
+  function cleanClone7(node) {
+    const clone = node.cloneNode(true);
+    clone.querySelectorAll && clone.querySelectorAll("svg, script, style, noscript, input, template").forEach((n) => n.remove());
+    const imgs = clone.tagName === "IMG" ? [clone] : [...clone.querySelectorAll ? clone.querySelectorAll("img") : []];
+    imgs.forEach((img) => {
+      const src = imgSrc7(img);
+      if (src) img.setAttribute("src", src);
+      img.removeAttribute("srcset");
+      img.removeAttribute("data-src");
+    });
+    const all = clone.querySelectorAll ? [clone, ...clone.querySelectorAll("*")] : [];
+    all.forEach((n) => {
+      ["class", "style", "id", "tabindex", "aria-labelledby", "data-option-value"].forEach((a) => n.removeAttribute && n.removeAttribute(a));
+    });
+    all.filter((n) => n.tagName === "A").forEach(trimEdges7);
+    return clone;
+  }
+  function headingLevel7(el) {
+    const m = /^H([1-6])$/.exec(el.tagName);
+    if (m) return +m[1];
+    const c = [...el.classList || []].find((k) => /^rm_h[1-6]$/.test(k));
+    return c ? +c.slice(-1) : 0;
+  }
+  function bgImage7(el, document) {
+    const style = el.getAttribute && el.getAttribute("style");
+    const m = style && /background(?:-image)?\s*:[^;]*url\(\s*['"]?([^'")]+)['"]?\s*\)/i.exec(style);
+    return m ? makeImg7(document, m[1], "") : null;
+  }
+  function isInlineOnly7(node) {
+    return [...node.childNodes].every((c) => {
+      if (c.nodeType === 3 || c.nodeType === 8) return true;
+      if (c.nodeType !== 1) return true;
+      if (SKIP_TAGS7.has(c.tagName.toUpperCase())) return true;
+      if (c.tagName === "IMG" || c.tagName === "PICTURE") return false;
+      if (!INLINE_TAGS7.has(c.tagName)) return false;
+      if (headingLevel7(c)) return false;
+      return isInlineOnly7(c);
+    });
+  }
+  function toContent7(root, document, out = []) {
+    let inline = [];
+    const flush = () => {
+      if (!inline.length) return;
+      const p = document.createElement("p");
+      inline.forEach((n) => p.append(n.nodeType === 1 ? cleanClone7(n) : n.cloneNode(true)));
+      if (p.textContent.trim() || p.querySelector("img")) {
+        trimEdges7(p);
+        out.push(p);
+      }
+      inline = [];
+    };
+    [...root.childNodes].forEach((node) => {
+      if (node.nodeType === 3) {
+        if (node.textContent.trim()) inline.push(node);
+        else if (inline.length) inline.push(node);
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      const tag = node.tagName.toUpperCase();
+      if (SKIP_TAGS7.has(tag)) return;
+      const level = headingLevel7(node);
+      if (level) {
+        flush();
+        if (!node.textContent.trim()) return;
+        if (/^H[1-6]$/.test(tag) || isInlineOnly7(node)) {
+          const h = document.createElement(`h${level}`);
+          [...cleanClone7(node).childNodes].forEach((c) => h.append(c));
+          out.push(h);
+        } else {
+          toContent7(node, document, out);
+        }
+        return;
+      }
+      if (tag === "IMG") {
+        flush();
+        const src = imgSrc7(node);
+        if (src) out.push(makeImg7(document, src, node.getAttribute("alt")));
+        return;
+      }
+      if (tag === "PICTURE") {
+        flush();
+        const img = node.querySelector("img");
+        if (img && imgSrc7(img)) out.push(makeImg7(document, imgSrc7(img), img.getAttribute("alt")));
+        return;
+      }
+      if (tag === "IFRAME") {
+        flush();
+        const src = node.getAttribute("src") || node.getAttribute("data-src");
+        if (src) {
+          const p = document.createElement("p");
+          const a = document.createElement("a");
+          a.href = src;
+          a.textContent = src;
+          p.append(a);
+          out.push(p);
+        }
+        return;
+      }
+      if (tag === "BUTTON") {
+        flush();
+        const t = node.textContent.replace(/\s+/g, " ").trim();
+        if (t) {
+          const p = document.createElement("p");
+          p.textContent = t;
+          out.push(p);
+        }
+        return;
+      }
+      if (tag === "SELECT") {
+        flush();
+        const opts = [...node.querySelectorAll("option")].map((o) => o.textContent.trim()).filter(Boolean);
+        if (opts.length) {
+          const ul = document.createElement("ul");
+          opts.forEach((t) => {
+            const li = document.createElement("li");
+            li.textContent = t;
+            ul.append(li);
+          });
+          out.push(ul);
+        }
+        return;
+      }
+      if (KEEP_BLOCK_TAGS7.has(tag)) {
+        flush();
+        if (tag === "HR") return;
+        if (tag === "P" && !isInlineOnly7(node)) {
+          toContent7(node, document, out);
+          return;
+        }
+        if (node.textContent.trim() || node.querySelector("img")) out.push(cleanClone7(node));
+        return;
+      }
+      if (INLINE_TAGS7.has(tag) && isInlineOnly7(node)) {
+        if (tag === "A" && inline.some((n) => n.nodeType === 1 && n.tagName === "A") && !inline.some((n) => n.nodeType === 3 && n.textContent.trim())) {
+          flush();
+        }
+        if (node.textContent.trim() || tag === "BR" && inline.length) inline.push(node);
+        return;
+      }
+      if (tag === "A") {
+        flush();
+        const href = node.getAttribute("href");
+        const inner = toContent7(node, document, []);
+        const imgs = inner.filter((n) => n.tagName === "IMG");
+        inner.forEach((n) => {
+          if (n.tagName === "IMG" || !href || n.querySelector("a")) {
+            out.push(n);
+            return;
+          }
+          const a = document.createElement("a");
+          a.href = href;
+          [...n.childNodes].forEach((c) => a.append(c));
+          n.append(a);
+          out.push(n);
+        });
+        if (!inner.length && href) {
+          const p = document.createElement("p");
+          const a = document.createElement("a");
+          a.href = href;
+          a.textContent = node.getAttribute("title") || node.getAttribute("aria-label") || href;
+          p.append(a);
+          out.push(p);
+        }
+        return;
+      }
+      const bg = bgImage7(node, document);
+      if (isInlineOnly7(node)) {
+        flush();
+        if (bg) out.push(bg);
+        if (node.textContent.trim()) toContent7(node, document, out);
+        return;
+      }
+      flush();
+      if (bg) out.push(bg);
+      toContent7(node, document, out);
+    });
+    flush();
+    return out;
+  }
+  function pagePath5(document, params) {
+    const cands = [
+      params && params.originalURL,
+      document.querySelector && document.querySelector('link[rel="canonical"]') && document.querySelector('link[rel="canonical"]').getAttribute("href"),
+      document.querySelector && document.querySelector('meta[property="og:url"]') && document.querySelector('meta[property="og:url"]').getAttribute("content"),
+      document.location && document.location.href
+    ];
+    const hit = cands.find((c) => c && /^https?:\/\//.test(c) && !/localhost|127\.0\.0\.1/.test(c));
+    if (!hit) return "";
+    try {
+      return new URL(hit).pathname.replace(/\/+$/, "").toLowerCase();
+    } catch (e) {
+      return "";
+    }
+  }
+  function resolveVariant5(element, document, params, map, fallback = null) {
+    const path = pagePath5(document, params);
+    let best = fallback;
+    let bestScore = 0;
+    map.forEach(([p, sel, v]) => {
+      if (path && p !== path) return;
+      let nodes = [];
+      try {
+        nodes = [...document.querySelectorAll(sel)];
+      } catch (e) {
+        return;
+      }
+      nodes.forEach((n) => {
+        let score = 0;
+        if (n === element) score = 3;
+        else if (element.contains(n)) score = 2;
+        else if (path && n.contains(element)) score = 1;
+        if (score > bestScore) {
+          best = v;
+          bestScore = score;
+        }
+      });
+    });
+    return best;
+  }
+  function blockName5(base, variant) {
+    return variant ? `${base} (${variant})` : base;
+  }
+  function wrapOne3(node, document) {
+    const w = document.createElement("div");
+    w.append(node.cloneNode(true));
+    return w;
+  }
+  function badgesToCode(node, document) {
+    node.querySelectorAll('span[class*="rm_bg-"], span[class*="badge"]').forEach((span) => {
+      if (!span.textContent.trim()) return;
+      const code = document.createElement("code");
+      code.textContent = span.textContent.trim();
+      span.replaceWith(code);
+    });
+  }
+  function parse8(element, { document, params }) {
+    let headers = [...element.querySelectorAll('.accordion-header, [class*="accordion-header"]')];
+    if (!headers.length) headers = [...element.querySelectorAll('summary, [data-bs-toggle="collapse"], [aria-controls][aria-expanded]')];
+    headers = headers.filter((h) => !headers.some((o) => o !== h && o.contains(h)));
+    const cells = [];
+    const itemRoots = [];
+    headers.forEach((header) => {
+      const q = header.cloneNode(true);
+      badgesToCode(q, document);
+      const question = toContent7(wrapOne3(q, document), document, []);
+      const label = document.createElement("p");
+      question.forEach((n, i) => {
+        if (i) label.append(" ");
+        [...n.childNodes].forEach((c) => label.append(c));
+      });
+      if (!label.textContent.trim()) label.textContent = header.textContent.replace(/\s+/g, " ").trim();
+      const answer = [];
+      const ctrl = header.getAttribute("aria-controls");
+      const panel = ctrl && element.querySelector(`[id="${ctrl}"]`);
+      if (panel) {
+        toContent7(wrapOne3(panel, document), document, answer);
+      } else {
+        let sib = header.nextSibling;
+        const wrap = document.createElement("div");
+        while (sib) {
+          wrap.append(sib.cloneNode(true));
+          sib = sib.nextSibling;
+        }
+        badgesToCode(wrap, document);
+        toContent7(wrap, document, answer);
+      }
+      itemRoots.push(header.parentElement);
+      cells.push([label, answer.length ? answer : ""]);
+    });
+    const clone = element.cloneNode(true);
+    const mark = "data-acc-item";
+    itemRoots.forEach((r) => r && r.setAttribute(mark, ""));
+    const clone2 = element.cloneNode(true);
+    itemRoots.forEach((r) => r && r.removeAttribute(mark));
+    clone2.querySelectorAll(`[${mark}]`).forEach((n) => n.remove());
+    const intro = clone2.textContent.trim() || clone2.querySelector("img") ? toContent7(clone2, document, []) : [];
+    if (intro.length) cells.unshift([intro, ""]);
+    if (!cells.length) cells.push([toContent7(clone, document, []), ""]);
+    const variant = resolveVariant5(element, document, params, VARIANTS5);
+    const block = WebImporter.Blocks.createBlock(document, { name: blockName5("accordion-faq", variant), cells });
+    element.replaceWith(block);
+  }
+
+  // tools/importer/transformers/ssactivewear-cleanup.js
+  var CATALOG_RULES = [
+    '[id*="onetrust"]',
+    'body [class*="popup"]:not(nav *)',
+    'body [class*="modal"]:not(nav *)'
+  ];
+  var CHROME_SELECTORS = [
+    "#sticky",
+    "#M_zFooter",
+    "#M_zHotJar",
+    "#M_zDelighted",
+    "#M_zJustUno",
+    "#M_zLiveChat",
+    "#M_zFingerprint",
+    "#M_zUsableNet",
+    "#M_zBrandlock",
+    "#M_MLSub_Panel1",
+    "#usntA42Txt",
+    "#usntA42Icon",
+    "#header_placeholder",
+    "#be-chat-container",
+    // OneTrust privacy-notice language switcher (widget, not content)
+    "div.ot-privacy-notice-language-dropdown-container"
+  ];
+  var NON_CONTENT_SELECTORS = ["script", "noscript", "style", "link"];
+  var TRACKING_ATTRS = ["onclick", "onload", "onerror", "onmouseover", "onmouseout", "onchange", "onsubmit"];
+  function getContentRoot(element) {
+    const doc = element.ownerDocument || element;
+    return element.querySelector("main") || element.querySelector("#M_M_zContent") || doc.querySelector && (doc.querySelector("main") || doc.querySelector("#M_M_zContent")) || null;
+  }
+  function normalizeUrl(url) {
+    if (!url) return "";
+    try {
+      const u = new URL(url);
+      return `${u.hostname.replace(/^www\./, "")}${u.pathname.replace(/\/+$/, "").toLowerCase()}`;
+    } catch (e) {
+      return String(url).split(/[?#]/)[0].replace(/^https?:\/\/(www\.)?/, "").replace(/\/+$/, "").toLowerCase();
+    }
+  }
+  function getPageUrl(element, payload) {
+    const p = payload || {};
+    const candidates = [
+      p.url,
+      p.originalURL,
+      p.params && p.params.originalURL,
+      p.document && p.document.location && p.document.location.href
+    ];
+    const doc = element.ownerDocument || element;
+    if (doc) {
+      const canonical = doc.querySelector && doc.querySelector('link[rel="canonical"]');
+      if (canonical) candidates.push(canonical.getAttribute("href"));
+      const xdefault = doc.querySelector && doc.querySelector('link[rel="alternate"][hreflang="x-default"]');
+      if (xdefault) candidates.push(xdefault.getAttribute("href"));
+    }
+    return candidates.find((c) => c && /^https?:\/\//.test(c) && !/localhost/.test(c)) || "";
+  }
+  function findPageSelectors(template, pageUrl) {
+    if (!template) return null;
+    const target = normalizeUrl(pageUrl);
+    if (!target) return null;
+    const instances = template.pageInstances;
+    if (instances) {
+      const list = Array.isArray(instances) ? instances : Object.keys(instances).map((url) => ({ url, cleanup: instances[url] }));
+      const hit = list.find((i) => i && normalizeUrl(i.url) === target);
+      if (hit) {
+        const sels = hit.pageCleanup || hit.cleanup || hit.selectors;
+        if (Array.isArray(sels)) return sels;
+      }
+    }
+    const pageCleanup = template.pageCleanup;
+    if (pageCleanup && typeof pageCleanup === "object") {
+      const key = Object.keys(pageCleanup).find((k) => normalizeUrl(k) === target);
+      if (key && Array.isArray(pageCleanup[key])) return pageCleanup[key];
+    }
+    return null;
+  }
+  function safeQueryAll(root, selector) {
+    try {
+      return [...root.querySelectorAll(selector)];
+    } catch (e) {
+      return [];
+    }
+  }
+  function isProtected(el, contentRoot) {
+    if (!contentRoot) return false;
+    return el === contentRoot || el.contains(contentRoot);
+  }
+  function replayPageCleanup(element, selectors, contentRoot) {
+    selectors.forEach((entry) => {
+      const selector = typeof entry === "string" ? entry : entry && entry.selector;
+      if (!selector) return;
+      const matches = safeQueryAll(element, selector);
+      if (matches.length !== 1) return;
+      if (isProtected(matches[0], contentRoot)) return;
+      matches[0].remove();
+    });
+  }
+  function applyCatalogRules(element, contentRoot) {
+    CATALOG_RULES.forEach((rule) => {
+      safeQueryAll(element, rule).forEach((el) => {
+        if (!el.isConnected) return;
+        if (contentRoot && (contentRoot.contains(el) || isProtected(el, contentRoot))) return;
+        el.remove();
+      });
+    });
+  }
+  function transform(hookName, element, payload) {
+    if (hookName === "beforeTransform") {
+      const template = payload && payload.template;
+      const contentRoot = getContentRoot(element);
+      const pageSelectors = findPageSelectors(template, getPageUrl(element, payload));
+      if (pageSelectors) {
+        replayPageCleanup(element, pageSelectors, contentRoot);
+      }
+      applyCatalogRules(element, contentRoot);
+      safeQueryAll(element, 'a[href^="javascript"]').forEach((a) => {
+        const m = /(?:openWindow|downloadFile)\(\s*['"]([^'"]+)['"]/.exec(decodeURIComponent(a.getAttribute("href") || ""));
+        if (m) a.setAttribute("href", new URL(m[1], "https://www.ssactivewear.com/").href);
+        else if (/openDesignsDN/.test(a.getAttribute("href") || "")) a.setAttribute("href", "https://www.ssactivewear.com/Home/DesignDN.aspx?ID=Designs");
+        else if (/showAlert\(.*login/i.test(decodeURIComponent(a.getAttribute("href") || ""))) a.setAttribute("href", "https://www.ssactivewear.com/myaccount/login");
+      });
+      safeQueryAll(element, 'div[class*="rm_h"], span[class*="rm_h"]').forEach((el) => {
+        const cls = [...el.classList].find((c) => /^rm_h[1-6]$/.test(c));
+        if (cls && !el.children.length && /^[$]?[\d.,]+\s*[A-Za-z+%*]{0,3}$/.test(el.textContent.trim())) {
+          el.classList.remove(cls);
+        }
+      });
+      (template && template.removeSelectors || []).forEach((selector) => {
+        safeQueryAll(element, selector).forEach((el) => {
+          if (el.isConnected && !isProtected(el, contentRoot)) el.remove();
+        });
+      });
+      safeQueryAll(element, "#__responsibleproducts > div").forEach((box) => {
+        if (!box.textContent.trim()) return;
+        box.querySelectorAll("u").forEach((u) => u.replaceWith(...u.childNodes));
+        const p = box.ownerDocument.createElement("p");
+        p.append(...box.childNodes);
+        box.replaceWith(p);
+      });
+      safeQueryAll(element, "#M_M_zBread ul.breadcrumbs > ul").forEach((inner) => {
+        const outer = inner.parentElement;
+        if (!outer) return;
+        outer.append(...inner.children);
+        inner.remove();
+      });
+      safeQueryAll(element, ".sitemap .group > b").forEach((b) => {
+        const label = (b.textContent || "").replace(/\s+/g, " ").trim();
+        if (!label) return;
+        const h3 = b.ownerDocument.createElement("h3");
+        h3.textContent = label;
+        b.replaceWith(h3);
+      });
+      safeQueryAll(element, ".sitemap .group > a.accent").forEach((a) => {
+        const label = (a.textContent || "").replace(/\s+/g, " ").trim();
+        if (!label) return;
+        const h3 = a.ownerDocument.createElement("h3");
+        const link = a.ownerDocument.createElement("a");
+        link.href = a.getAttribute("href") || "";
+        link.textContent = label;
+        h3.append(link);
+        a.replaceWith(h3);
+      });
+      const slug = (t) => t.toLowerCase().replace(/[^\w\s-]/g, "").replace(/\s/g, "-");
+      const brandIds = {};
+      safeQueryAll(element, ".brand-group").forEach((group) => {
+        const doc = group.ownerDocument;
+        const heading = group.querySelector(":scope > .brand-group-heading");
+        if (heading) {
+          const label = (heading.textContent || "").replace(/\s+/g, " ").replace(/\s*\(/, " (").trim();
+          const h3 = doc.createElement("h3");
+          h3.textContent = label;
+          heading.replaceWith(h3);
+          if (group.id) brandIds[group.id] = slug(label);
+        }
+        const brands = group.querySelector(":scope > .brands");
+        if (brands) {
+          const ul = doc.createElement("ul");
+          [...brands.querySelectorAll("a[href]")].forEach((a) => {
+            const li = doc.createElement("li");
+            const link = doc.createElement("a");
+            link.href = a.getAttribute("href");
+            link.textContent = (a.textContent || "").trim();
+            li.append(link);
+            ul.append(li);
+          });
+          brands.replaceWith(ul);
+        }
+      });
+      safeQueryAll(element, '.brand-navigation a[href^="#"]').forEach((a) => {
+        const id = decodeURIComponent((a.getAttribute("href") || "").slice(1));
+        if (brandIds[id] !== void 0) a.setAttribute("href", `#${brandIds[id]}`);
+      });
+      if (element.querySelector("#productMainContainer.itemPage")) {
+        const doc = element.ownerDocument;
+        const retag = (el, tag) => {
+          const h = doc.createElement(tag);
+          h.append(...el.childNodes);
+          el.replaceWith(h);
+          return h;
+        };
+        safeQueryAll(element, "#M_M_zTitle h3.style-title").forEach((h) => retag(h, "h1"));
+        safeQueryAll(element, "#M_M_zInfo > label").forEach((l) => {
+          const label = (l.textContent || "").replace(/\s+/g, " ").trim();
+          if (!label) {
+            l.remove();
+            return;
+          }
+          const h2 = doc.createElement("h2");
+          h2.textContent = label;
+          l.replaceWith(h2);
+        });
+        safeQueryAll(element, "#M_M_zComparable h4").forEach((h) => retag(h, "h2"));
+        safeQueryAll(element, '#M_M_zRegisterPL a[href*="/myaccount/login"]').forEach((a) => {
+          if (a.closest("strong, em, b")) return;
+          const strong = doc.createElement("strong");
+          a.replaceWith(strong);
+          strong.append(a);
+        });
+      }
+      safeQueryAll(element, "a.rm_btn").forEach((a) => {
+        if (a.closest("strong, em, b")) return;
+        const strong = a.ownerDocument.createElement("strong");
+        a.replaceWith(strong);
+        strong.append(a);
+      });
+    }
+    if (hookName === "afterTransform") {
+      const contentRoot = getContentRoot(element);
+      CHROME_SELECTORS.forEach((selector) => {
+        safeQueryAll(element, selector).forEach((el) => {
+          if (!el.isConnected || isProtected(el, contentRoot)) return;
+          el.remove();
+        });
+      });
+      safeQueryAll(element, 'div[class*="rm_h"], span[class*="rm_h"]').forEach((el) => {
+        if (el.closest("table")) return;
+        const cls = [...el.classList].find((c) => /^rm_h[1-6]$/.test(c));
+        if (!cls || el.querySelector("div, p, ul, ol, table, img") || !el.textContent.trim()) return;
+        const h = el.ownerDocument.createElement(`h${cls.slice(-1)}`);
+        h.append(...el.childNodes);
+        el.replaceWith(h);
+      });
+      safeQueryAll(element, "div, span, p").forEach((el) => {
+        if (!el.isConnected || el.closest("table")) return;
+        const t = (el.textContent || "").replace(/\s+/g, " ").trim();
+        if (/^(word ){20,}word$/.test(t) || /^(mmMwWLliI0fiflO&1\s*)+$/.test(t) || /^(mgctlbx\S*\s*)+$/.test(t)) el.remove();
+      });
+      safeQueryAll(element, "br").forEach((br) => {
+        var _a;
+        if (br.parentElement === element && !((_a = br.previousElementSibling) == null ? void 0 : _a.matches("p, ul, ol, table, h1, h2, h3, h4, h5, h6"))) br.remove();
+      });
+      NON_CONTENT_SELECTORS.forEach((selector) => {
+        safeQueryAll(element, selector).forEach((el) => el.remove());
+      });
+      safeQueryAll(element, 'hr[class*="rm_"]').forEach((hr) => hr.remove());
+      safeQueryAll(element, "iframe").forEach((iframe) => {
+        if (iframe.closest(".rm_map-wrap") || iframe.closest("table")) return;
+        if (contentRoot && contentRoot.contains(iframe)) return;
+        iframe.remove();
+      });
+      safeQueryAll(element, "*").forEach((el) => {
+        TRACKING_ATTRS.forEach((attr) => {
+          if (el.hasAttribute(attr)) el.removeAttribute(attr);
+        });
+        [...el.attributes].forEach((attr) => {
+          if (/^data-(gtm|ga|track|analytics|optanon)/i.test(attr.name)) el.removeAttribute(attr.name);
+        });
+      });
+    }
+  }
+
+  // tools/importer/transformers/ssactivewear-sections.js
+  var MARKER_ATTR = "data-excat-section-id";
+  var FIRST_ATTR = "data-excat-section-first";
+  function safeQueryAll2(root, selector) {
+    try {
+      return [...root.querySelectorAll(selector)];
+    } catch (e) {
+      return [];
+    }
+  }
+  function isMeaningful(el) {
+    if ((el.textContent || "").trim()) return true;
+    return !!el.querySelector("img, picture, video, iframe, svg, table, form, input");
+  }
+  function collectSectionElements(element, sections) {
+    const claimed = /* @__PURE__ */ new Set();
+    const entries = [];
+    sections.forEach((section) => {
+      const selectors = Array.isArray(section.selector) ? section.selector : [section.selector];
+      selectors.filter(Boolean).forEach((selector) => {
+        safeQueryAll2(element, selector).forEach((el) => {
+          if (claimed.has(el) || !isMeaningful(el)) return;
+          claimed.add(el);
+          entries.push({ el, section });
+        });
+      });
+    });
+    const outer = entries.filter(({ el }) => !entries.some((o) => o.el !== el && o.el.contains(el)));
+    outer.sort((a, b) => {
+      if (a.el === b.el) return 0;
+      return a.el.compareDocumentPosition(b.el) & 4 ? -1 : 1;
+    });
+    return outer;
+  }
+  function findSection(sections, id) {
+    return sections.find((s) => s.id === id);
+  }
+  function transform2(hookName, element, payload) {
+    const template = payload && payload.template;
+    const sections = template && Array.isArray(template.sections) ? template.sections : [];
+    if (sections.length < 2) return;
+    const document = element.ownerDocument || payload.document;
+    if (hookName === "beforeTransform") {
+      const entries = collectSectionElements(element, sections);
+      if (!entries.length) return;
+      for (let i = entries.length - 1; i >= 0; i -= 1) {
+        const { el, section } = entries[i];
+        if (!el.parentNode) continue;
+        const isFirst = i === 0;
+        if (isFirst && !section.style) continue;
+        const hr = document.createElement("hr");
+        if (section.style) hr.setAttribute(MARKER_ATTR, section.id);
+        if (isFirst) hr.setAttribute(FIRST_ATTR, "true");
+        el.parentNode.insertBefore(hr, el);
+      }
+    }
+    if (hookName === "afterTransform") {
+      const markers = safeQueryAll2(element, `hr[${MARKER_ATTR}]`);
+      for (let i = markers.length - 1; i >= 0; i -= 1) {
+        const hr = markers[i];
+        const section = findSection(sections, hr.getAttribute(MARKER_ATTR));
+        if (section && section.style && hr.parentNode) {
+          const metadata = WebImporter.Blocks.createBlock(document, {
+            name: "Section Metadata",
+            cells: { style: section.style }
+          });
+          hr.parentNode.insertBefore(metadata, hr.nextSibling);
+        }
+        hr.removeAttribute(MARKER_ATTR);
+        if (hr.hasAttribute(FIRST_ATTR)) {
+          hr.remove();
+        }
+      }
+      safeQueryAll2(element, `hr[${FIRST_ATTR}]`).forEach((hr) => hr.remove());
+    }
+  }
+
+  // tools/importer/transformers/ssactivewear-sidebar-fragment.js
+  var FRAGMENT_PATH = "/fragments/sidebar-nav";
+  var BLOCK_NAME = "dropdown-nav";
+  function transform3(hookName, element, payload) {
+    if (hookName !== "beforeTransform") return;
+    const { document, params } = payload;
+    const blocks = (payload.pageBlocks || []).filter((b) => b.name === BLOCK_NAME && b.element && element.contains(b.element));
+    if (!blocks.length) return;
+    const holder = document.createElement("div");
+    const first = blocks[0].element;
+    const anchor = document.createElement("div");
+    first.before(anchor);
+    blocks.forEach(({ element: el }) => {
+      holder.append(el);
+      try {
+        parse(el, { document, url: payload.url, params });
+      } catch (e) {
+        console.error("sidebar-nav fragment: dropdown-nav parse failed", e);
+      }
+    });
+    const link = document.createElement("a");
+    link.href = FRAGMENT_PATH;
+    link.textContent = FRAGMENT_PATH;
+    const fragmentBlock = WebImporter.Blocks.createBlock(document, { name: "Fragment", cells: [[link]] });
+    anchor.replaceWith(fragmentBlock);
+    if (params) {
+      params.fragments = params.fragments || [];
+      if (!params.fragments.some((f) => f.path === FRAGMENT_PATH)) {
+        params.fragments.push({ element: holder, path: FRAGMENT_PATH });
+      }
+    }
+  }
+
+  // tools/importer/import-about-landing.js
+  var PAGE_TEMPLATE = {
+    "name": "about-landing",
+    "urls": [
+      "https://www.ssactivewear.com/about"
+    ],
+    "description": "Section landing page built from repeated cards linking to sub-pages",
+    "blocks": [
+      {
+        "name": "dropdown-nav",
+        "instances": [
+          ".leftnav--resource-nav > section > div"
+        ]
+      },
+      {
+        "name": "hero-banner",
+        "instances": [
+          "div.rm_hero-video",
+          "div.rm_s4-cnt > div.rm_position-relative"
+        ]
+      },
+      {
+        "name": "columns-media",
+        "instances": [
+          "div.rm_s1-cnt",
+          "div.rm_s3-cnt > div.rm_bg-primary-solid > div.rm_row",
+          "div.rm_s5-cnt div.rm_row.rm_align-items-stretch",
+          "div.rm_s6-cnt > div.rm_position-relative:not(.rm_d-flex)"
+        ]
+      },
+      {
+        "name": "cards-logos",
+        "instances": [
+          "div.rm_s2-cnt div.rm_row.rm_row-cols-lg-4"
+        ]
+      },
+      {
+        "name": "product-color-swatches",
+        "instances": [
+          "div.rm_s3-cnt div.rm_wrap-fluid"
+        ]
+      },
+      {
+        "name": "cards-feature",
+        "instances": [
+          "div.rm_s4-cnt > div.rm_bg-cobalt > div.rm_row",
+          "div.rm_s4-cnt > div.rm_bg-primary-solid > div.rm_row"
+        ]
+      },
+      {
+        "name": "steps",
+        "instances": [
+          "div.rm_s6-cnt > div.rm_bg-quaternary > div.rm_flex-column"
+        ]
+      },
+      {
+        "name": "accordion-faq",
+        "instances": [
+          "div.rm_row.rm_gx-0.rm_gap-9.rm_gap-lg-0.rm_py-9"
+        ]
+      }
+    ],
+    "removeSelectors": [
+      "div.rm_d-block.rm_d-lg-none",
+      "button.rm_hero-video__play",
+      "div.rm_hero-video__shade"
+    ],
+    "sections": [
+      {
+        "id": "breadcrumb",
+        "name": "breadcrumb",
+        "selector": [
+          "#M_M_zContent > div > ul"
+        ],
+        "style": null,
+        "blocks": [],
+        "defaultContent": [
+          "#M_M_zContent > div > ul"
+        ]
+      },
+      {
+        "id": "sidebar-nav",
+        "name": "sidebar-nav",
+        "selector": [
+          ".leftnav--resource-nav"
+        ],
+        "style": null,
+        "blocks": [
+          "dropdown-nav"
+        ],
+        "defaultContent": []
+      },
+      {
+        "id": "video-hero",
+        "name": "video-hero",
+        "selector": [
+          "div.rm_hero-video"
+        ],
+        "style": null,
+        "blocks": [
+          "hero-banner"
+        ],
+        "defaultContent": []
+      },
+      {
+        "id": "intro",
+        "name": "intro",
+        "selector": [
+          "div.rm_hero-cnt > div.rm_bg-primary-solid"
+        ],
+        "style": "dark",
+        "blocks": [],
+        "defaultContent": [
+          "div.rm_hero-cnt > div.rm_bg-primary-solid"
+        ]
+      },
+      {
+        "id": "partner",
+        "name": "partner",
+        "selector": [
+          "div.rm_s1.rm_section"
+        ],
+        "style": "dark",
+        "blocks": [
+          "columns-media"
+        ],
+        "defaultContent": []
+      },
+      {
+        "id": "brands",
+        "name": "brands",
+        "selector": [
+          "div.rm_s2.rm_section"
+        ],
+        "style": "cobalt",
+        "blocks": [
+          "cards-logos"
+        ],
+        "defaultContent": [
+          "div.rm_s2-cnt div.rm_text-center"
+        ]
+      },
+      {
+        "id": "network",
+        "name": "network",
+        "selector": [
+          "div.rm_s3-cnt > div.rm_bg-primary-solid"
+        ],
+        "style": "dark",
+        "blocks": [
+          "columns-media"
+        ],
+        "defaultContent": []
+      },
+      {
+        "id": "network-stats",
+        "name": "network-stats",
+        "selector": [
+          "div.rm_s3-cnt > div:not(.rm_bg-primary-solid)"
+        ],
+        "style": "stats-photo",
+        "blocks": [
+          "product-color-swatches"
+        ],
+        "defaultContent": []
+      },
+      {
+        "id": "resources-hero",
+        "name": "resources-hero",
+        "selector": [
+          "div.rm_s4-cnt > div.rm_position-relative"
+        ],
+        "style": null,
+        "blocks": [
+          "hero-banner"
+        ],
+        "defaultContent": []
+      },
+      {
+        "id": "business-solutions",
+        "name": "business-solutions",
+        "selector": [
+          "div.rm_s4-cnt > div.rm_bg-cobalt"
+        ],
+        "style": "cobalt",
+        "blocks": [
+          "cards-feature"
+        ],
+        "defaultContent": [
+          "div.rm_s4-cnt > div.rm_bg-cobalt > div.rm_text-center"
+        ]
+      },
+      {
+        "id": "tools",
+        "name": "tools",
+        "selector": [
+          "div.rm_s4-cnt > div.rm_bg-primary-solid"
+        ],
+        "style": "dark",
+        "blocks": [
+          "cards-feature"
+        ],
+        "defaultContent": []
+      },
+      {
+        "id": "sustainability",
+        "name": "sustainability",
+        "selector": [
+          "div.rm_s5.rm_section"
+        ],
+        "style": "stats-photo",
+        "blocks": [
+          "columns-media"
+        ],
+        "defaultContent": []
+      },
+      {
+        "id": "vision",
+        "name": "vision",
+        "selector": [
+          "div.rm_s6-cnt > div.rm_position-relative:not(.rm_d-flex)"
+        ],
+        "style": "dark",
+        "blocks": [
+          "columns-media"
+        ],
+        "defaultContent": []
+      },
+      {
+        "id": "values",
+        "name": "values",
+        "selector": [
+          "div.rm_s6-cnt > div.rm_bg-quaternary"
+        ],
+        "style": "slate",
+        "blocks": [
+          "steps"
+        ],
+        "defaultContent": [
+          "div.rm_s6-cnt > div.rm_bg-quaternary > h2"
+        ]
+      },
+      {
+        "id": "careers",
+        "name": "careers",
+        "selector": [
+          "div.rm_s6-cnt > div.rm_bg-primary-solid"
+        ],
+        "style": "dark",
+        "blocks": [],
+        "defaultContent": [
+          "div.rm_s6-cnt > div.rm_bg-primary-solid"
+        ]
+      },
+      {
+        "id": "faq",
+        "name": "faq",
+        "selector": [
+          "div.rm_row.rm_gx-0.rm_gap-9.rm_gap-lg-0.rm_py-9"
+        ],
+        "style": null,
+        "blocks": [
+          "accordion-faq"
+        ],
+        "defaultContent": []
+      }
+    ],
+    "pageCleanup": {
+      "https://www.ssactivewear.com/about": [
+        "div.onetrust-pc-dark-filter.ot-fade-in",
+        "#onetrust-banner-sdk",
+        "#be-frame",
+        "#onetrust-style",
+        "#onetrust-consent-sdk",
+        "#popupHeading",
+        "#modalOverlay",
+        "#modalPopupBody",
+        "#modalPopupBodyNonreturnable"
+      ]
+    }
+  };
+  var parsers = {
+    "dropdown-nav": parse,
+    "hero-banner": parse2,
+    "columns-media": parse3,
+    "cards-logos": parse4,
+    "product-color-swatches": parse5,
+    "cards-feature": parse6,
+    "steps": parse7,
+    "accordion-faq": parse8
+  };
+  var sectionTransformers = [transform2];
+  var fragmentTransformers = [transform3];
+  var lateTransformers = [...sectionTransformers, ...fragmentTransformers];
+  var correctionTransformers = [];
+  var transformers = [transform, ...lateTransformers, ...correctionTransformers];
+  var earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
+  var CATALOG = Boolean(PAGE_TEMPLATE.pageCleanup || PAGE_TEMPLATE.blocks.some((b) => b.pageInstances));
+  function executeTransformers(hookName, element, payload, list = transformers) {
+    var _a, _b;
+    const enhancedPayload = __spreadProps(__spreadValues({}, payload), { template: ((_b = (_a = payload.params) == null ? void 0 : _a.targets) == null ? void 0 : _b.template) || PAGE_TEMPLATE });
+    list.forEach((fn) => {
+      try {
+        fn(hookName, element, enhancedPayload);
+      } catch (e) {
+        console.error(`Transformer failed at ${hookName}:`, e);
+      }
+    });
+  }
+  function findBlocksOnPage(document, template, url) {
+    const pageBlocks = [];
+    const pageKey = (u) => {
+      try {
+        const { origin, pathname } = new URL(u);
+        return `${origin}${pathname.replace(/\/$/, "")}`;
+      } catch (e) {
+        return u;
+      }
+    };
+    const key = pageKey(url);
+    const claim = (blockDef, selector) => {
+      let matches = [];
+      try {
+        matches = document.querySelectorAll(selector);
+      } catch (e) {
+        return;
+      }
+      matches.forEach((element) => {
+        if (pageBlocks.some((b) => b.element === element || b.element.contains(element) || element.contains(b.element))) return;
+        pageBlocks.push({ name: blockDef.name, selector, element });
+      });
+    };
+    template.blocks.forEach((blockDef) => {
+      const entry = Object.entries(blockDef.pageInstances || {}).find(([u]) => pageKey(u) === key);
+      (entry ? entry[1] : []).forEach((selector) => claim(blockDef, selector));
+    });
+    template.blocks.forEach((blockDef) => (blockDef.instances || []).forEach((selector) => claim(blockDef, selector)));
+    return pageBlocks;
+  }
+  function markPageTargets(payload) {
+    const { document, params } = payload;
+    executeTransformers("beforeTransform", document.body, payload, earlyTransformers);
+    const blocks = findBlocksOnPage(document, PAGE_TEMPLATE, params.originalURL).map(({ name, selector, element }, i) => {
+      element.setAttribute("data-excat-block", String(i));
+      return { name, selector };
+    });
+    const sections = (PAGE_TEMPLATE.sections || []).map((section, i) => {
+      const targets = [];
+      (section.selector || []).forEach((s) => {
+        try {
+          document.querySelectorAll(s).forEach((el) => {
+            if (!el.hasAttribute("data-excat-section")) targets.push(el);
+          });
+        } catch (e) {
+        }
+      });
+      if (!targets.length) return section;
+      targets.forEach((el) => el.setAttribute("data-excat-section", String(i)));
+      return __spreadProps(__spreadValues({}, section), { selector: [`[data-excat-section="${i}"]`] });
+    });
+    params.targets = { blocks, template: __spreadProps(__spreadValues({}, PAGE_TEMPLATE), { sections }) };
+  }
+  var import_about_landing_default = {
+    preprocess: (payload) => {
+      if (CATALOG) markPageTargets(payload);
+    },
+    transform: (payload) => {
+      const { document, url, params } = payload;
+      const main = document.body;
+      params.fragments = [];
+      if (!params.targets) markPageTargets(payload);
+      const pageBlocks = params.targets.blocks.map((block, i) => __spreadProps(__spreadValues({}, block), { element: document.querySelector(`[data-excat-block="${i}"]`) })).filter((block) => block.element);
+      executeTransformers("beforeTransform", main, __spreadProps(__spreadValues({}, payload), { pageBlocks }), lateTransformers);
+      pageBlocks.forEach((block) => {
+        if (!main.contains(block.element)) return;
+        const parser = parsers[block.name];
+        if (!parser) return;
+        try {
+          parser(block.element, { document, url, params });
+        } catch (e) {
+          console.error(`Failed to parse ${block.name} (${block.selector}):`, e);
+        }
+      });
+      executeTransformers("afterTransform", main, payload);
+      main.appendChild(document.createElement("hr"));
+      WebImporter.rules.createMetadata(main, document);
+      WebImporter.rules.transformBackgroundImages(main, document);
+      WebImporter.rules.adjustImageUrls(main, url, params.originalURL);
+      params.fragments.forEach(({ element }) => {
+        executeTransformers("afterTransform", element, payload, earlyTransformers);
+        WebImporter.rules.transformBackgroundImages(element, document);
+        WebImporter.rules.adjustImageUrls(element, url, params.originalURL);
+      });
+      const rawPath = new URL(params.originalURL).pathname.replace(/\/$/, "").replace(/\.html?$/, "");
+      const path = WebImporter.FileUtils.sanitizePath(rawPath === "" ? "/index" : rawPath);
+      return [{
+        element: main,
+        path,
+        report: { title: document.title, template: PAGE_TEMPLATE.name, blocks: pageBlocks.map((b) => b.name) }
+      }, ...params.fragments];
+    }
+  };
+  return __toCommonJS(import_about_landing_exports);
+})();

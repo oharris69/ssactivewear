@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/augusta_sportswear/4396",
+  "path": "p/augusta-sportswear/4396",
+  "timestamp": "2026-12-01T23:09:11.944Z",
+  "title": "Augusta Sportswear 4396 - Youth Medalist 2.0 Jacket",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

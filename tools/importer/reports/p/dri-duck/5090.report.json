@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/dri_duck/5090",
+  "path": "p/dri-duck/5090",
+  "timestamp": "2026-12-01T23:11:07.104Z",
+  "title": "DRI DUCK 5090 - Men's Laredo Boulder Cloth™ Canvas Jacket with Thermal Lining",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

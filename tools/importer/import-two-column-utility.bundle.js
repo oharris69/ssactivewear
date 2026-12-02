@@ -1,0 +1,749 @@
+/* eslint-disable */
+var CustomImportScript = (() => {
+  var __defProp = Object.defineProperty;
+  var __defProps = Object.defineProperties;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __propIsEnum = Object.prototype.propertyIsEnumerable;
+  var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __spreadValues = (a, b) => {
+    for (var prop in b || (b = {}))
+      if (__hasOwnProp.call(b, prop))
+        __defNormalProp(a, prop, b[prop]);
+    if (__getOwnPropSymbols)
+      for (var prop of __getOwnPropSymbols(b)) {
+        if (__propIsEnum.call(b, prop))
+          __defNormalProp(a, prop, b[prop]);
+      }
+    return a;
+  };
+  var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // tools/importer/import-two-column-utility.js
+  var import_two_column_utility_exports = {};
+  __export(import_two_column_utility_exports, {
+    default: () => import_two_column_utility_default
+  });
+
+  // tools/importer/parsers/dropdown-nav.js
+  function parse(element, { document }) {
+    const labelEl = element.querySelector(":scope > label, label.label_plus, label") || element.querySelector("h1, h2, h3, h4, h5, h6, strong");
+    const labelText = labelEl ? labelEl.textContent.replace(/\s+/g, " ").trim() : "";
+    const labelCell = document.createElement("p");
+    labelCell.textContent = labelText || "Menu";
+    let list = element.querySelector("article ul, article ol, ul, ol");
+    if (list) {
+      list = list.cloneNode(true);
+    } else {
+      list = document.createElement("ul");
+      element.querySelectorAll("a[href]").forEach((a) => {
+        const li = document.createElement("li");
+        li.append(a.cloneNode(true));
+        list.append(li);
+      });
+    }
+    const listed = new Set([...list.querySelectorAll("a[href]")].map((a) => a.getAttribute("href") + a.textContent.trim()));
+    element.querySelectorAll("a[href]").forEach((a) => {
+      const key = a.getAttribute("href") + a.textContent.trim();
+      if (!listed.has(key) && !a.closest("ul, ol")) {
+        const li = document.createElement("li");
+        li.append(a.cloneNode(true));
+        list.append(li);
+        listed.add(key);
+      }
+    });
+    const cells = [];
+    if (list.querySelector("a[href]") || list.textContent.trim()) {
+      cells.push([labelCell, list]);
+    } else {
+      cells.push([labelCell, ""]);
+    }
+    const block = WebImporter.Blocks.createBlock(document, { name: "dropdown-nav", cells });
+    element.replaceWith(block);
+  }
+
+  // tools/importer/parsers/password-reset-form.js
+  function text(el) {
+    return (el && el.textContent ? el.textContent : "").replace(/\s+/g, " ").trim();
+  }
+  function cleanParagraph(document, p) {
+    const out = document.createElement("p");
+    p.childNodes.forEach((n) => {
+      if (n.nodeType === 3) out.append(n.textContent.replace(/\s+/g, " "));
+      else if (n.nodeType === 1 && n.tagName === "A") {
+        const a = document.createElement("a");
+        a.href = n.getAttribute("href") || "";
+        a.textContent = text(n);
+        out.append(a);
+      } else if (n.nodeType === 1 && !["SCRIPT", "STYLE", "INPUT", "SVG"].includes(n.tagName)) {
+        out.append(text(n));
+      }
+    });
+    out.normalize();
+    if (out.firstChild && out.firstChild.nodeType === 3) out.firstChild.textContent = out.firstChild.textContent.replace(/^\s+/, "");
+    if (out.lastChild && out.lastChild.nodeType === 3) out.lastChild.textContent = out.lastChild.textContent.replace(/\s+$/, "");
+    return text(out) ? out : null;
+  }
+  function parse2(element, { document }) {
+    const cells = [];
+    const title = element.querySelector("#res_mod h1, #M_M_zContent h1");
+    if (title && text(title)) {
+      const h1 = document.createElement("h1");
+      h1.textContent = text(title);
+      element.before(h1, document.createElement("hr"));
+    }
+    const intro = document.createElement("div");
+    [...element.querySelectorAll("#res_mod p, #M_M_zContent p")].forEach((p) => {
+      const cp = cleanParagraph(document, p);
+      if (cp) intro.append(cp);
+    });
+    if (intro.children.length) cells.push([intro]);
+    const form = element.querySelector("#M_M_Panel1 .form, .formCenter .form, #M_M_Panel1") || element;
+    const formHeading = form.querySelector("h1, h2, h3");
+    if (formHeading && text(formHeading) && formHeading !== title) {
+      const h2 = document.createElement("h2");
+      h2.textContent = text(formHeading);
+      cells.push([h2]);
+    }
+    [...form.querySelectorAll("label")].forEach((label) => {
+      const l = text(label);
+      if (!l || /captcha/i.test(l)) return;
+      const type = /e-?mail/i.test(l) ? "email" : /password/i.test(l) ? "password" : "text";
+      cells.push([l, type]);
+    });
+    const submit = form.querySelector('input[type="submit"], input.button, button');
+    const submitLabel = submit && (submit.getAttribute("value") || text(submit)) || "Reset Password";
+    cells.push([submitLabel]);
+    const block = WebImporter.Blocks.createBlock(document, { name: "password-reset-form", cells });
+    element.replaceWith(block);
+  }
+
+  // tools/importer/transformers/ssactivewear-cleanup.js
+  var CATALOG_RULES = [
+    '[id*="onetrust"]',
+    'body [class*="popup"]:not(nav *)',
+    'body [class*="modal"]:not(nav *)'
+  ];
+  var CHROME_SELECTORS = [
+    "#sticky",
+    "#M_zFooter",
+    "#M_zHotJar",
+    "#M_zDelighted",
+    "#M_zJustUno",
+    "#M_zLiveChat",
+    "#M_zFingerprint",
+    "#M_zUsableNet",
+    "#M_zBrandlock",
+    "#M_MLSub_Panel1",
+    "#usntA42Txt",
+    "#usntA42Icon",
+    "#header_placeholder",
+    "#be-chat-container",
+    // OneTrust privacy-notice language switcher (widget, not content)
+    "div.ot-privacy-notice-language-dropdown-container"
+  ];
+  var NON_CONTENT_SELECTORS = ["script", "noscript", "style", "link"];
+  var TRACKING_ATTRS = ["onclick", "onload", "onerror", "onmouseover", "onmouseout", "onchange", "onsubmit"];
+  function getContentRoot(element) {
+    const doc = element.ownerDocument || element;
+    return element.querySelector("main") || element.querySelector("#M_M_zContent") || doc.querySelector && (doc.querySelector("main") || doc.querySelector("#M_M_zContent")) || null;
+  }
+  function normalizeUrl(url) {
+    if (!url) return "";
+    try {
+      const u = new URL(url);
+      return `${u.hostname.replace(/^www\./, "")}${u.pathname.replace(/\/+$/, "").toLowerCase()}`;
+    } catch (e) {
+      return String(url).split(/[?#]/)[0].replace(/^https?:\/\/(www\.)?/, "").replace(/\/+$/, "").toLowerCase();
+    }
+  }
+  function getPageUrl(element, payload) {
+    const p = payload || {};
+    const candidates = [
+      p.url,
+      p.originalURL,
+      p.params && p.params.originalURL,
+      p.document && p.document.location && p.document.location.href
+    ];
+    const doc = element.ownerDocument || element;
+    if (doc) {
+      const canonical = doc.querySelector && doc.querySelector('link[rel="canonical"]');
+      if (canonical) candidates.push(canonical.getAttribute("href"));
+      const xdefault = doc.querySelector && doc.querySelector('link[rel="alternate"][hreflang="x-default"]');
+      if (xdefault) candidates.push(xdefault.getAttribute("href"));
+    }
+    return candidates.find((c) => c && /^https?:\/\//.test(c) && !/localhost/.test(c)) || "";
+  }
+  function findPageSelectors(template, pageUrl) {
+    if (!template) return null;
+    const target = normalizeUrl(pageUrl);
+    if (!target) return null;
+    const instances = template.pageInstances;
+    if (instances) {
+      const list = Array.isArray(instances) ? instances : Object.keys(instances).map((url) => ({ url, cleanup: instances[url] }));
+      const hit = list.find((i) => i && normalizeUrl(i.url) === target);
+      if (hit) {
+        const sels = hit.pageCleanup || hit.cleanup || hit.selectors;
+        if (Array.isArray(sels)) return sels;
+      }
+    }
+    const pageCleanup = template.pageCleanup;
+    if (pageCleanup && typeof pageCleanup === "object") {
+      const key = Object.keys(pageCleanup).find((k) => normalizeUrl(k) === target);
+      if (key && Array.isArray(pageCleanup[key])) return pageCleanup[key];
+    }
+    return null;
+  }
+  function safeQueryAll(root, selector) {
+    try {
+      return [...root.querySelectorAll(selector)];
+    } catch (e) {
+      return [];
+    }
+  }
+  function isProtected(el, contentRoot) {
+    if (!contentRoot) return false;
+    return el === contentRoot || el.contains(contentRoot);
+  }
+  function replayPageCleanup(element, selectors, contentRoot) {
+    selectors.forEach((entry) => {
+      const selector = typeof entry === "string" ? entry : entry && entry.selector;
+      if (!selector) return;
+      const matches = safeQueryAll(element, selector);
+      if (matches.length !== 1) return;
+      if (isProtected(matches[0], contentRoot)) return;
+      matches[0].remove();
+    });
+  }
+  function applyCatalogRules(element, contentRoot) {
+    CATALOG_RULES.forEach((rule) => {
+      safeQueryAll(element, rule).forEach((el) => {
+        if (!el.isConnected) return;
+        if (contentRoot && (contentRoot.contains(el) || isProtected(el, contentRoot))) return;
+        el.remove();
+      });
+    });
+  }
+  function transform(hookName, element, payload) {
+    if (hookName === "beforeTransform") {
+      const template = payload && payload.template;
+      const contentRoot = getContentRoot(element);
+      const pageSelectors = findPageSelectors(template, getPageUrl(element, payload));
+      if (pageSelectors) {
+        replayPageCleanup(element, pageSelectors, contentRoot);
+      }
+      applyCatalogRules(element, contentRoot);
+      safeQueryAll(element, 'a[href^="javascript"]').forEach((a) => {
+        const m = /(?:openWindow|downloadFile)\(\s*['"]([^'"]+)['"]/.exec(decodeURIComponent(a.getAttribute("href") || ""));
+        if (m) a.setAttribute("href", new URL(m[1], "https://www.ssactivewear.com/").href);
+        else if (/openDesignsDN/.test(a.getAttribute("href") || "")) a.setAttribute("href", "https://www.ssactivewear.com/Home/DesignDN.aspx?ID=Designs");
+        else if (/showAlert\(.*login/i.test(decodeURIComponent(a.getAttribute("href") || ""))) a.setAttribute("href", "https://www.ssactivewear.com/myaccount/login");
+      });
+      safeQueryAll(element, 'div[class*="rm_h"], span[class*="rm_h"]').forEach((el) => {
+        const cls = [...el.classList].find((c) => /^rm_h[1-6]$/.test(c));
+        if (cls && !el.children.length && /^[$]?[\d.,]+\s*[A-Za-z+%*]{0,3}$/.test(el.textContent.trim())) {
+          el.classList.remove(cls);
+        }
+      });
+      (template && template.removeSelectors || []).forEach((selector) => {
+        safeQueryAll(element, selector).forEach((el) => {
+          if (el.isConnected && !isProtected(el, contentRoot)) el.remove();
+        });
+      });
+      safeQueryAll(element, "#__responsibleproducts > div").forEach((box) => {
+        if (!box.textContent.trim()) return;
+        box.querySelectorAll("u").forEach((u) => u.replaceWith(...u.childNodes));
+        const p = box.ownerDocument.createElement("p");
+        p.append(...box.childNodes);
+        box.replaceWith(p);
+      });
+      safeQueryAll(element, "#M_M_zBread ul.breadcrumbs > ul").forEach((inner) => {
+        const outer = inner.parentElement;
+        if (!outer) return;
+        outer.append(...inner.children);
+        inner.remove();
+      });
+      safeQueryAll(element, ".sitemap .group > b").forEach((b) => {
+        const label = (b.textContent || "").replace(/\s+/g, " ").trim();
+        if (!label) return;
+        const h3 = b.ownerDocument.createElement("h3");
+        h3.textContent = label;
+        b.replaceWith(h3);
+      });
+      safeQueryAll(element, ".sitemap .group > a.accent").forEach((a) => {
+        const label = (a.textContent || "").replace(/\s+/g, " ").trim();
+        if (!label) return;
+        const h3 = a.ownerDocument.createElement("h3");
+        const link = a.ownerDocument.createElement("a");
+        link.href = a.getAttribute("href") || "";
+        link.textContent = label;
+        h3.append(link);
+        a.replaceWith(h3);
+      });
+      const slug = (t) => t.toLowerCase().replace(/[^\w\s-]/g, "").replace(/\s/g, "-");
+      const brandIds = {};
+      safeQueryAll(element, ".brand-group").forEach((group) => {
+        const doc = group.ownerDocument;
+        const heading = group.querySelector(":scope > .brand-group-heading");
+        if (heading) {
+          const label = (heading.textContent || "").replace(/\s+/g, " ").replace(/\s*\(/, " (").trim();
+          const h3 = doc.createElement("h3");
+          h3.textContent = label;
+          heading.replaceWith(h3);
+          if (group.id) brandIds[group.id] = slug(label);
+        }
+        const brands = group.querySelector(":scope > .brands");
+        if (brands) {
+          const ul = doc.createElement("ul");
+          [...brands.querySelectorAll("a[href]")].forEach((a) => {
+            const li = doc.createElement("li");
+            const link = doc.createElement("a");
+            link.href = a.getAttribute("href");
+            link.textContent = (a.textContent || "").trim();
+            li.append(link);
+            ul.append(li);
+          });
+          brands.replaceWith(ul);
+        }
+      });
+      safeQueryAll(element, '.brand-navigation a[href^="#"]').forEach((a) => {
+        const id = decodeURIComponent((a.getAttribute("href") || "").slice(1));
+        if (brandIds[id] !== void 0) a.setAttribute("href", `#${brandIds[id]}`);
+      });
+      if (element.querySelector("#productMainContainer.itemPage")) {
+        const doc = element.ownerDocument;
+        const retag = (el, tag) => {
+          const h = doc.createElement(tag);
+          h.append(...el.childNodes);
+          el.replaceWith(h);
+          return h;
+        };
+        safeQueryAll(element, "#M_M_zTitle h3.style-title").forEach((h) => retag(h, "h1"));
+        safeQueryAll(element, "#M_M_zInfo > label").forEach((l) => {
+          const label = (l.textContent || "").replace(/\s+/g, " ").trim();
+          if (!label) {
+            l.remove();
+            return;
+          }
+          const h2 = doc.createElement("h2");
+          h2.textContent = label;
+          l.replaceWith(h2);
+        });
+        safeQueryAll(element, "#M_M_zComparable h4").forEach((h) => retag(h, "h2"));
+        safeQueryAll(element, '#M_M_zRegisterPL a[href*="/myaccount/login"]').forEach((a) => {
+          if (a.closest("strong, em, b")) return;
+          const strong = doc.createElement("strong");
+          a.replaceWith(strong);
+          strong.append(a);
+        });
+      }
+      safeQueryAll(element, "a.rm_btn").forEach((a) => {
+        if (a.closest("strong, em, b")) return;
+        const strong = a.ownerDocument.createElement("strong");
+        a.replaceWith(strong);
+        strong.append(a);
+      });
+    }
+    if (hookName === "afterTransform") {
+      const contentRoot = getContentRoot(element);
+      CHROME_SELECTORS.forEach((selector) => {
+        safeQueryAll(element, selector).forEach((el) => {
+          if (!el.isConnected || isProtected(el, contentRoot)) return;
+          el.remove();
+        });
+      });
+      safeQueryAll(element, 'div[class*="rm_h"], span[class*="rm_h"]').forEach((el) => {
+        if (el.closest("table")) return;
+        const cls = [...el.classList].find((c) => /^rm_h[1-6]$/.test(c));
+        if (!cls || el.querySelector("div, p, ul, ol, table, img") || !el.textContent.trim()) return;
+        const h = el.ownerDocument.createElement(`h${cls.slice(-1)}`);
+        h.append(...el.childNodes);
+        el.replaceWith(h);
+      });
+      safeQueryAll(element, "div, span, p").forEach((el) => {
+        if (!el.isConnected || el.closest("table")) return;
+        const t = (el.textContent || "").replace(/\s+/g, " ").trim();
+        if (/^(word ){20,}word$/.test(t) || /^(mmMwWLliI0fiflO&1\s*)+$/.test(t) || /^(mgctlbx\S*\s*)+$/.test(t)) el.remove();
+      });
+      safeQueryAll(element, "br").forEach((br) => {
+        var _a;
+        if (br.parentElement === element && !((_a = br.previousElementSibling) == null ? void 0 : _a.matches("p, ul, ol, table, h1, h2, h3, h4, h5, h6"))) br.remove();
+      });
+      NON_CONTENT_SELECTORS.forEach((selector) => {
+        safeQueryAll(element, selector).forEach((el) => el.remove());
+      });
+      safeQueryAll(element, 'hr[class*="rm_"]').forEach((hr) => hr.remove());
+      safeQueryAll(element, "iframe").forEach((iframe) => {
+        if (iframe.closest(".rm_map-wrap") || iframe.closest("table")) return;
+        if (contentRoot && contentRoot.contains(iframe)) return;
+        iframe.remove();
+      });
+      safeQueryAll(element, "*").forEach((el) => {
+        TRACKING_ATTRS.forEach((attr) => {
+          if (el.hasAttribute(attr)) el.removeAttribute(attr);
+        });
+        [...el.attributes].forEach((attr) => {
+          if (/^data-(gtm|ga|track|analytics|optanon)/i.test(attr.name)) el.removeAttribute(attr.name);
+        });
+      });
+    }
+  }
+
+  // tools/importer/transformers/ssactivewear-sections.js
+  var MARKER_ATTR = "data-excat-section-id";
+  var FIRST_ATTR = "data-excat-section-first";
+  function safeQueryAll2(root, selector) {
+    try {
+      return [...root.querySelectorAll(selector)];
+    } catch (e) {
+      return [];
+    }
+  }
+  function isMeaningful(el) {
+    if ((el.textContent || "").trim()) return true;
+    return !!el.querySelector("img, picture, video, iframe, svg, table, form, input");
+  }
+  function collectSectionElements(element, sections) {
+    const claimed = /* @__PURE__ */ new Set();
+    const entries = [];
+    sections.forEach((section) => {
+      const selectors = Array.isArray(section.selector) ? section.selector : [section.selector];
+      selectors.filter(Boolean).forEach((selector) => {
+        safeQueryAll2(element, selector).forEach((el) => {
+          if (claimed.has(el) || !isMeaningful(el)) return;
+          claimed.add(el);
+          entries.push({ el, section });
+        });
+      });
+    });
+    const outer = entries.filter(({ el }) => !entries.some((o) => o.el !== el && o.el.contains(el)));
+    outer.sort((a, b) => {
+      if (a.el === b.el) return 0;
+      return a.el.compareDocumentPosition(b.el) & 4 ? -1 : 1;
+    });
+    return outer;
+  }
+  function findSection(sections, id) {
+    return sections.find((s) => s.id === id);
+  }
+  function transform2(hookName, element, payload) {
+    const template = payload && payload.template;
+    const sections = template && Array.isArray(template.sections) ? template.sections : [];
+    if (sections.length < 2) return;
+    const document = element.ownerDocument || payload.document;
+    if (hookName === "beforeTransform") {
+      const entries = collectSectionElements(element, sections);
+      if (!entries.length) return;
+      for (let i = entries.length - 1; i >= 0; i -= 1) {
+        const { el, section } = entries[i];
+        if (!el.parentNode) continue;
+        const isFirst = i === 0;
+        if (isFirst && !section.style) continue;
+        const hr = document.createElement("hr");
+        if (section.style) hr.setAttribute(MARKER_ATTR, section.id);
+        if (isFirst) hr.setAttribute(FIRST_ATTR, "true");
+        el.parentNode.insertBefore(hr, el);
+      }
+    }
+    if (hookName === "afterTransform") {
+      const markers = safeQueryAll2(element, `hr[${MARKER_ATTR}]`);
+      for (let i = markers.length - 1; i >= 0; i -= 1) {
+        const hr = markers[i];
+        const section = findSection(sections, hr.getAttribute(MARKER_ATTR));
+        if (section && section.style && hr.parentNode) {
+          const metadata = WebImporter.Blocks.createBlock(document, {
+            name: "Section Metadata",
+            cells: { style: section.style }
+          });
+          hr.parentNode.insertBefore(metadata, hr.nextSibling);
+        }
+        hr.removeAttribute(MARKER_ATTR);
+        if (hr.hasAttribute(FIRST_ATTR)) {
+          hr.remove();
+        }
+      }
+      safeQueryAll2(element, `hr[${FIRST_ATTR}]`).forEach((hr) => hr.remove());
+    }
+  }
+
+  // tools/importer/transformers/ssactivewear-sidebar-fragment.js
+  var FRAGMENT_PATH = "/fragments/sidebar-nav";
+  var BLOCK_NAME = "dropdown-nav";
+  function transform3(hookName, element, payload) {
+    if (hookName !== "beforeTransform") return;
+    const { document, params } = payload;
+    const blocks = (payload.pageBlocks || []).filter((b) => b.name === BLOCK_NAME && b.element && element.contains(b.element));
+    if (!blocks.length) return;
+    const holder = document.createElement("div");
+    const first = blocks[0].element;
+    const anchor = document.createElement("div");
+    first.before(anchor);
+    blocks.forEach(({ element: el }) => {
+      holder.append(el);
+      try {
+        parse(el, { document, url: payload.url, params });
+      } catch (e) {
+        console.error("sidebar-nav fragment: dropdown-nav parse failed", e);
+      }
+    });
+    const link = document.createElement("a");
+    link.href = FRAGMENT_PATH;
+    link.textContent = FRAGMENT_PATH;
+    const fragmentBlock = WebImporter.Blocks.createBlock(document, { name: "Fragment", cells: [[link]] });
+    anchor.replaceWith(fragmentBlock);
+    if (params) {
+      params.fragments = params.fragments || [];
+      if (!params.fragments.some((f) => f.path === FRAGMENT_PATH)) {
+        params.fragments.push({ element: holder, path: FRAGMENT_PATH });
+      }
+    }
+  }
+
+  // tools/importer/import-two-column-utility.js
+  var PAGE_TEMPLATE = {
+    "name": "two-column-utility",
+    "urls": [
+      "https://www.ssactivewear.com/about/sitemap",
+      "https://www.ssactivewear.com/helpcenter/forgotpassword"
+    ],
+    "description": "Side-by-side utility page: a link list or form next to supporting content",
+    "blocks": [
+      {
+        "name": "dropdown-nav",
+        "instances": [
+          ".leftnav--resource-nav > section > div"
+        ],
+        "pageInstances": {
+          "https://www.ssactivewear.com/about/sitemap": [
+            "#M_M_zleftNav > section > div:nth-child(1)",
+            "#M_M_zleftNav > section > div:nth-child(2)",
+            "#M_M_zleftNav > section > div:nth-child(3)"
+          ],
+          "https://www.ssactivewear.com/helpcenter/forgotpassword": [
+            "#M_M_zleftNav > section > div:nth-child(1)",
+            "#M_M_zleftNav > section > div:nth-child(2)",
+            "#M_M_zleftNav > section > div:nth-child(3)"
+          ]
+        }
+      },
+      {
+        "name": "password-reset-form",
+        "instances": [
+          "div.right.forgotpassword"
+        ],
+        "pageInstances": {
+          "https://www.ssactivewear.com/helpcenter/forgotpassword": [
+            "#M_zMasterContentWrapper > div > div > div.right.forgotpassword"
+          ]
+        }
+      }
+    ],
+    "sections": [
+      {
+        "id": "sidebar-nav",
+        "name": "sidebar-nav",
+        "selector": [
+          ".leftnav--resource-nav"
+        ],
+        "style": null,
+        "blocks": [
+          "dropdown-nav"
+        ],
+        "defaultContent": []
+      },
+      {
+        "id": "sitemap-title",
+        "name": "sitemap-title",
+        "selector": [
+          ".sitemap > h1.title"
+        ],
+        "style": "sitemap",
+        "blocks": [],
+        "defaultContent": [
+          ".sitemap > h1.title"
+        ]
+      },
+      {
+        "id": "sitemap-groups",
+        "name": "sitemap-groups",
+        "selector": [
+          ".sitemap > h2"
+        ],
+        "style": "sitemap",
+        "blocks": [],
+        "defaultContent": [
+          ".sitemap > h2",
+          ".sitemap > div.group"
+        ]
+      },
+      {
+        "id": "plain-band",
+        "name": "plain-band",
+        "selector": [
+          "div.right.forgotpassword"
+        ],
+        "style": null,
+        "blocks": [
+          "password-reset-form"
+        ],
+        "defaultContent": []
+      }
+    ],
+    "pageCleanup": {
+      "https://www.ssactivewear.com/about/sitemap": [
+        "div.onetrust-pc-dark-filter.ot-fade-in",
+        "#onetrust-banner-sdk",
+        "#be-frame",
+        "#onetrust-style",
+        "#onetrust-consent-sdk",
+        "#popupHeading",
+        "#modalOverlay",
+        "#modalPopupBody",
+        "#modalPopupBodyNonreturnable"
+      ],
+      "https://www.ssactivewear.com/helpcenter/forgotpassword": [
+        "div.onetrust-pc-dark-filter.ot-fade-in",
+        "#onetrust-banner-sdk",
+        "#be-frame",
+        "#onetrust-style",
+        "#onetrust-consent-sdk",
+        "#popupHeading",
+        "#modalOverlay",
+        "#modalPopupBody",
+        "#modalPopupBodyNonreturnable"
+      ]
+    }
+  };
+  var parsers = {
+    "dropdown-nav": parse,
+    "password-reset-form": parse2
+  };
+  var sectionTransformers = [transform2];
+  var fragmentTransformers = [transform3];
+  var lateTransformers = [...sectionTransformers, ...fragmentTransformers];
+  var correctionTransformers = [];
+  var transformers = [transform, ...lateTransformers, ...correctionTransformers];
+  var earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
+  var CATALOG = Boolean(PAGE_TEMPLATE.pageCleanup || PAGE_TEMPLATE.blocks.some((b) => b.pageInstances));
+  function executeTransformers(hookName, element, payload, list = transformers) {
+    var _a, _b;
+    const enhancedPayload = __spreadProps(__spreadValues({}, payload), { template: ((_b = (_a = payload.params) == null ? void 0 : _a.targets) == null ? void 0 : _b.template) || PAGE_TEMPLATE });
+    list.forEach((fn) => {
+      try {
+        fn(hookName, element, enhancedPayload);
+      } catch (e) {
+        console.error(`Transformer failed at ${hookName}:`, e);
+      }
+    });
+  }
+  function findBlocksOnPage(document, template, url) {
+    const pageBlocks = [];
+    const pageKey = (u) => {
+      try {
+        const { origin, pathname } = new URL(u);
+        return `${origin}${pathname.replace(/\/$/, "")}`;
+      } catch (e) {
+        return u;
+      }
+    };
+    const key = pageKey(url);
+    const claim = (blockDef, selector) => {
+      let matches = [];
+      try {
+        matches = document.querySelectorAll(selector);
+      } catch (e) {
+        return;
+      }
+      matches.forEach((element) => {
+        if (pageBlocks.some((b) => b.element === element || b.element.contains(element) || element.contains(b.element))) return;
+        pageBlocks.push({ name: blockDef.name, selector, element });
+      });
+    };
+    template.blocks.forEach((blockDef) => {
+      const entry = Object.entries(blockDef.pageInstances || {}).find(([u]) => pageKey(u) === key);
+      (entry ? entry[1] : []).forEach((selector) => claim(blockDef, selector));
+    });
+    template.blocks.forEach((blockDef) => (blockDef.instances || []).forEach((selector) => claim(blockDef, selector)));
+    return pageBlocks;
+  }
+  function markPageTargets(payload) {
+    const { document, params } = payload;
+    executeTransformers("beforeTransform", document.body, payload, earlyTransformers);
+    const blocks = findBlocksOnPage(document, PAGE_TEMPLATE, params.originalURL).map(({ name, selector, element }, i) => {
+      element.setAttribute("data-excat-block", String(i));
+      return { name, selector };
+    });
+    const sections = (PAGE_TEMPLATE.sections || []).map((section, i) => {
+      const targets = [];
+      (section.selector || []).forEach((s) => {
+        try {
+          document.querySelectorAll(s).forEach((el) => {
+            if (!el.hasAttribute("data-excat-section")) targets.push(el);
+          });
+        } catch (e) {
+        }
+      });
+      if (!targets.length) return section;
+      targets.forEach((el) => el.setAttribute("data-excat-section", String(i)));
+      return __spreadProps(__spreadValues({}, section), { selector: [`[data-excat-section="${i}"]`] });
+    });
+    params.targets = { blocks, template: __spreadProps(__spreadValues({}, PAGE_TEMPLATE), { sections }) };
+  }
+  var import_two_column_utility_default = {
+    preprocess: (payload) => {
+      if (CATALOG) markPageTargets(payload);
+    },
+    transform: (payload) => {
+      const { document, url, params } = payload;
+      const main = document.body;
+      params.fragments = [];
+      if (!params.targets) markPageTargets(payload);
+      const pageBlocks = params.targets.blocks.map((block, i) => __spreadProps(__spreadValues({}, block), { element: document.querySelector(`[data-excat-block="${i}"]`) })).filter((block) => block.element);
+      executeTransformers("beforeTransform", main, __spreadProps(__spreadValues({}, payload), { pageBlocks }), lateTransformers);
+      pageBlocks.forEach((block) => {
+        if (!main.contains(block.element)) return;
+        const parser = parsers[block.name];
+        if (!parser) return;
+        try {
+          parser(block.element, { document, url, params });
+        } catch (e) {
+          console.error(`Failed to parse ${block.name} (${block.selector}):`, e);
+        }
+      });
+      executeTransformers("afterTransform", main, payload);
+      main.appendChild(document.createElement("hr"));
+      WebImporter.rules.createMetadata(main, document);
+      WebImporter.rules.transformBackgroundImages(main, document);
+      WebImporter.rules.adjustImageUrls(main, url, params.originalURL);
+      params.fragments.forEach(({ element }) => {
+        executeTransformers("afterTransform", element, payload, earlyTransformers);
+        WebImporter.rules.transformBackgroundImages(element, document);
+        WebImporter.rules.adjustImageUrls(element, url, params.originalURL);
+      });
+      const rawPath = new URL(params.originalURL).pathname.replace(/\/$/, "").replace(/\.html?$/, "");
+      const path = WebImporter.FileUtils.sanitizePath(rawPath === "" ? "/index" : rawPath);
+      return [{
+        element: main,
+        path,
+        report: { title: document.title, template: PAGE_TEMPLATE.name, blocks: pageBlocks.map((b) => b.name) }
+      }, ...params.fragments];
+    }
+  };
+  return __toCommonJS(import_two_column_utility_exports);
+})();

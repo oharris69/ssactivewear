@@ -1,0 +1,109 @@
+/* source grid: .rm_row .rm_gx-7 .rm_gy-7 (20px gutters via negative row margin + column padding) */
+.cards-logos {
+  margin: -20px -10px 0;
+  color: rgb(255 255 255);
+}
+
+.cards-logos .cards-logos-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cards-logos .cards-logos-tile {
+  min-width: 0;
+  margin: 0;
+  padding: 20px 10px 0;
+}
+
+/* source tile: .rm_px-7 .rm_py-6 .rm_bg-primary-solid .rm_border .rm_rounded-8 */
+.cards-logos .cards-logos-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 76px;
+  box-sizing: border-box;
+  padding: 16px 20px;
+  border: 1px solid var(--color-slate);
+  border-radius: 16px;
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+
+  /* names fit the 42px logo slot (3 lines mobile, 2 lines desktop) so tiles keep the source 76px height */
+  line-height: 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+main .cards-logos a.cards-logos-link:any-link {
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+/* source .rm_lift-stretched-2: tile lifts on hover */
+main .cards-logos a.cards-logos-link:any-link:hover,
+main .cards-logos a.cards-logos-link:any-link:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgb(0 0 0 / 25%);
+}
+
+.cards-logos .cards-logos-link picture {
+  display: contents;
+}
+
+.cards-logos .cards-logos-link img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 42px;
+  object-fit: contain;
+}
+
+.cards-logos .cards-logos-link p {
+  margin: 0;
+}
+
+@media (width >= 768px) {
+  .cards-logos .cards-logos-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cards-logos .cards-logos-link {
+    font-size: var(--body-font-size-m);
+    line-height: 20px;
+  }
+}
+
+@media (width >= 992px) {
+  .cards-logos .cards-logos-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards-logos .cards-logos-link {
+    transition: none;
+  }
+}
+
+/* full-bleed brand band (homepage): 6 tiles per row, centered intro */
+main > .section.flush.cards-logos-container > .default-content-wrapper {
+  max-width: 760px;
+  text-align: center;
+}
+
+@media (width >= 900px) {
+  main > .section.flush .cards-logos .cards-logos-list {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+main > .section.cobalt.cards-logos-container > .default-content-wrapper {
+  text-align: center;
+}

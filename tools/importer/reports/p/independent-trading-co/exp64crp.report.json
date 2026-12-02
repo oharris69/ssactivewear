@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/independent_trading_co/exp64crp",
+  "path": "p/independent-trading-co/exp64crp",
+  "timestamp": "2026-12-01T23:11:45.082Z",
+  "title": "Independent Trading Co. EXP64CRP - Women's Lightweight Quarter-Zip Pullover Crop Windbreaker",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

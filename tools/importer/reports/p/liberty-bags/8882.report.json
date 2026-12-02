@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/liberty_bags/8882",
+  "path": "p/liberty-bags/8882",
+  "timestamp": "2026-12-01T23:12:12.647Z",
+  "title": "Liberty Bags 8882 - Large Drawstring Pack with DUROcord",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

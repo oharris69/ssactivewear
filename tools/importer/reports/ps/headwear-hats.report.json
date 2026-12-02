@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/headwear-hats",
+  "path": "ps/headwear-hats",
+  "timestamp": "2026-12-01T23:49:14.024Z",
+  "title": "Wholesale Hats & Headwear | Filter by Fit & Fabric - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "accordion-faq"
+  ],
+  "importScript": "df5f85e48ef9"
+}

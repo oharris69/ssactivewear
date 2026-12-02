@@ -1,0 +1,27 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/about/business-solutions/fast",
+  "path": "about/business-solutions/fast",
+  "timestamp": "2026-12-01T23:57:50.739Z",
+  "title": "Business Solutions | Fast | S&S",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "columns-media",
+    "columns-media",
+    "columns-media",
+    "cards-feature",
+    "product-gallery",
+    "table-product-specs",
+    "table-product-specs",
+    "product-color-swatches",
+    "product-color-swatches",
+    "stats"
+  ],
+  "fragments": [
+    "fragments/sidebar-nav"
+  ],
+  "importScript": "f2d1bf62a729"
+}

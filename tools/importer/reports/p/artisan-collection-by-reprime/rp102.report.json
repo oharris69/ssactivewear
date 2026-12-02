@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/artisan_collection_by_reprime/rp102",
+  "path": "p/artisan-collection-by-reprime/rp102",
+  "timestamp": "2026-12-01T23:08:58.113Z",
+  "title": "Artisan Collection by Reprime RP102 - Organic Cotton Bib Apron",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

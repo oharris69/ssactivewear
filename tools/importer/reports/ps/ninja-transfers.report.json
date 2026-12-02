@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/ninja_transfers",
+  "path": "ps/ninja-transfers",
+  "timestamp": "2026-12-01T23:50:07.679Z",
+  "title": "Wholesale Ninja Transfers | Decorator Favorites - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "accordion-faq",
+    "columns-media",
+    "columns-media",
+    "cards-feature",
+    "cards-feature",
+    "cards-feature",
+    "steps",
+    "embed-iframe"
+  ],
+  "importScript": "df5f85e48ef9"
+}

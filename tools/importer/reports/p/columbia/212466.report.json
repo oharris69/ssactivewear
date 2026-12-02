@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/columbia/212466",
+  "path": "p/columbia/212466",
+  "timestamp": "2026-12-01T23:10:18.126Z",
+  "title": "Columbia 212466 - Women's PFG Tamiami™ II Short Sleeve Shirt",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "notice",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

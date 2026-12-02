@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/p/bulwark/clb3",
+  "path": "p/bulwark/clb3",
+  "timestamp": "2026-12-01T23:09:47.696Z",
+  "title": "Bulwark CLB3 - Women's Premium Coverall with CSA Compliant Reflective Trim",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "0392be922a00"
+}

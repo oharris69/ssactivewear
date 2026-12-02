@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://www.ssactivewear.com/ps/tops-t_shirts-tanktops",
+  "path": "ps/tops-t-shirts-tanktops",
+  "timestamp": "2026-12-01T23:51:39.691Z",
+  "title": "Wholesale Tank Tops | Decorator Favorites - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "df5f85e48ef9"
+}

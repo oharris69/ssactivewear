@@ -1,0 +1,61 @@
+{
+  "variantName": "columns-media",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + link + video"
+  },
+  "contentPattern": {
+    "structure": "One row, two cells: a text cell (heading, text, list, CTA link) and a media cell (image, video link or embed/form URL). A media cell holding only a YouTube/Vimeo/form link or an .mp4 link is embedded",
+    "rows": "1+ rows",
+    "cells": "2 per row"
+  },
+  "options": [
+    {
+      "class": "dark",
+      "label": "Dark"
+    },
+    {
+      "class": "image",
+      "label": "Image"
+    },
+    {
+      "class": "image-left",
+      "label": "Image Left"
+    },
+    {
+      "class": "dark-3",
+      "label": "Dark 3"
+    },
+    {
+      "class": "grey",
+      "label": "Grey"
+    },
+    {
+      "class": "dark-2",
+      "label": "Dark 2"
+    },
+    {
+      "class": "alt",
+      "label": "Alt"
+    }
+  ],
+  "memberVariantIds": [
+    "v_2b02e2423f49",
+    "v_10725d3449c1",
+    "v_083461700699",
+    "v_15f24e329bb5",
+    "v_2a31a1a202f8",
+    "v_4012002628cb",
+    "v_50300ff04ded",
+    "v_52adcd151e6f",
+    "v_753f6e966f33",
+    "v_96829d14b315"
+  ],
+  "usage": "Text and call to action beside an image, a video or an embedded form.",
+  "reuseGuidance": "Use for any two-column text + media split. Add image-left to force the media first on desktop; dark, dark-2, dark-3, grey, alt and image are colour/treatment hooks for the design pass."
+}

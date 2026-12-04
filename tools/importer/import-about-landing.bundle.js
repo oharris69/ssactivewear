@@ -2259,6 +2259,12 @@ var CustomImportScript = (() => {
       return String(url).split(/[?#]/)[0].replace(/^https?:\/\/(www\.)?/, "").replace(/\/+$/, "").toLowerCase();
     }
   }
+  var SITE_IMAGES = "https://main--ssactivewear--oharris69.aem.page/images/";
+  var OVERSIZED_SVGS = {
+    "fast_operate_dp.svg": "fast-operate-dp.png",
+    "fast_operate_mb.svg": "fast-operate-mb.png",
+    "linkIQ_logo.svg": "linkiq-logo.png"
+  };
   function getPageUrl(element, payload) {
     const p = payload || {};
     const candidates = [
@@ -2448,6 +2454,11 @@ var CustomImportScript = (() => {
     }
     if (hookName === "afterTransform") {
       const contentRoot = getContentRoot(element);
+      safeQueryAll(element, "img[src]").forEach((img) => {
+        const src = img.getAttribute("src").split("?")[0];
+        const name = Object.keys(OVERSIZED_SVGS).find((svg) => src.endsWith(`/${svg}`));
+        if (name) img.setAttribute("src", `${SITE_IMAGES}${OVERSIZED_SVGS[name]}`);
+      });
       CHROME_SELECTORS.forEach((selector) => {
         safeQueryAll(element, selector).forEach((el) => {
           if (!el.isConnected || isProtected(el, contentRoot)) return;

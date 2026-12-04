@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/kishigo/28102813",
   "path": "p/kishigo/28102813",
-  "timestamp": "2026-12-01T23:11:59.347Z",
+  "timestamp": "2026-12-04T18:12:48.568Z",
   "title": "Kishigo 2810-2813 - Hard Hat Sun Shield",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

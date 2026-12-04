@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/mv_sport/496",
   "path": "p/mv-sport/496",
-  "timestamp": "2026-12-01T23:12:30.058Z",
+  "timestamp": "2026-12-04T18:13:19.867Z",
   "title": "MV Sport 496 - Unisex Pro-Weave® Crewneck Sweatshirt",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

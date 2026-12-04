@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/adidas/at204",
   "path": "p/adidas/at204",
-  "timestamp": "2026-12-01T23:08:15.986Z",
+  "timestamp": "2026-12-04T18:09:02.715Z",
   "title": "adidas AT204 Women's Fleece Hooded Sweatshirt | S&S",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

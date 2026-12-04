@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/adidas/a521",
   "path": "p/adidas/a521",
-  "timestamp": "2026-12-01T23:08:01.576Z",
+  "timestamp": "2026-12-04T18:08:44.918Z",
   "title": "adidas A521 Women's Raglan 1/4-Zip Pullover | S&S",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

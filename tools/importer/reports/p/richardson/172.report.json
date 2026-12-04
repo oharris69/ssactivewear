@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/richardson/172",
   "path": "p/richardson/172",
-  "timestamp": "2026-12-01T23:13:02.456Z",
+  "timestamp": "2026-12-04T18:13:50.299Z",
   "title": "Richardson 172 Pulse Sportmesh R-Flex Cap | S&S",
   "template": "product-detail",
   "blocks": [
@@ -11,5 +11,5 @@
     "product-order-grid",
     "table-product-specs"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

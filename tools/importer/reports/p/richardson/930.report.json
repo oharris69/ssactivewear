@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/richardson/930",
   "path": "p/richardson/930",
-  "timestamp": "2026-12-01T23:17:47.196Z",
+  "timestamp": "2026-12-04T18:13:57.758Z",
   "title": "Richardson 930 Troutdale Corduroy Trucker Cap | S&S",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "ae56e790950d"
+  "importScript": "171bed6771ad"
 }

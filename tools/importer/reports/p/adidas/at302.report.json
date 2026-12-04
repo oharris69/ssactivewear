@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/adidas/at302",
   "path": "p/adidas/at302",
-  "timestamp": "2026-12-01T23:08:28.465Z",
+  "timestamp": "2026-12-04T18:09:15.028Z",
   "title": "adidas AT302 Youth 3-Stripes 3\" Shorts | S&S",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

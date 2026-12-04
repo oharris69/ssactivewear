@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/liberty_bags/psb1118",
   "path": "p/liberty-bags/psb1118",
-  "timestamp": "2026-12-01T23:12:15.349Z",
+  "timestamp": "2026-12-04T18:13:04.558Z",
   "title": "Liberty Bags PSB1118 - Sublimation Rally Towel",
   "template": "product-detail",
   "blocks": [
@@ -11,5 +11,5 @@
     "product-order-grid",
     "table-product-specs"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/flexfit/6597",
   "path": "p/flexfit/6597",
-  "timestamp": "2026-12-01T23:11:09.645Z",
+  "timestamp": "2026-12-04T18:12:00.246Z",
   "title": "Flexfit 6597 - Cool & Dry Sport Cap",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

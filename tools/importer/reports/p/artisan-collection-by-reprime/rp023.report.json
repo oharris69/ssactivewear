@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/artisan_collection_by_reprime/rp023",
   "path": "p/artisan-collection-by-reprime/rp023",
-  "timestamp": "2026-12-01T23:08:55.707Z",
+  "timestamp": "2026-12-04T18:09:39.081Z",
   "title": "Artisan Collection by Reprime RP023 - Unisex Utility 2.0 Ripstop Apron",
   "template": "product-detail",
   "blocks": [
@@ -11,5 +11,5 @@
     "product-order-grid",
     "table-product-specs"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

@@ -2,11 +2,11 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/chefwear",
   "path": "ps/chefwear",
-  "timestamp": "2026-12-01T23:48:55.503Z",
+  "timestamp": "2026-12-04T18:07:40.803Z",
   "title": "Wholesale Chefwear - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing"
   ],
-  "importScript": "df5f85e48ef9"
+  "importScript": "819ad84ca6d7"
 }

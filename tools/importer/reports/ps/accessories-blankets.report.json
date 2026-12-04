@@ -2,11 +2,11 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/accessories-blankets",
   "path": "ps/accessories-blankets",
-  "timestamp": "2026-12-01T23:47:52.310Z",
+  "timestamp": "2026-12-04T18:07:05.396Z",
   "title": "Wholesale Blankets - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing"
   ],
-  "importScript": "df5f85e48ef9"
+  "importScript": "819ad84ca6d7"
 }

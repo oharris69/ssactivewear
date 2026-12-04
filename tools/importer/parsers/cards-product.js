@@ -94,21 +94,17 @@ export default function parse(element, { document }) {
     });
     const swatches = [...tile.querySelectorAll('ul.gColor li, ul li')].filter((li, i, all) => all.indexOf(li) === i);
     if (swatches.length) {
-      const ul = document.createElement('ul');
-      swatches.forEach((li) => {
-        const out = document.createElement('li');
-        const sw = li.querySelector('img');
-        if (sw) {
-          const pic = document.createElement('img');
-          pic.src = (sw.getAttribute('data-src') || sw.getAttribute('src') || '').replace(/\?w=\d+$/, '');
-          pic.alt = sw.getAttribute('alt') || '';
-          out.append(pic);
-        } else {
-          out.textContent = text(li);
-        }
-        if (out.childNodes.length) ul.append(out);
-      });
-      if (ul.children.length) body.push(ul);
+      // Edge Delivery allows at most 200 images per page and a listing holds ~60 tiles, so
+      // colours are listed as text ("White, Black, Navy +12 colors") instead of swatch images
+      const MAX_NAMES = 3;
+      const names = swatches
+        .map((li) => (li.querySelector('img')?.getAttribute('alt') || text(li)).trim())
+        .filter(Boolean);
+      if (names.length) {
+        const extra = names.length - MAX_NAMES;
+        const more = extra > 0 ? ` +${extra} color${extra === 1 ? '' : 's'}` : '';
+        body.push(para(document, `${names.slice(0, MAX_NAMES).join(', ')}${more}`));
+      }
     }
     const sizes = text(tile.querySelector('.gSizeName'));
     if (sizes) body.push(para(document, sizes));

@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/colortone/3300",
   "path": "p/colortone/3300",
-  "timestamp": "2026-12-01T23:10:11.455Z",
+  "timestamp": "2026-12-04T18:11:01.805Z",
   "title": "Colortone 3300 - Unisex Mineral Wash Tank Top",
   "template": "product-detail",
   "blocks": [
@@ -13,5 +13,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

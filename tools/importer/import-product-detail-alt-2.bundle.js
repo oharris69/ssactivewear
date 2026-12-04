@@ -1455,21 +1455,16 @@ var CustomImportScript = (() => {
       });
       const swatches = [...tile.querySelectorAll("ul.gColor li, ul li")].filter((li, i, all) => all.indexOf(li) === i);
       if (swatches.length) {
-        const ul = document.createElement("ul");
-        swatches.forEach((li) => {
-          const out = document.createElement("li");
-          const sw = li.querySelector("img");
-          if (sw) {
-            const pic = document.createElement("img");
-            pic.src = (sw.getAttribute("data-src") || sw.getAttribute("src") || "").replace(/\?w=\d+$/, "");
-            pic.alt = sw.getAttribute("alt") || "";
-            out.append(pic);
-          } else {
-            out.textContent = text(li);
-          }
-          if (out.childNodes.length) ul.append(out);
-        });
-        if (ul.children.length) body.push(ul);
+        const MAX_NAMES = 3;
+        const names = swatches.map((li) => {
+          var _a;
+          return (((_a = li.querySelector("img")) == null ? void 0 : _a.getAttribute("alt")) || text(li)).trim();
+        }).filter(Boolean);
+        if (names.length) {
+          const extra = names.length - MAX_NAMES;
+          const more = extra > 0 ? ` +${extra} color${extra === 1 ? "" : "s"}` : "";
+          body.push(para(document, `${names.slice(0, MAX_NAMES).join(", ")}${more}`));
+        }
       }
       const sizes = text(tile.querySelector(".gSizeName"));
       if (sizes) body.push(para(document, sizes));
@@ -1526,6 +1521,12 @@ var CustomImportScript = (() => {
       return String(url).split(/[?#]/)[0].replace(/^https?:\/\/(www\.)?/, "").replace(/\/+$/, "").toLowerCase();
     }
   }
+  var SITE_IMAGES = "https://main--ssactivewear--oharris69.aem.page/images/";
+  var OVERSIZED_SVGS = {
+    "fast_operate_dp.svg": "fast-operate-dp.png",
+    "fast_operate_mb.svg": "fast-operate-mb.png",
+    "linkIQ_logo.svg": "linkiq-logo.png"
+  };
   function getPageUrl(element, payload) {
     const p = payload || {};
     const candidates = [
@@ -1715,6 +1716,11 @@ var CustomImportScript = (() => {
     }
     if (hookName === "afterTransform") {
       const contentRoot = getContentRoot(element);
+      safeQueryAll(element, "img[src]").forEach((img) => {
+        const src2 = img.getAttribute("src").split("?")[0];
+        const name = Object.keys(OVERSIZED_SVGS).find((svg) => src2.endsWith(`/${svg}`));
+        if (name) img.setAttribute("src", `${SITE_IMAGES}${OVERSIZED_SVGS[name]}`);
+      });
       CHROME_SELECTORS.forEach((selector) => {
         safeQueryAll(element, selector).forEach((el) => {
           if (!el.isConnected || isProtected(el, contentRoot)) return;

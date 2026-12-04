@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/adidas/at220",
   "path": "p/adidas/at220",
-  "timestamp": "2026-12-01T23:08:23.370Z",
+  "timestamp": "2026-12-04T18:09:10.192Z",
   "title": "Adidas AT220 - Men's Z.N.E Full-Zip Hooded Sweatshirt",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

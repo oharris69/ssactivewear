@@ -2,12 +2,12 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/alpine_fleece",
   "path": "ps/alpine-fleece",
-  "timestamp": "2026-12-01T23:48:11.127Z",
+  "timestamp": "2026-12-04T18:07:25.197Z",
   "title": "Alpine Fleece Wholesale | Throws & Blankets - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing",
     "accordion-faq"
   ],
-  "importScript": "df5f85e48ef9"
+  "importScript": "819ad84ca6d7"
 }

@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/alleson_athletic/605p",
   "path": "p/alleson-athletic/605p",
-  "timestamp": "2026-12-01T23:08:44.895Z",
+  "timestamp": "2026-12-04T18:09:30.142Z",
   "title": "Alleson Athletic 605P - Men's Baseball Pants",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

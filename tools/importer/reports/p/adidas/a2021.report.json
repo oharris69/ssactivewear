@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/adidas/a2021",
   "path": "p/adidas/a2021",
-  "timestamp": "2026-12-01T23:07:55.011Z",
+  "timestamp": "2026-12-04T18:08:34.820Z",
   "title": "adidas A2021 Men's Golf Tapered Pants | S&S",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

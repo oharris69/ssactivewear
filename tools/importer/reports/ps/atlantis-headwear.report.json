@@ -2,12 +2,12 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/atlantis_headwear",
   "path": "ps/atlantis-headwear",
-  "timestamp": "2026-12-01T23:48:22.169Z",
+  "timestamp": "2026-12-04T18:07:32.826Z",
   "title": "Atlantis Headwear Wholesale | Eco Caps & Beanies - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing",
     "accordion-faq"
   ],
-  "importScript": "df5f85e48ef9"
+  "importScript": "819ad84ca6d7"
 }

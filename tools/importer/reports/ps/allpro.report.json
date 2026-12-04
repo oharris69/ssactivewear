@@ -2,12 +2,12 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/allpro",
   "path": "ps/allpro",
-  "timestamp": "2026-12-01T23:45:31.365Z",
+  "timestamp": "2026-12-04T18:07:23.255Z",
   "title": "AllPro Wholesale Apparel | Teamwear & Value Basics - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing",
     "accordion-faq"
   ],
-  "importScript": "df5f85e48ef9"
+  "importScript": "819ad84ca6d7"
 }

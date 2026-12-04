@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/badger/1216",
   "path": "p/badger/1216",
-  "timestamp": "2026-12-01T23:09:22.280Z",
+  "timestamp": "2026-12-04T18:10:05.082Z",
   "title": "Badger 1216 - Women’s Sport Athletic Fleece Joggers",
   "template": "product-detail",
   "blocks": [
@@ -13,5 +13,5 @@
     "cards-product",
     "cards-product"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

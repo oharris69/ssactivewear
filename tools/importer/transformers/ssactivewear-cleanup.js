@@ -62,6 +62,14 @@ function normalizeUrl(url) {
   }
 }
 
+// Source SVG file name -> PNG copy in content/images (uploaded to DA /images)
+const SITE_IMAGES = 'https://main--ssactivewear--oharris69.aem.page/images/';
+const OVERSIZED_SVGS = {
+  'fast_operate_dp.svg': 'fast-operate-dp.png',
+  'fast_operate_mb.svg': 'fast-operate-mb.png',
+  'linkIQ_logo.svg': 'linkiq-logo.png',
+};
+
 function getPageUrl(element, payload) {
   const p = payload || {};
   const candidates = [
@@ -295,6 +303,15 @@ export default function transform(hookName, element, payload) {
 
   if (hookName === 'afterTransform') {
     const contentRoot = getContentRoot(element);
+
+    // SVGs over Edge Delivery's 40KB limit fail preview: point them at PNG copies kept in the
+    // site's /images folder (content/images, uploaded to DA and previewed). An absolute URL on the
+    // site's preview host, because the importer rewrites relative links to the source site.
+    safeQueryAll(element, 'img[src]').forEach((img) => {
+      const src = img.getAttribute('src').split('?')[0];
+      const name = Object.keys(OVERSIZED_SVGS).find((svg) => src.endsWith(`/${svg}`));
+      if (name) img.setAttribute('src', `${SITE_IMAGES}${OVERSIZED_SVGS[name]}`);
+    });
 
     // Site chrome and tracking/widget containers
     CHROME_SELECTORS.forEach((selector) => {

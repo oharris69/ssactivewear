@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/adams_headwear/xp101",
   "path": "p/adams-headwear/xp101",
-  "timestamp": "2026-12-01T23:07:46.900Z",
+  "timestamp": "2026-12-04T18:08:26.154Z",
   "title": "Adams Headwear XP101 - Extreme Adventurer Booney",
   "template": "product-detail",
   "blocks": [
@@ -13,5 +13,5 @@
     "cards-product",
     "cards-product"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

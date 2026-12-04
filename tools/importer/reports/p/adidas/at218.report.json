@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/adidas/at218",
   "path": "p/adidas/at218",
-  "timestamp": "2026-12-01T23:08:21.557Z",
+  "timestamp": "2026-12-04T18:09:07.693Z",
   "title": "adidas AT218 Men's Game & Go Fleece 3-Bar Sweatpants | S&S",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

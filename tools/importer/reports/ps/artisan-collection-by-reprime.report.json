@@ -2,12 +2,12 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/artisan_collection_by_reprime",
   "path": "ps/artisan-collection-by-reprime",
-  "timestamp": "2026-12-01T23:48:19.850Z",
+  "timestamp": "2026-12-04T18:07:30.319Z",
   "title": "Artisan Collection by Reprime | Wholesale Aprons & More - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing",
     "accordion-faq"
   ],
-  "importScript": "df5f85e48ef9"
+  "importScript": "819ad84ca6d7"
 }

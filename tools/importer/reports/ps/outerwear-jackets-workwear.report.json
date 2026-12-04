@@ -2,11 +2,11 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/outerwear-jackets-workwear",
   "path": "ps/outerwear-jackets-workwear",
-  "timestamp": "2026-12-01T23:50:30.017Z",
+  "timestamp": "2026-12-04T18:08:08.046Z",
   "title": "Wholesale Workwear Jackets - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing"
   ],
-  "importScript": "df5f85e48ef9"
+  "importScript": "819ad84ca6d7"
 }

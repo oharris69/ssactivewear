@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/meret/m10118tbs",
   "path": "p/meret/m10118tbs",
-  "timestamp": "2026-12-01T23:12:27.399Z",
+  "timestamp": "2026-12-04T18:13:17.251Z",
   "title": "MERET M10118-TBS - TRS™ PRO X Tactical EMS Medical Response Sling Black",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

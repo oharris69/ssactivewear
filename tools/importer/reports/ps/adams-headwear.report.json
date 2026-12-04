@@ -2,12 +2,12 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/adams_headwear",
   "path": "ps/adams-headwear",
-  "timestamp": "2026-12-01T23:48:05.216Z",
+  "timestamp": "2026-12-04T18:07:16.978Z",
   "title": "Adams Headwear | Wholesale Classic Caps & Visors - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing",
     "accordion-faq"
   ],
-  "importScript": "df5f85e48ef9"
+  "importScript": "819ad84ca6d7"
 }

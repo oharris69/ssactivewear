@@ -2,11 +2,11 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/accessories-socks",
   "path": "ps/accessories-socks",
-  "timestamp": "2026-12-01T23:47:59.135Z",
+  "timestamp": "2026-12-04T18:07:12.503Z",
   "title": "Wholesale Socks - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing"
   ],
-  "importScript": "df5f85e48ef9"
+  "importScript": "819ad84ca6d7"
 }

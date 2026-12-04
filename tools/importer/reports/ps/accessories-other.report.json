@@ -2,11 +2,11 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/accessories-other",
   "path": "ps/accessories-other",
-  "timestamp": "2026-12-01T23:47:55.021Z",
+  "timestamp": "2026-12-04T18:07:08.103Z",
   "title": "Wholesale Other Accessories - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing"
   ],
-  "importScript": "df5f85e48ef9"
+  "importScript": "819ad84ca6d7"
 }

@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/47_brand/4700",
   "path": "p/47-brand/4700",
-  "timestamp": "2026-12-01T23:17:38.327Z",
+  "timestamp": "2026-12-04T18:08:24.251Z",
   "title": "’47 Brand 4700 Cap | Wholesale | S&S",
   "template": "product-detail",
   "blocks": [
@@ -13,5 +13,5 @@
     "cards-product",
     "cards-product"
   ],
-  "importScript": "ae56e790950d"
+  "importScript": "171bed6771ad"
 }

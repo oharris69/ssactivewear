@@ -2,11 +2,11 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/headwear-bucket",
   "path": "ps/headwear-bucket",
-  "timestamp": "2026-12-01T23:49:10.211Z",
+  "timestamp": "2026-12-04T18:07:45.635Z",
   "title": "Wholesale Bucket Hats - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing"
   ],
-  "importScript": "df5f85e48ef9"
+  "importScript": "819ad84ca6d7"
 }

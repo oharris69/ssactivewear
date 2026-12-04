@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/atlantis_headwear/sand",
   "path": "p/atlantis-headwear/sand",
-  "timestamp": "2026-12-01T23:09:09.473Z",
+  "timestamp": "2026-12-04T18:09:54.093Z",
   "title": "Atlantis Headwear SAND - Sustainable Performance Cap",
   "template": "product-detail",
   "blocks": [
@@ -14,5 +14,5 @@
     "cards-product",
     "cards-product"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

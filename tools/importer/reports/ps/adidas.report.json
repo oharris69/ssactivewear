@@ -2,12 +2,12 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/adidas",
   "path": "ps/adidas",
-  "timestamp": "2026-12-01T23:45:27.637Z",
+  "timestamp": "2026-12-04T17:17:37.965Z",
   "title": "adidas | Wholesale Performance & Teamwear - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing",
     "accordion-faq"
   ],
-  "importScript": "df5f85e48ef9"
+  "importScript": "404fade5d03d"
 }

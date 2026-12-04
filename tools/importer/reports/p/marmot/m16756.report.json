@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/marmot/m16756",
   "path": "p/marmot/m16756",
-  "timestamp": "2026-12-01T23:12:24.684Z",
+  "timestamp": "2026-12-04T18:13:15.236Z",
   "title": "Marmot M16756 - Women's PreCip Evo Flex Hooded Jacket",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

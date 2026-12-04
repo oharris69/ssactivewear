@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/augusta_sportswear/600",
   "path": "p/augusta-sportswear/600",
-  "timestamp": "2026-12-01T23:09:14.862Z",
+  "timestamp": "2026-12-04T18:09:58.963Z",
   "title": "Augusta Sportswear 600 - Jumbo Tote",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

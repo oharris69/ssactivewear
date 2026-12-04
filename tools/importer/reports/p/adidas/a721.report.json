@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/adidas/a721",
   "path": "p/adidas/a721",
-  "timestamp": "2026-12-01T23:08:10.465Z",
+  "timestamp": "2026-12-04T18:08:55.691Z",
   "title": "adidas A721 Men's Elevated Fleece 1/4-Zip Pullover | S&S",
   "template": "product-detail",
   "blocks": [
@@ -11,5 +11,5 @@
     "notice",
     "table-product-specs"
   ],
-  "importScript": "0392be922a00"
+  "importScript": "171bed6771ad"
 }

@@ -5093,7 +5093,33 @@ var CustomImportScript = (() => {
         ["/helpcenter/faq", "Browse All FAQs"]
       ].forEach(([path, label]) => main.querySelectorAll(`a[href$="${path}"]`).forEach((a) => {
         if (a.textContent.trim() === "Learn More") a.textContent = label;
-      }))
+      })),
+      // Links to pages that were migrated point at the site's own pages, not www.ssactivewear.com
+      // (account pages stay on the live S&S site). The source's broken
+      // /helpcenter/helpcenter/inventoryreservations link goes to the inventory reservations page.
+      (main) => {
+        const MIGRATED = {
+          "": "/",
+          "/helpcenter/contact-us": "/helpcenter/contact-us",
+          "/helpcenter/returns": "/helpcenter/returns",
+          "/helpcenter/inventoryreservations": "/helpcenter/inventoryreservations",
+          "/helpcenter/helpcenter/inventoryreservations": "/helpcenter/inventoryreservations",
+          "/helpcenter/shipping": "/helpcenter/shipping",
+          "/helpcenter/faq": "/helpcenter/faq",
+          "/samples": "/samples"
+        };
+        main.querySelectorAll("a[href]").forEach((a) => {
+          let url;
+          try {
+            url = new URL(a.getAttribute("href"));
+          } catch (e) {
+            return;
+          }
+          if (!/^(www\.)?ssactivewear\.com$/.test(url.hostname)) return;
+          const target = MIGRATED[url.pathname.replace(/\/$/, "")];
+          if (target) a.setAttribute("href", `${target}${url.hash}`);
+        });
+      }
     ]
   };
   var FRAGMENT_CORRECTIONS = {

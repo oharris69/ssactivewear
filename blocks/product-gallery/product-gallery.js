@@ -125,6 +125,12 @@ export default function decorate(block) {
     });
     stage.append(track);
     block.append(stage);
+    // on a product page the first gallery photo is the Largest Contentful Paint: load it now
+    const firstImg = block.closest('.section.product-main') && track.querySelector('img');
+    if (firstImg) {
+      firstImg.loading = 'eager';
+      firstImg.fetchPriority = 'high';
+    }
   }
 
   slides.forEach((slide, i) => {

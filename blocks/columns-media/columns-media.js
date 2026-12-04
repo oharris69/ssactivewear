@@ -1,4 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { privacyEmbedSrc } from '../../scripts/scripts.js';
 
 /**
  * Columns Media: a text column beside a media column (image, video or embedded form/iframe).
@@ -45,7 +46,7 @@ function embedLoneLink(cell) {
     const src = embedUrl(href);
     if (!src) return false;
     const iframe = document.createElement('iframe');
-    iframe.src = src;
+    iframe.src = privacyEmbedSrc(src);
     iframe.loading = 'lazy';
     iframe.title = link.title || link.textContent.trim() || 'Embedded content';
     iframe.setAttribute('allowfullscreen', '');

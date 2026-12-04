@@ -1,4 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { privacyEmbedSrc } from '../../scripts/scripts.js';
 
 /**
  * Hero banner: full-width background photo with heading, text and CTA overlaid.
@@ -42,7 +43,7 @@ export default function decorate(block) {
       .find((a) => /player\.vimeo\.com|vimeo\.com\/\d|youtube\.com|youtu\.be/.test(a.href));
     if (link) {
       video = document.createElement('iframe');
-      video.src = link.href;
+      video.src = privacyEmbedSrc(link.href);
       video.title = block.querySelector('h1, h2')?.textContent.trim() || 'Video';
       video.loading = 'lazy';
       video.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';

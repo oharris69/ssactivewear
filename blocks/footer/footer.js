@@ -9,11 +9,15 @@
  * - legal bar: a single ul of links (last group)
  */
 
+import { normalizeSiteLinks } from '../../scripts/scripts.js';
+
 async function fetchFooterFragment() {
-  // metadata-independent: /content first (local preview), then root (DA/EDS)
-  let base = '/content/';
-  let resp = await fetch('/content/footer.plain.html');
-  if (!resp.ok) {
+  // /content/ only when the page itself is a local workspace preview; root on DA / Edge
+  // Delivery (picking up front avoids a failing request on every live page)
+  const local = window.location.pathname.startsWith('/content/');
+  let base = local ? '/content/' : '/';
+  let resp = await fetch(`${base}footer.plain.html`);
+  if (!resp.ok && local) {
     base = '/';
     resp = await fetch('/footer.plain.html');
   }
@@ -21,6 +25,7 @@ async function fetchFooterFragment() {
   const html = await resp.text();
   const wrapper = document.createElement('div');
   wrapper.innerHTML = html;
+  normalizeSiteLinks(wrapper);
   return { wrapper, base };
 }
 

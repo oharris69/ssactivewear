@@ -169,6 +169,43 @@ function decorateSectionMetadata(main) {
 }
 
 /**
+ * Embed URL without third-party tracking cookies: Vimeo players get "do not track" (dnt=1).
+ * @param {string} src The embed URL
+ * @returns {string}
+ */
+export function privacyEmbedSrc(src) {
+  try {
+    const url = new URL(src, window.location.href);
+    if (/(^|\.)vimeo\.com$/.test(url.hostname)) url.searchParams.set('dnt', '1');
+    return url.href;
+  } catch (e) {
+    return src;
+  }
+}
+
+/**
+ * Edge Delivery page paths are lowercase with hyphens, but migrated content still links to the
+ * source site's paths (e.g. /ps/tops-t_shirts). Rewrites same-site links to the Edge path so they
+ * don't 404. Leaves other hosts, files (.pdf, …) and in-page anchors alone.
+ * @param {Element} root The element whose links to fix
+ */
+export function normalizeSiteLinks(root) {
+  root.querySelectorAll('a[href]').forEach((a) => {
+    const href = a.getAttribute('href');
+    if (!href || href.startsWith('#') || /^(mailto|tel|javascript):/i.test(href)) return;
+    let url;
+    try { url = new URL(href, window.location.href); } catch (e) { return; }
+    if (url.origin !== window.location.origin) return;
+    const { pathname } = url;
+    if (/\.[a-z0-9]{2,5}$/i.test(pathname)) return;
+    const fixed = pathname.toLowerCase().replace(/[^a-z0-9/]+/g, '-').replace(/-+(\/|$)/g, '$1');
+    if (fixed === pathname) return;
+    url.pathname = fixed;
+    a.setAttribute('href', `${url.pathname}${url.search}${url.hash}`);
+  });
+}
+
+/**
  * Marks default content made of exactly a lone photo followed by the page h1 (careers-style
  * page title), so CSS can style it without sibling selectors (which break in the editor).
  * @param {Element} main The main element
@@ -196,6 +233,7 @@ export function decorateMain(main) {
   decorateSections(main);
   decorateSectionMetadata(main);
   decorateHeroTitles(main);
+  normalizeSiteLinks(main);
   decorateBlocks(main);
   decorateButtons(main);
 }

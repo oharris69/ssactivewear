@@ -1,4 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { privacyEmbedSrc } from '../../scripts/scripts.js';
 
 const RATIO_HOSTS = [/(^|\.)youtube(-nocookie)?\.com$/, /^youtu\.be$/, /(^|\.)vimeo\.com$/];
 
@@ -55,7 +56,7 @@ function optimizePictures(root) {
 
 function createIframe(embed, title) {
   const iframe = document.createElement('iframe');
-  iframe.src = embed.src;
+  iframe.src = privacyEmbedSrc(embed.src);
   iframe.title = title || (embed.kind === 'video' ? 'Embedded video' : 'Embedded content');
   iframe.loading = 'lazy';
   iframe.setAttribute('allowfullscreen', '');

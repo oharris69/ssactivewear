@@ -5,18 +5,22 @@
  * layout wrappers and behaviour.
  */
 
+import { normalizeSiteLinks } from '../../scripts/scripts.js';
+
 // breakpoint-exception: the source site switches to its desktop header at 768px
 const isDesktop = window.matchMedia('(width >= 768px)');
 const OPEN_DELAY = 150;
 
 /**
- * Fetches the nav fragment. Metadata-independent dual fetch:
- * /content/nav.plain.html (local preview) then /nav.plain.html (DA / EDS).
+ * Fetches the nav fragment: /content/nav.plain.html when the page itself is a local workspace
+ * preview (under /content/), /nav.plain.html on DA / Edge Delivery. Picking the path up front
+ * avoids a failing request (and console error) on every live page.
  * @returns {Promise<{html: string, base: string}|null>}
  */
 async function fetchNav() {
-  let resp = await fetch('/content/nav.plain.html');
-  if (!resp.ok) resp = await fetch('/nav.plain.html');
+  const local = window.location.pathname.startsWith('/content/');
+  let resp = await fetch(local ? '/content/nav.plain.html' : '/nav.plain.html');
+  if (!resp.ok && local) resp = await fetch('/nav.plain.html');
   if (!resp.ok) return null;
   return { html: await resp.text(), base: resp.url };
 }
@@ -35,6 +39,18 @@ function el(tag, attrs = {}, ...children) {
 
 function text(node) {
   return (node?.textContent || '').replace(/\s+/g, ' ').trim();
+}
+
+/* The link of a nav list item. Edge Delivery wraps an item that has a nested list in <p>,
+ * so the link may sit directly in the li or inside its first paragraph. */
+function itemLink(item) {
+  return item.querySelector(':scope > strong > a, :scope > a, :scope > p > strong > a, :scope > p > a');
+}
+
+/* A list item holding only a linked logo image (<img> or Edge Delivery's <picture>). */
+function isLogoItem(item) {
+  const a = item.querySelector(':scope > a, :scope > p > a');
+  return !!a && !!a.querySelector('img') && !text(a);
 }
 
 /** Resolves fragment-relative image paths against the fragment URL. */
@@ -91,7 +107,7 @@ function readNavItem(li) {
           column.sections.push(current);
         }
         [...k.children].forEach((item) => {
-          if (item.querySelector(':scope > a > img')) column.logos.push(item.querySelector('a'));
+          if (isLogoItem(item)) column.logos.push(item.querySelector('a'));
           else current.items.push(item);
         });
       }
@@ -107,8 +123,9 @@ function readNavItem(li) {
 function buildDesktopItemList(items) {
   const ul = el('ul', { class: 'nav-panel-list' });
   items.forEach((item) => {
-    const groupLink = item.querySelector(':scope > strong > a, :scope > a');
-    const isGroup = !!item.querySelector(':scope > strong');
+    const groupLink = itemLink(item);
+    if (!groupLink) return;
+    const isGroup = !!item.querySelector(':scope > strong, :scope > p > strong');
     const li = el('li', { class: isGroup ? 'nav-panel-group' : 'nav-panel-link' });
     li.append(groupLink.cloneNode(true));
     const children = item.querySelector(':scope > ul');
@@ -239,7 +256,8 @@ function mobileLink(a, cls) {
 }
 
 function buildMobileAccordion(item) {
-  const groupLink = item.querySelector(':scope > strong > a, :scope > a');
+  const groupLink = itemLink(item);
+  if (!groupLink) return null;
   const children = item.querySelector(':scope > ul');
   if (!children) {
     const link = mobileLink(groupLink, 'nav-m-row nav-m-direct');
@@ -394,6 +412,7 @@ export default async function decorate(block) {
   if (!fragment) return;
   const doc = new DOMParser().parseFromString(fragment.html, 'text/html');
   resolveImages(doc.body, fragment.base);
+  normalizeSiteLinks(doc.body);
   const sections = [...doc.body.children].filter((s) => s.tagName === 'DIV');
   const [brandSec, searchSec, navSec, toolsSec, extrasSec] = sections;
 

@@ -1,10 +1,10 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 
-function optimizePictures(root) {
+function optimizePictures(root, eager) {
   root.querySelectorAll('picture > img').forEach((img) => {
     const url = new URL(img.src, window.location.href);
     if (url.origin !== window.location.origin || /\.svg$/i.test(url.pathname)) return;
-    img.closest('picture').replaceWith(createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }]));
+    img.closest('picture').replaceWith(createOptimizedPicture(img.src, img.alt, eager, [{ width: '750' }]));
   });
 }
 
@@ -49,5 +49,12 @@ export default function decorate(block) {
 
   block.replaceChildren(...items);
   if (!promoCell) block.classList.add('no-promo');
-  optimizePictures(block);
+  // the first banner sits at the top of listing pages and its photo is the Largest Contentful
+  // Paint: load it eagerly at high priority; later banners stay lazy
+  const isFirst = document.querySelector('.category-banner') === block;
+  optimizePictures(block, isFirst);
+  if (isFirst) {
+    const img = block.querySelector('.category-banner-promo-media img');
+    if (img) img.fetchPriority = 'high';
+  }
 }

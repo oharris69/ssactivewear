@@ -1016,3 +1016,11 @@ main > .section.listing-title h1 {
   text-align: center;
 }
 /* stylelint-enable no-descending-specificity */
+
+/* product gallery photos are 4:5: reserve their space so the page doesn't shift when they load */
+/* stylelint-disable no-descending-specificity */
+main > .section.product-main .product-gallery .product-gallery-media img,
+main > .section.product-main .product-gallery .product-gallery-thumb img {
+  aspect-ratio: 4 / 5;
+}
+/* stylelint-enable no-descending-specificity */

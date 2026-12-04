@@ -21,6 +21,7 @@ import cardsLogosParser from "./parsers/cards-logos.js";
 import cleanupTransformer from "./transformers/ssactivewear-cleanup.js";
 import sectionsTransformer from "./transformers/ssactivewear-sections.js";
 import sidebarFragmentTransformer from "./transformers/ssactivewear-sidebar-fragment.js";
+import pageCorrectionsTransformer from "./transformers/ssactivewear-page-corrections.js";
 
 const PAGE_TEMPLATE = {
   "name": "sidebar-content-page",
@@ -944,7 +945,7 @@ const sectionTransformers = [sectionsTransformer];
 const fragmentTransformers = [sidebarFragmentTransformer];
 const lateTransformers = [...sectionTransformers, ...fragmentTransformers];
 // Page corrections ({sitename}-page-corrections.js, when it exists) run last.
-const correctionTransformers = [];
+const correctionTransformers = [pageCorrectionsTransformer];
 const transformers = [cleanupTransformer, ...lateTransformers, ...correctionTransformers];
 const earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
 // Catalog selectors (pageInstances, pageCleanup) count the <script> and <hr> elements the importer

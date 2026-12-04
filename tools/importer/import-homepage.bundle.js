@@ -2787,6 +2787,71 @@ var CustomImportScript = (() => {
     }
   }
 
+  // tools/importer/transformers/ssactivewear-page-corrections.js
+  var CORRECTIONS = {
+    // '<page URL: origin and path, no trailing slash, query or hash>': [(main, document) => { ... }],
+    "https://www.ssactivewear.com": [
+      // "GET STARTED" (cta banner) is an h3 under the section's h2, not an h4 (heading order).
+      (main, document) => main.querySelectorAll("h4").forEach((h) => {
+        if (h.textContent.trim().toUpperCase() !== "GET STARTED") return;
+        const h3 = document.createElement("h3");
+        h3.append(...h.childNodes);
+        h.replaceWith(h3);
+      })
+    ],
+    "https://www.ssactivewear.com/helpcenter": [
+      // Shipping map legend labels are bold paragraphs, not h5 headings (heading order).
+      (main, document) => main.querySelectorAll("h5").forEach((h) => {
+        if (!/^\d-Day Shipping Eligible$/.test(h.textContent.trim())) return;
+        const p = document.createElement("p");
+        const strong = document.createElement("strong");
+        strong.textContent = h.textContent.trim();
+        p.append(strong);
+        h.replaceWith(p);
+      }),
+      // Descriptive text for the three "Learn More" card links (link text).
+      (main) => [
+        ["/helpcenter/returns", "Learn More About Returns"],
+        ["/helpcenter/inventoryreservations", "Learn More About Inventory Reservations"],
+        ["/helpcenter/faq", "Browse All FAQs"]
+      ].forEach(([path, label]) => main.querySelectorAll(`a[href$="${path}"]`).forEach((a) => {
+        if (a.textContent.trim() === "Learn More") a.textContent = label;
+      }))
+    ]
+  };
+  var FRAGMENT_CORRECTIONS = {
+    // '<fragment document path, e.g. fragments/authors/jane-doe>': [(fragment, document) => { ... }],
+  };
+  var pageKey = (u) => {
+    try {
+      const { origin, pathname } = new URL(u);
+      return `${origin}${pathname.replace(/\/$/, "")}`;
+    } catch (e) {
+      return u;
+    }
+  };
+  var fragmentKey = (p) => String(p).replace(/\\/g, "/").replace(/\.plain\.html$/, "").split("/").reduce((parts, part) => {
+    if (part === "..") parts.pop();
+    else if (part && part !== ".") parts.push(part);
+    return parts;
+  }, []).join("/");
+  function applyCorrections(element, payload, pageCorrections, fragmentCorrections) {
+    const { document, params } = payload || {};
+    if (!document || !params) return;
+    if (element === document.body) {
+      if (!params.originalURL) return;
+      (pageCorrections[pageKey(params.originalURL)] || []).forEach((fix) => fix(element, document));
+      return;
+    }
+    const fragment = (params.fragments || []).find((f) => f.element === element);
+    if (!fragment || typeof fragment.path !== "string") return;
+    (fragmentCorrections[fragmentKey(fragment.path)] || []).forEach((fix) => fix(element, document));
+  }
+  function transform4(hookName, element, payload) {
+    if (hookName !== "afterTransform") return;
+    applyCorrections(element, payload, CORRECTIONS, FRAGMENT_CORRECTIONS);
+  }
+
   // tools/importer/import-homepage.js
   var PAGE_TEMPLATE = {
     "name": "homepage",
@@ -3004,7 +3069,7 @@ var CustomImportScript = (() => {
   var sectionTransformers = [transform2];
   var fragmentTransformers = [transform3];
   var lateTransformers = [...sectionTransformers, ...fragmentTransformers];
-  var correctionTransformers = [];
+  var correctionTransformers = [transform4];
   var transformers = [transform, ...lateTransformers, ...correctionTransformers];
   var earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
   var CATALOG = Boolean(PAGE_TEMPLATE.pageCleanup || PAGE_TEMPLATE.blocks.some((b) => b.pageInstances));
@@ -3021,7 +3086,7 @@ var CustomImportScript = (() => {
   }
   function findBlocksOnPage(document, template, url) {
     const pageBlocks = [];
-    const pageKey = (u) => {
+    const pageKey2 = (u) => {
       try {
         const { origin, pathname } = new URL(u);
         return `${origin}${pathname.replace(/\/$/, "")}`;
@@ -3029,7 +3094,7 @@ var CustomImportScript = (() => {
         return u;
       }
     };
-    const key = pageKey(url);
+    const key = pageKey2(url);
     const claim = (blockDef, selector) => {
       let matches = [];
       try {
@@ -3043,7 +3108,7 @@ var CustomImportScript = (() => {
       });
     };
     template.blocks.forEach((blockDef) => {
-      const entry = Object.entries(blockDef.pageInstances || {}).find(([u]) => pageKey(u) === key);
+      const entry = Object.entries(blockDef.pageInstances || {}).find(([u]) => pageKey2(u) === key);
       (entry ? entry[1] : []).forEach((selector) => claim(blockDef, selector));
     });
     template.blocks.forEach((blockDef) => (blockDef.instances || []).forEach((selector) => claim(blockDef, selector)));

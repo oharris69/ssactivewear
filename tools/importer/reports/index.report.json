@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/",
   "path": "index",
-  "timestamp": "2026-12-01T23:58:54.274Z",
+  "timestamp": "2026-12-04T22:45:50.489Z",
   "title": "Wholesale Blank Apparel, Hats & Fleece | S&S",
   "template": "homepage",
   "blocks": [
@@ -15,5 +15,5 @@
     "columns-comparison",
     "notice"
   ],
-  "importScript": "6d82ac46b53d"
+  "importScript": "fc0f28be5225"
 }

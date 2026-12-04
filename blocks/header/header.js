@@ -277,12 +277,15 @@ function buildMobileAccordion(item) {
 }
 
 function buildMobilePanel(title, drawer, parent, level = 2) {
-  const panel = el('div', { class: `nav-m-panel nav-m-level${level}`, 'aria-hidden': 'true' });
+  // closed panels are inert: hidden from screen readers and out of the keyboard tab order
+  const panel = el('div', { class: `nav-m-panel nav-m-level${level}` });
+  panel.inert = true;
   const back = el('button', { type: 'button', class: 'nav-m-back', 'aria-label': `Back from ${title}` }, el('span', { class: 'nav-arrow nav-arrow-back', 'aria-hidden': 'true' }));
   back.addEventListener('click', () => {
     panel.classList.remove('is-active');
-    panel.setAttribute('aria-hidden', 'true');
+    panel.inert = true;
     parent.classList.remove('is-covered');
+    parent.inert = false;
   });
   panel.append(el('div', { class: 'nav-m-header' }, back, el('span', { class: 'nav-m-title' }, title)));
   const body = el('div', { class: 'nav-m-body' });
@@ -293,8 +296,9 @@ function buildMobilePanel(title, drawer, parent, level = 2) {
 
 function openPanel(panel, parent) {
   parent.classList.add('is-covered');
+  parent.inert = true; // the covered menu leaves the tab order
   panel.classList.add('is-active');
-  panel.setAttribute('aria-hidden', 'false');
+  panel.inert = false;
 }
 
 function chevronRow(label, onClick) {
@@ -431,7 +435,9 @@ export default async function decorate(block) {
   const models = [...(navSec?.querySelector('ul')?.children || [])].map(readNavItem);
   const sectionsEl = el('div', { class: 'nav-sections' }, buildDesktopMenu(models));
 
-  const drawer = el('div', { class: 'nav-drawer', id: 'nav-drawer', 'aria-hidden': 'true' });
+  // the closed drawer is inert: hidden from screen readers and out of the keyboard tab order
+  const drawer = el('div', { class: 'nav-drawer', id: 'nav-drawer' });
+  drawer.inert = true;
   const close = el('button', { type: 'button', class: 'nav-close', 'aria-label': 'Close navigation' });
   buildMobileDrawer(models, extrasSec, drawer);
   drawer.querySelector('.nav-m-root').prepend(el('div', { class: 'nav-m-header nav-m-header-root' }, el('span', { class: 'nav-m-title' }, 'Menu'), close));
@@ -439,15 +445,18 @@ export default async function decorate(block) {
   const resetDrawer = () => {
     drawer.querySelectorAll('.nav-m-panel:not(.nav-m-root)').forEach((p) => {
       p.classList.remove('is-active');
-      p.setAttribute('aria-hidden', 'true');
+      p.inert = true;
     });
-    drawer.querySelectorAll('.is-covered').forEach((p) => p.classList.remove('is-covered'));
+    drawer.querySelectorAll('.is-covered').forEach((p) => {
+      p.classList.remove('is-covered');
+      p.inert = false;
+    });
     drawer.querySelectorAll('.nav-m-accordion').forEach((b) => b.setAttribute('aria-expanded', 'false'));
   };
   const toggleDrawer = (force) => {
     const open = typeof force === 'boolean' ? force : nav.getAttribute('aria-expanded') !== 'true';
     nav.setAttribute('aria-expanded', open ? 'true' : 'false');
-    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    drawer.inert = !open;
     hamburger.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     document.body.style.overflowY = open && !isDesktop.matches ? 'hidden' : '';
     if (!open) resetDrawer();

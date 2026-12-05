@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/columbia/212471",
   "path": "p/columbia/212471",
-  "timestamp": "2026-12-04T18:11:12.204Z",
+  "timestamp": "2026-12-05T16:37:47.180Z",
   "title": "Columbia 212471 - Women’s Benton Springs™ Fleece Vest",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/bella/100b",
   "path": "p/bella/100b",
-  "timestamp": "2026-12-04T18:10:20.664Z",
+  "timestamp": "2026-12-05T16:36:55.863Z",
   "title": "BELLA+CANVAS 100B | Wholesale | S&S",
   "template": "product-detail",
   "blocks": [
@@ -13,5 +13,5 @@
     "cards-product",
     "cards-product"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

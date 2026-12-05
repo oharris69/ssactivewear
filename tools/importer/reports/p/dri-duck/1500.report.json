@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/dri_duck/1500",
   "path": "p/dri-duck/1500",
-  "timestamp": "2026-12-04T18:11:52.784Z",
+  "timestamp": "2026-12-05T16:38:31.294Z",
   "title": "DRI DUCK 1500 - Workman's Apron",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "notice",
     "table-product-specs"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

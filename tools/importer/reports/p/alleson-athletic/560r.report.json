@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/alleson_athletic/560r",
   "path": "p/alleson-athletic/560r",
-  "timestamp": "2026-12-04T18:09:28.215Z",
+  "timestamp": "2026-12-05T16:35:59.383Z",
   "title": "Alleson Athletic 560R - Men's Reversible Mesh Tank",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

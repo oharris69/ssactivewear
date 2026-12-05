@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/badger/4160",
   "path": "p/badger/4160",
-  "timestamp": "2026-12-04T18:10:07.696Z",
+  "timestamp": "2026-12-05T16:36:42.289Z",
   "title": "Badger 4160 - Women’s B-Core T-Shirt",
   "template": "product-detail",
   "blocks": [
@@ -13,5 +13,5 @@
     "cards-product",
     "cards-product"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

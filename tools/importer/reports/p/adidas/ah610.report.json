@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/adidas/ah610",
   "path": "p/adidas/ah610",
-  "timestamp": "2026-12-04T18:08:59.945Z",
+  "timestamp": "2026-12-05T16:35:30.719Z",
   "title": "Adidas AH610 - Fundamental Victory Bucket Hat",
   "template": "product-detail",
   "blocks": [
@@ -13,5 +13,5 @@
     "cards-product",
     "cards-product"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

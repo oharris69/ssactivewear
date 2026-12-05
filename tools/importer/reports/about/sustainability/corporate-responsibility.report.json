@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/about/sustainability/corporate-responsibility",
   "path": "about/sustainability/corporate-responsibility",
-  "timestamp": "2026-12-01T23:58:03.196Z",
+  "timestamp": "2026-12-05T16:49:54.292Z",
   "title": "Sustainability | Corporate Responsibility | S&S",
   "template": "sidebar-content-page",
   "blocks": [
@@ -16,5 +16,5 @@
   "fragments": [
     "fragments/sidebar-nav"
   ],
-  "importScript": "f2d1bf62a729"
+  "importScript": "52cd81703dcd"
 }

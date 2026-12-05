@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/c2_sport/5104",
   "path": "p/c2-sport/5104",
-  "timestamp": "2026-12-04T18:10:35.472Z",
+  "timestamp": "2026-12-05T16:37:12.791Z",
   "title": "C2 Sport 5104 Performance | Wholesale | S&S",
   "template": "product-detail",
   "blocks": [
@@ -13,5 +13,5 @@
     "cards-product",
     "cards-product"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

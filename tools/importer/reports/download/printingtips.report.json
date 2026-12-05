@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/download/printingtips",
   "path": "download/printingtips",
-  "timestamp": "2026-12-01T23:58:15.255Z",
+  "timestamp": "2026-12-05T16:48:44.671Z",
   "title": "Printing Tips | Download Printing Tips | S&S",
   "template": "sidebar-content-page",
   "blocks": [
@@ -14,5 +14,5 @@
   "fragments": [
     "fragments/sidebar-nav"
   ],
-  "importScript": "f2d1bf62a729"
+  "importScript": "52cd81703dcd"
 }

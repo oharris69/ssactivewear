@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/tops-t_shirts",
   "path": "ps/tops-t-shirts",
-  "timestamp": "2026-12-04T17:19:52.123Z",
+  "timestamp": "2026-12-05T16:47:52.303Z",
   "title": "Wholesale T-Shirts | Top Brands & Colors - S&S",
   "template": "product-listing",
   "blocks": [
@@ -10,5 +10,5 @@
     "category-banner",
     "accordion-faq"
   ],
-  "importScript": "404fade5d03d"
+  "importScript": "3c7a914d409b"
 }

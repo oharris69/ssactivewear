@@ -2,11 +2,11 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/uv_protection",
   "path": "ps/uv-protection",
-  "timestamp": "2026-12-04T17:20:11.398Z",
+  "timestamp": "2026-12-05T16:48:13.114Z",
   "title": "UV Protection - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing"
   ],
-  "importScript": "404fade5d03d"
+  "importScript": "3c7a914d409b"
 }

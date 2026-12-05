@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/artisan_collection_by_reprime/rp998",
   "path": "p/artisan-collection-by-reprime/rp998",
-  "timestamp": "2026-12-04T18:09:51.358Z",
+  "timestamp": "2026-12-05T16:36:24.033Z",
   "title": "Artisan Collection by Reprime RP998 - Denim Tote Bag",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

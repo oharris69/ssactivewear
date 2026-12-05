@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/badger/4181",
   "path": "p/badger/4181",
-  "timestamp": "2026-12-04T18:10:09.489Z",
+  "timestamp": "2026-12-05T16:36:44.832Z",
   "title": "Badger 4181 - Men's Camo T-Shirt",
   "template": "product-detail",
   "blocks": [
@@ -13,5 +13,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

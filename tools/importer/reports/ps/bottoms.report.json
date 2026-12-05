@@ -2,11 +2,11 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/bottoms",
   "path": "ps/bottoms",
-  "timestamp": "2026-12-04T17:17:50.973Z",
+  "timestamp": "2026-12-05T16:45:09.610Z",
   "title": "Wholesale Bottoms - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing"
   ],
-  "importScript": "404fade5d03d"
+  "importScript": "3c7a914d409b"
 }

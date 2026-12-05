@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/helpcenter/returns",
   "path": "helpcenter/returns",
-  "timestamp": "2026-12-01T23:58:28.176Z",
+  "timestamp": "2026-12-05T16:48:49.844Z",
   "title": "Returns Help | Policies & Next Steps | S&S",
   "template": "sidebar-content-page",
   "blocks": [
@@ -13,5 +13,5 @@
   "fragments": [
     "fragments/sidebar-nav"
   ],
-  "importScript": "f2d1bf62a729"
+  "importScript": "52cd81703dcd"
 }

@@ -2,12 +2,12 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/alleson_athletic",
   "path": "ps/alleson-athletic",
-  "timestamp": "2026-12-04T18:07:20.124Z",
+  "timestamp": "2026-12-05T16:44:41.622Z",
   "title": "Alleson Athletic | Wholesale Uniforms & Teamwear - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing",
     "accordion-faq"
   ],
-  "importScript": "819ad84ca6d7"
+  "importScript": "3c7a914d409b"
 }

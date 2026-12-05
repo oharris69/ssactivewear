@@ -2,12 +2,12 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/augusta_sportswear",
   "path": "ps/augusta-sportswear",
-  "timestamp": "2026-12-04T17:17:43.945Z",
+  "timestamp": "2026-12-05T16:45:00.747Z",
   "title": "Augusta Sportswear | Wholesale Apparel - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing",
     "accordion-faq"
   ],
-  "importScript": "404fade5d03d"
+  "importScript": "3c7a914d409b"
 }

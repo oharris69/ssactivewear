@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/colors",
   "path": "colors",
-  "timestamp": "2026-12-01T23:59:29.391Z",
+  "timestamp": "2026-12-05T16:34:26.604Z",
   "title": "Color",
   "template": "heading-text-page",
   "blocks": [
@@ -21,5 +21,5 @@
     "product-color-swatches",
     "product-color-swatches"
   ],
-  "importScript": "f15577d182b7"
+  "importScript": "470973caafd3"
 }

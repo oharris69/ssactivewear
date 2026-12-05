@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/carmel_towel_company/c1118m",
   "path": "p/carmel-towel-company/c1118m",
-  "timestamp": "2026-12-04T18:10:41.810Z",
+  "timestamp": "2026-12-05T16:37:18.006Z",
   "title": "Carmel Towel Company C1118M - Microfiber Rally Towel",
   "template": "product-detail",
   "blocks": [
@@ -11,5 +11,5 @@
     "product-order-grid",
     "table-product-specs"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

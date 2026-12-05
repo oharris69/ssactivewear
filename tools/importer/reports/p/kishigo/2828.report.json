@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/kishigo/2828",
   "path": "p/kishigo/2828",
-  "timestamp": "2026-12-04T18:12:51.116Z",
+  "timestamp": "2026-12-05T16:39:30.147Z",
   "title": "Kishigo 2828 - Fleece High Visibility Beanie",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/adidas/a591",
   "path": "p/adidas/a591",
-  "timestamp": "2026-12-04T18:08:50.179Z",
+  "timestamp": "2026-12-05T16:35:21.280Z",
   "title": "adidas A591 Men's Space Dyed Polo | S&S",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

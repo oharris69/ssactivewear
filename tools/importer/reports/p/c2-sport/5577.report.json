@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/c2_sport/5577",
   "path": "p/c2-sport/5577",
-  "timestamp": "2026-12-04T18:14:27.580Z",
+  "timestamp": "2026-12-05T16:34:51.734Z",
   "title": "C2 Sport 5577 - Men's Open-Bottom Sweatpants",
   "template": "product-detail-alt",
   "blocks": [
@@ -13,5 +13,5 @@
     "cards-product",
     "cards-product"
   ],
-  "importScript": "c4d261004ba1"
+  "importScript": "db078345fb4e"
 }

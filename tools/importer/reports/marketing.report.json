@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/marketing",
   "path": "marketing",
-  "timestamp": "2026-12-01T23:58:35.749Z",
+  "timestamp": "2026-12-05T16:50:12.970Z",
   "title": "Marketing Tools | Tools To Help Your Business | S&S",
   "template": "sidebar-content-page",
   "blocks": [
@@ -14,5 +14,5 @@
   "fragments": [
     "fragments/sidebar-nav"
   ],
-  "importScript": "f2d1bf62a729"
+  "importScript": "52cd81703dcd"
 }

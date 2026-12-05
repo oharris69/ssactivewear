@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/champion/p930",
   "path": "p/champion/p930",
-  "timestamp": "2026-12-04T18:10:52.456Z",
+  "timestamp": "2026-12-05T16:37:28.544Z",
   "title": "Champion P930 - Unisex Powerblend® Fleece Joggers",
   "template": "product-detail",
   "blocks": [
@@ -14,5 +14,5 @@
     "cards-product",
     "cards-product"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

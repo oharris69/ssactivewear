@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/adidas/at400",
   "path": "p/adidas/at400",
-  "timestamp": "2026-12-04T18:09:17.557Z",
+  "timestamp": "2026-12-05T16:35:47.830Z",
   "title": "Adidas AT400 - Men's 3-Stripes Quarter-Zip Pullover",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

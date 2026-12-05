@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/imperial/5055",
   "path": "p/imperial/5055",
-  "timestamp": "2026-12-04T18:12:25.170Z",
+  "timestamp": "2026-12-05T16:39:03.430Z",
   "title": "Imperial 5055 - The Rabble Rouser Cap",
   "template": "product-detail",
   "blocks": [
@@ -14,5 +14,5 @@
     "cards-product",
     "cards-product"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

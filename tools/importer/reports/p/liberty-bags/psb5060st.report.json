@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/liberty_bags/psb5060st",
   "path": "p/liberty-bags/psb5060st",
-  "timestamp": "2026-12-04T18:13:06.927Z",
+  "timestamp": "2026-12-05T16:39:46.911Z",
   "title": "Liberty Bags PSB5060ST - Sublimation Silk Touch Blanket",
   "template": "product-detail",
   "blocks": [
@@ -11,5 +11,5 @@
     "product-order-grid",
     "table-product-specs"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

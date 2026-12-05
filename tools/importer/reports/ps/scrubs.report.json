@@ -2,11 +2,11 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/scrubs",
   "path": "ps/scrubs",
-  "timestamp": "2026-12-04T18:08:13.325Z",
+  "timestamp": "2026-12-05T16:47:13.859Z",
   "title": "Wholesale Scrubs - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing"
   ],
-  "importScript": "819ad84ca6d7"
+  "importScript": "3c7a914d409b"
 }

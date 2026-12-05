@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/adidas/a2002",
   "path": "p/adidas/a2002",
-  "timestamp": "2026-12-04T18:08:29.203Z",
+  "timestamp": "2026-12-05T16:35:02.827Z",
   "title": "adidas A2002 Men's Performance Light 1/4-Zip Pullover | S&S",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

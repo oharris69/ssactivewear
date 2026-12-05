@@ -2,11 +2,11 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/alleson_athletic/590pspy",
   "path": "p/alleson-athletic/590pspy",
-  "timestamp": "2026-12-01T22:38:15.661Z",
+  "timestamp": "2026-12-05T16:34:15.067Z",
   "title": "Login | Access Your Wholesale Account | S&S",
   "template": "embedded-tool-page",
   "blocks": [
     "login-form"
   ],
-  "importScript": "65be74d151c0"
+  "importScript": "631b2181e93b"
 }

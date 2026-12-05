@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/marmot/m16251",
   "path": "p/marmot/m16251",
-  "timestamp": "2026-12-04T18:13:12.283Z",
+  "timestamp": "2026-12-05T16:39:52.124Z",
   "title": "Marmot M16251 - Women's Drop Line Fleece Vest",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

@@ -2,12 +2,12 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/outerwear",
   "path": "ps/outerwear",
-  "timestamp": "2026-12-04T17:19:03.559Z",
+  "timestamp": "2026-12-05T16:46:43.992Z",
   "title": "Wholesale Outerwear - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing",
     "accordion-faq"
   ],
-  "importScript": "404fade5d03d"
+  "importScript": "3c7a914d409b"
 }

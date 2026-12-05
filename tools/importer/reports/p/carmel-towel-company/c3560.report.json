@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/carmel_towel_company/c3560",
   "path": "p/carmel-towel-company/c3560",
-  "timestamp": "2026-12-04T18:10:46.395Z",
+  "timestamp": "2026-12-05T16:37:23.196Z",
   "title": "Carmel Towel Company C3560 - Legacy Velour Beach Towel",
   "template": "product-detail",
   "blocks": [
@@ -11,5 +11,5 @@
     "product-order-grid",
     "table-product-specs"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/chef_designs/5010",
   "path": "p/chef-designs/5010",
-  "timestamp": "2026-12-04T18:10:56.919Z",
+  "timestamp": "2026-12-05T16:37:32.897Z",
   "title": "Chef Designs 5010 - Button-Front Cook Shirt",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

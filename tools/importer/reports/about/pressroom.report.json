@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/about/pressroom",
   "path": "about/pressroom",
-  "timestamp": "2026-12-01T23:59:10.019Z",
+  "timestamp": "2026-12-05T16:48:29.880Z",
   "title": "Pressroom | News & Press Releases | S&S",
   "template": "sidebar-card-list",
   "blocks": [
@@ -14,5 +14,5 @@
   "fragments": [
     "fragments/sidebar-nav"
   ],
-  "importScript": "e36f9bd74d4f"
+  "importScript": "65c11ca3b699"
 }

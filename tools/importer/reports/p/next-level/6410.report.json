@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/next_level/6410",
   "path": "p/next-level/6410",
-  "timestamp": "2026-12-04T18:13:27.297Z",
+  "timestamp": "2026-12-05T16:40:08.490Z",
   "title": "Next Level 6410 | Wholesale | S&S",
   "template": "product-detail",
   "blocks": [
@@ -13,5 +13,5 @@
     "cards-product",
     "cards-product"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

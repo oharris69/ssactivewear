@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/adidas/at603",
   "path": "p/adidas/at603",
-  "timestamp": "2026-12-04T18:09:19.774Z",
+  "timestamp": "2026-12-05T16:35:49.901Z",
   "title": "Adidas AT603 - Women's TERREX MULTI 2 Layer Climaproof Rain Jacket",
   "template": "product-detail",
   "blocks": [
@@ -12,5 +12,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "171bed6771ad"
+  "importScript": "a5e4fee8c3ae"
 }

@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/about/sitemap",
   "path": "about/sitemap",
-  "timestamp": "2026-12-01T23:59:20.051Z",
+  "timestamp": "2026-12-05T16:49:21.468Z",
   "title": "Site Map",
   "template": "two-column-utility",
   "blocks": [
@@ -13,5 +13,5 @@
   "fragments": [
     "fragments/sidebar-nav"
   ],
-  "importScript": "e06df9198bf0"
+  "importScript": "2109e75d1c80"
 }

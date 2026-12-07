@@ -4973,7 +4973,7 @@ var CustomImportScript = (() => {
         }
       });
       const doc = payload && payload.document;
-      if (spanishPage && doc && element === doc.body) {
+      if (doc && element === doc.body) {
         const KEEP_LEVEL_BLOCKS = /^(cards[- ]feature|table[- ]product[- ]specs)\b/i;
         const blockNameOf = (h) => {
           const table = h.closest("table");
@@ -5186,6 +5186,16 @@ var CustomImportScript = (() => {
       }
     ]
   };
+  CORRECTIONS["https://www.ssactivewear.com/marketing/flyerbuilder"] = [
+    (main, document) => main.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((h) => {
+      if (h.tagName === "H1" || h.textContent.trim() !== "Log In") return;
+      const p = document.createElement("p");
+      const strong = document.createElement("strong");
+      strong.append(...h.childNodes);
+      p.append(strong);
+      h.replaceWith(p);
+    })
+  ];
   CORRECTIONS["https://es-us.ssactivewear.com"] = [
     // "COMIENCE" (cta banner) is an h3 under the section's h2, not an h4 (heading order).
     (main, document) => main.querySelectorAll("h4").forEach((h) => {

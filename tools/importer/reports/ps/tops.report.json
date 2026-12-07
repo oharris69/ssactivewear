@@ -2,12 +2,12 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/tops",
   "path": "ps/tops",
-  "timestamp": "2026-12-05T16:47:22.391Z",
+  "timestamp": "2026-12-07T16:39:03.435Z",
   "title": "Wholesale Tops | Decorator Favorites - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing",
     "accordion-faq"
   ],
-  "importScript": "3c7a914d409b"
+  "importScript": "3861f27370e6"
 }

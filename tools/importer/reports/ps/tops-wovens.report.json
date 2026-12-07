@@ -2,11 +2,11 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/tops-wovens",
   "path": "ps/tops-wovens",
-  "timestamp": "2026-12-05T16:48:04.607Z",
+  "timestamp": "2026-12-07T16:39:39.304Z",
   "title": "Wholesale Woven Shirts - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing"
   ],
-  "importScript": "3c7a914d409b"
+  "importScript": "3861f27370e6"
 }

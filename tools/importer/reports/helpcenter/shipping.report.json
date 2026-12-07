@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/helpcenter/shipping",
   "path": "helpcenter/shipping",
-  "timestamp": "2026-12-05T16:49:59.469Z",
+  "timestamp": "2026-12-07T16:40:27.127Z",
   "title": "Shipping Help | Transit Times & Tracking | S&S",
   "template": "sidebar-content-page",
   "blocks": [
@@ -17,5 +17,5 @@
   "fragments": [
     "fragments/sidebar-nav"
   ],
-  "importScript": "52cd81703dcd"
+  "importScript": "819674db6b34"
 }

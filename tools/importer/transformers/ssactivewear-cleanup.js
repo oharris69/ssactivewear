@@ -396,11 +396,11 @@ export default function transform(hookName, element, payload) {
       }
     });
 
-    // Heading order (Spanish pages): a heading that skips levels (h5 straight after h2) moves up to
+    // Heading order: a heading that skips levels (h5 straight after h2) moves up to
     // one level below the heading before it, so the outline never skips. Only on the page body,
     // not on fragments, which have their own outline. Block CSS keeps the original look.
     const doc = payload && payload.document;
-    if (spanishPage && doc && element === doc.body) {
+    if (doc && element === doc.body) {
       // Headings that were siblings (same original level under the same parent) stay siblings.
       // A skipped small label (h5/h6) becomes bold text, which looks the same; card and spec-table
       // titles keep heading semantics (their block CSS sizes them whatever the level).

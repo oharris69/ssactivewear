@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/about/primeline",
   "path": "about/primeline",
-  "timestamp": "2026-12-05T16:49:12.132Z",
+  "timestamp": "2026-12-07T16:40:43.277Z",
   "title": "Primeline | S&S",
   "template": "sidebar-long-form",
   "blocks": [
@@ -16,5 +16,5 @@
   "fragments": [
     "fragments/sidebar-nav"
   ],
-  "importScript": "cd6658be3fad"
+  "importScript": "bbec7b16136d"
 }

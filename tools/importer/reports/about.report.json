@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/about",
   "path": "about",
-  "timestamp": "2026-12-05T16:33:42.842Z",
+  "timestamp": "2026-12-07T16:35:32.985Z",
   "title": "About Us | Wholesale Apparel Distributor | S&S",
   "template": "about-landing",
   "blocks": [
@@ -25,5 +25,5 @@
   "fragments": [
     "fragments/sidebar-nav"
   ],
-  "importScript": "5c42e51f6586"
+  "importScript": "c5c090d8c178"
 }

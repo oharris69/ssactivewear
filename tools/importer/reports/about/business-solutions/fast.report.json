@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/about/business-solutions/fast",
   "path": "about/business-solutions/fast",
-  "timestamp": "2026-12-05T16:49:52.188Z",
+  "timestamp": "2026-12-07T16:40:08.886Z",
   "title": "Business Solutions | Fast | S&S",
   "template": "sidebar-content-page",
   "blocks": [
@@ -23,5 +23,5 @@
   "fragments": [
     "fragments/sidebar-nav"
   ],
-  "importScript": "52cd81703dcd"
+  "importScript": "819674db6b34"
 }

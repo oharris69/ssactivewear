@@ -1783,7 +1783,7 @@ var CustomImportScript = (() => {
         }
       });
       const doc = payload && payload.document;
-      if (spanishPage && doc && element === doc.body) {
+      if (doc && element === doc.body) {
         const KEEP_LEVEL_BLOCKS = /^(cards[- ]feature|table[- ]product[- ]specs)\b/i;
         const blockNameOf = (h) => {
           const table = h.closest("table");

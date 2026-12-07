@@ -2,12 +2,12 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/tops-t_shirts-shortsleeve",
   "path": "ps/tops-t-shirts-shortsleeve",
-  "timestamp": "2026-12-05T16:47:58.718Z",
+  "timestamp": "2026-12-07T16:39:32.661Z",
   "title": "Wholesale Short Sleeve T-Shirts | Decorator Favorites - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing",
     "accordion-faq"
   ],
-  "importScript": "3c7a914d409b"
+  "importScript": "3861f27370e6"
 }

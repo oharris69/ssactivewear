@@ -2,11 +2,11 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/ss_brands",
   "path": "ps/ss-brands",
-  "timestamp": "2026-12-05T16:47:16.892Z",
+  "timestamp": "2026-12-07T16:38:56.080Z",
   "title": "S&S Brands - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing"
   ],
-  "importScript": "3c7a914d409b"
+  "importScript": "3861f27370e6"
 }

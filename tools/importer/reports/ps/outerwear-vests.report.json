@@ -2,11 +2,11 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/outerwear-vests",
   "path": "ps/outerwear-vests",
-  "timestamp": "2026-12-05T16:47:05.306Z",
+  "timestamp": "2026-12-07T16:38:43.969Z",
   "title": "Wholesale Vests - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing"
   ],
-  "importScript": "3c7a914d409b"
+  "importScript": "3861f27370e6"
 }

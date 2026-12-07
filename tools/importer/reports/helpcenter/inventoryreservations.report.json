@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/helpcenter/inventoryreservations",
   "path": "helpcenter/inventoryreservations",
-  "timestamp": "2026-12-05T16:50:17.300Z",
+  "timestamp": "2026-12-07T16:40:24.750Z",
   "title": "Inventory Reservations",
   "template": "sidebar-content-page",
   "blocks": [
@@ -18,5 +18,5 @@
   "fragments": [
     "fragments/sidebar-nav"
   ],
-  "importScript": "52cd81703dcd"
+  "importScript": "819674db6b34"
 }

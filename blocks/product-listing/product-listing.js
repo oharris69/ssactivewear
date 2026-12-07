@@ -57,7 +57,7 @@ function buildCard(row) {
   body.querySelectorAll('ul, ol').forEach((list) => list.classList.add('product-listing-card-swatches'));
 
   // the two paragraphs right after the style heading are the price and the brand
-  const heading = body.querySelector('h3');
+  const heading = body.querySelector('h2, h3');
   const price = heading?.nextElementSibling;
   if (price?.tagName === 'P') {
     price.classList.add('product-listing-card-price');

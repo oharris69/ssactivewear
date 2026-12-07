@@ -2,12 +2,12 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/ps/headwear",
   "path": "ps/headwear",
-  "timestamp": "2026-12-05T16:45:39.870Z",
+  "timestamp": "2026-12-07T16:37:18.814Z",
   "title": "Wholesale Headwear | Filter by Fit & Fabric - S&S",
   "template": "product-listing",
   "blocks": [
     "product-listing",
     "accordion-faq"
   ],
-  "importScript": "3c7a914d409b"
+  "importScript": "3861f27370e6"
 }

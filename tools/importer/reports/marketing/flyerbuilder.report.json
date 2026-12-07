@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/marketing/flyerbuilder",
   "path": "marketing/flyerbuilder",
-  "timestamp": "2026-12-05T16:48:58.502Z",
+  "timestamp": "2026-12-07T16:43:09.091Z",
   "title": "Custom Flyers | Easily Create & Share Custom Flyers with FlyerBuilder | S&S",
   "template": "sidebar-content-page",
   "blocks": [
@@ -13,5 +13,5 @@
   "fragments": [
     "fragments/sidebar-nav"
   ],
-  "importScript": "52cd81703dcd"
+  "importScript": "af7e14d69ebb"
 }

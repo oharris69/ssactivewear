@@ -77,6 +77,7 @@ const OVERSIZED_SVGS = {
   'fast_operate_dp.svg': 'fast-operate-dp.png',
   'fast_operate_mb.svg': 'fast-operate-mb.png',
   'linkIQ_logo.svg': 'linkiq-logo.png',
+  '4-marks-printing-logo.svg': '4-marks-printing-logo.png',
 };
 
 function getPageUrl(element, payload) {

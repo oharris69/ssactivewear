@@ -38,16 +38,21 @@ export default function transform(hookName, element, payload) {
     }
   });
 
+  // Spanish pages (es-us.ssactivewear.com) get their own copy under /es-us/
+  let fragmentPath = FRAGMENT_PATH;
+  try {
+    if (/^es-us\./i.test(new URL(params && params.originalURL).hostname)) fragmentPath = `/es-us${FRAGMENT_PATH}`;
+  } catch (e) { /* keep the default path */ }
   const link = document.createElement('a');
-  link.href = FRAGMENT_PATH;
-  link.textContent = FRAGMENT_PATH;
+  link.href = fragmentPath;
+  link.textContent = fragmentPath;
   const fragmentBlock = WebImporter.Blocks.createBlock(document, { name: 'Fragment', cells: [[link]] });
   anchor.replaceWith(fragmentBlock);
 
   if (params) {
     params.fragments = params.fragments || [];
-    if (!params.fragments.some((f) => f.path === FRAGMENT_PATH)) {
-      params.fragments.push({ element: holder, path: FRAGMENT_PATH });
+    if (!params.fragments.some((f) => f.path === fragmentPath)) {
+      params.fragments.push({ element: holder, path: fragmentPath });
     }
   }
 }

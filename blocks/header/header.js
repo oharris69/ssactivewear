@@ -5,7 +5,7 @@
  * layout wrappers and behaviour.
  */
 
-import { normalizeSiteLinks } from '../../scripts/scripts.js';
+import { getLocalePrefix, normalizeSiteLinks } from '../../scripts/scripts.js';
 
 // breakpoint-exception: the source site switches to its desktop header at 768px
 const isDesktop = window.matchMedia('(width >= 768px)');
@@ -18,9 +18,11 @@ const OPEN_DELAY = 150;
  * @returns {Promise<{html: string, base: string}|null>}
  */
 async function fetchNav() {
+  // Spanish pages (/es-us/…) use the Spanish nav at /es-us/nav
+  const locale = getLocalePrefix();
   const local = window.location.pathname.startsWith('/content/');
-  let resp = await fetch(local ? '/content/nav.plain.html' : '/nav.plain.html');
-  if (!resp.ok && local) resp = await fetch('/nav.plain.html');
+  let resp = await fetch(`${local ? '/content' : ''}${locale}/nav.plain.html`);
+  if (!resp.ok && local) resp = await fetch(`${locale}/nav.plain.html`);
   if (!resp.ok) return null;
   return { html: await resp.text(), base: resp.url };
 }

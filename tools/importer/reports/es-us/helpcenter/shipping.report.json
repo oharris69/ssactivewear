@@ -1,0 +1,21 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/helpcenter/shipping",
+  "path": "es-us/helpcenter/shipping",
+  "timestamp": "2026-12-07T14:13:48.969Z",
+  "title": "Ayuda con el envío | Tiempos de tránsito y seguimiento | S&S",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "columns-media",
+    "product-color-swatches",
+    "zip-lookup",
+    "cards-feature"
+  ],
+  "fragments": [
+    "es-us/fragments/sidebar-nav"
+  ],
+  "importScript": "6588897e57fd"
+}

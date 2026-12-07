@@ -58,6 +58,36 @@ const CORRECTIONS = {
   ],
 };
 
+// Spanish (es-us) versions of the home and help center fixes above.
+CORRECTIONS['https://es-us.ssactivewear.com'] = [
+  // "COMIENCE" (cta banner) is an h3 under the section's h2, not an h4 (heading order).
+  (main, document) => main.querySelectorAll('h4').forEach((h) => {
+    if (h.textContent.trim().toUpperCase() !== 'COMIENCE') return;
+    const h3 = document.createElement('h3');
+    h3.append(...h.childNodes);
+    h.replaceWith(h3);
+  }),
+];
+CORRECTIONS['https://es-us.ssactivewear.com/helpcenter'] = [
+  // Shipping map legend labels are bold paragraphs, not h5 headings (heading order).
+  (main, document) => main.querySelectorAll('h5').forEach((h) => {
+    if (!/^Envío en \d días? disponible$/.test(h.textContent.trim())) return;
+    const p = document.createElement('p');
+    const strong = document.createElement('strong');
+    strong.textContent = h.textContent.trim();
+    p.append(strong);
+    h.replaceWith(p);
+  }),
+  // Descriptive text for the three "Más información" card links (link text).
+  (main) => [
+    ['/helpcenter/returns', 'Más información sobre devoluciones'],
+    ['/helpcenter/inventoryreservations', 'Más información sobre reservas de inventario'],
+    ['/helpcenter/faq', 'Ver todas las preguntas frecuentes'],
+  ].forEach(([path, label]) => main.querySelectorAll(`a[href$="${path}"]`).forEach((a) => {
+    if (a.textContent.trim() === 'Más información') a.textContent = label;
+  })),
+];
+
 const FRAGMENT_CORRECTIONS = {
   // '<fragment document path, e.g. fragments/authors/jane-doe>': [(fragment, document) => { ... }],
 };

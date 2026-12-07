@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/about/sustainability/compliance",
+  "path": "es-us/about/sustainability/compliance",
+  "timestamp": "2026-12-07T14:13:02.033Z",
+  "title": "Sostenibilidad | Cumplimiento | S&S",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "accordion-faq",
+    "cards-feature"
+  ],
+  "fragments": [
+    "es-us/fragments/sidebar-nav"
+  ],
+  "importScript": "6588897e57fd"
+}

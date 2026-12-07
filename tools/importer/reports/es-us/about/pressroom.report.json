@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/about/pressroom",
+  "path": "es-us/about/pressroom",
+  "timestamp": "2026-12-07T14:12:37.045Z",
+  "title": "Sala de prensa | Noticias y comunicados de prensa | S&S",
+  "template": "sidebar-card-list",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "cards-feature"
+  ],
+  "fragments": [
+    "es-us/fragments/sidebar-nav"
+  ],
+  "importScript": "0301f060005d"
+}

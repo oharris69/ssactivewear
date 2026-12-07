@@ -1,0 +1,25 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/colors",
+  "path": "es-us/colors",
+  "timestamp": "2026-12-07T14:12:25.320Z",
+  "title": "Color",
+  "template": "heading-text-page",
+  "blocks": [
+    "product-color-swatches",
+    "product-color-swatches",
+    "product-color-swatches",
+    "product-color-swatches",
+    "product-color-swatches",
+    "product-color-swatches",
+    "product-color-swatches",
+    "product-color-swatches",
+    "product-color-swatches",
+    "product-color-swatches",
+    "product-color-swatches",
+    "product-color-swatches",
+    "product-color-swatches",
+    "product-color-swatches"
+  ],
+  "importScript": "42c038a2a8b0"
+}

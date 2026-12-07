@@ -1,0 +1,27 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/embellishmentsolutions",
+  "path": "es-us/embellishmentsolutions",
+  "timestamp": "2026-12-07T14:13:22.138Z",
+  "title": "Soluciones de embellecimiento | S&S",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "columns-media",
+    "cards-feature",
+    "cards-feature",
+    "product-gallery",
+    "table-product-specs",
+    "product-color-swatches",
+    "product-color-swatches",
+    "product-color-swatches",
+    "product-color-swatches",
+    "accordion-faq"
+  ],
+  "fragments": [
+    "es-us/fragments/sidebar-nav"
+  ],
+  "importScript": "6588897e57fd"
+}

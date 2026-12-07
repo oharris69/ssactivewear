@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/marketing/flyerbuilder",
+  "path": "es-us/marketing/flyerbuilder",
+  "timestamp": "2026-12-07T14:14:11.125Z",
+  "title": "Folletos personalizados | Crea y comparte folletos personalizados fácilmente con FlyerBuilder | S&S",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav"
+  ],
+  "fragments": [
+    "es-us/fragments/sidebar-nav"
+  ],
+  "importScript": "6588897e57fd"
+}

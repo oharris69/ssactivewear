@@ -169,6 +169,16 @@ function decorateSectionMetadata(main) {
 }
 
 /**
+ * The language folder of the current page: '/es-us' for Spanish pages (also in the local workspace
+ * preview under /content/es-us/), '' for English.
+ * @returns {string}
+ */
+export function getLocalePrefix() {
+  const path = window.location.pathname.replace(/^\/content(?=\/)/, '');
+  return /^\/es-us(\/|$)/.test(path) ? '/es-us' : '';
+}
+
+/**
  * Embed URL without third-party tracking cookies: Vimeo players get "do not track" (dnt=1).
  * @param {string} src The embed URL
  * @returns {string}
@@ -243,7 +253,7 @@ export function decorateMain(main) {
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
-  document.documentElement.lang = 'en';
+  document.documentElement.lang = getLocalePrefix() === '/es-us' ? 'es' : 'en';
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {

@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/about/careers",
+  "path": "es-us/about/careers",
+  "timestamp": "2026-12-07T14:14:24.396Z",
+  "title": "Empleos | Puestos de trabajo en almacenes y oficinas corporativas | S&S",
+  "template": "sidebar-hero-text",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "embed-iframe"
+  ],
+  "fragments": [
+    "es-us/fragments/sidebar-nav"
+  ],
+  "importScript": "92c3b8cd5051"
+}

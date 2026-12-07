@@ -1,0 +1,22 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/welcometossactivewear",
+  "path": "es-us/welcometossactivewear",
+  "timestamp": "2026-12-07T14:14:16.699Z",
+  "title": "Bienvenido | Comience a comprar al por mayor | S&S",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "cards-feature",
+    "cards-feature",
+    "stats",
+    "accordion-faq",
+    "cards-logos"
+  ],
+  "fragments": [
+    "es-us/fragments/sidebar-nav"
+  ],
+  "importScript": "6588897e57fd"
+}

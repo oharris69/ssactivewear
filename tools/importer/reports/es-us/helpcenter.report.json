@@ -1,0 +1,22 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/helpcenter",
+  "path": "es-us/helpcenter",
+  "timestamp": "2026-12-07T14:16:03.028Z",
+  "title": "Centro de ayuda | Pedidos, envíos y soporte | S&S",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "columns-media",
+    "cards-feature",
+    "product-color-swatches",
+    "accordion-faq",
+    "embed-iframe"
+  ],
+  "fragments": [
+    "es-us/fragments/sidebar-nav"
+  ],
+  "importScript": "095fc7865ad1"
+}

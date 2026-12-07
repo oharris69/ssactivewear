@@ -1,0 +1,22 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/helpcenter/inventoryreservations",
+  "path": "es-us/helpcenter/inventoryreservations",
+  "timestamp": "2026-12-07T14:13:42.615Z",
+  "title": "Reservas de inventario",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "product-gallery",
+    "table-product-specs",
+    "table-product-specs",
+    "accordion-faq",
+    "steps"
+  ],
+  "fragments": [
+    "es-us/fragments/sidebar-nav"
+  ],
+  "importScript": "6588897e57fd"
+}

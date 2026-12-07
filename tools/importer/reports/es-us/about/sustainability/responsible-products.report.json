@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/about/sustainability/responsible-products",
+  "path": "es-us/about/sustainability/responsible-products",
+  "timestamp": "2026-12-07T14:13:08.269Z",
+  "title": "Sostenibilidad | Productos responsables | S&S",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "accordion-faq",
+    "cards-feature"
+  ],
+  "fragments": [
+    "es-us/fragments/sidebar-nav"
+  ],
+  "importScript": "6588897e57fd"
+}

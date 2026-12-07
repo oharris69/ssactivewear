@@ -9,17 +9,19 @@
  * - legal bar: a single ul of links (last group)
  */
 
-import { normalizeSiteLinks } from '../../scripts/scripts.js';
+import { getLocalePrefix, normalizeSiteLinks } from '../../scripts/scripts.js';
 
 async function fetchFooterFragment() {
   // /content/ only when the page itself is a local workspace preview; root on DA / Edge
-  // Delivery (picking up front avoids a failing request on every live page)
+  // Delivery (picking up front avoids a failing request on every live page). Spanish pages
+  // (/es-us/…) use the Spanish footer at /es-us/footer.
+  const locale = getLocalePrefix();
   const local = window.location.pathname.startsWith('/content/');
-  let base = local ? '/content/' : '/';
+  let base = `${local ? '/content' : ''}${locale}/`;
   let resp = await fetch(`${base}footer.plain.html`);
   if (!resp.ok && local) {
-    base = '/';
-    resp = await fetch('/footer.plain.html');
+    base = `${locale}/`;
+    resp = await fetch(`${base}footer.plain.html`);
   }
   if (!resp.ok) return null;
   const html = await resp.text();

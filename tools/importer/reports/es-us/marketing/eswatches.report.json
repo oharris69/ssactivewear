@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/marketing/eswatches",
+  "path": "es-us/marketing/eswatches",
+  "timestamp": "2026-12-07T14:14:06.085Z",
+  "title": "Tarjetas Swatch digitales | Descargar tarjetas eSwatch | S&S",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "product-color-swatches"
+  ],
+  "fragments": [
+    "es-us/fragments/sidebar-nav"
+  ],
+  "importScript": "6588897e57fd"
+}

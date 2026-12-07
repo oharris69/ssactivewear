@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/about/sustainability/corporate-responsibility",
+  "path": "es-us/about/sustainability/corporate-responsibility",
+  "timestamp": "2026-12-07T14:13:04.293Z",
+  "title": "Sostenibilidad | Responsabilidad Corporativa | S&S",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "columns-media",
+    "cards-feature",
+    "accordion-faq"
+  ],
+  "fragments": [
+    "es-us/fragments/sidebar-nav"
+  ],
+  "importScript": "6588897e57fd"
+}

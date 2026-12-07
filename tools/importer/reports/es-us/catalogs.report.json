@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/catalogs",
+  "path": "es-us/catalogs",
+  "timestamp": "2026-12-07T14:13:16.730Z",
+  "title": "Catálogos digitales | Contribuye al medio ambiente con los catálogos digitales | S&S",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "dropdown-nav",
+    "dropdown-nav",
+    "dropdown-nav",
+    "accordion-faq",
+    "notice"
+  ],
+  "fragments": [
+    "es-us/fragments/sidebar-nav"
+  ],
+  "importScript": "6588897e57fd"
+}

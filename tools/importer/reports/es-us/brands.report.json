@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/brands",
+  "path": "es-us/brands",
+  "timestamp": "2026-12-07T14:11:42.814Z",
+  "title": "Todas las marcas | Ropa y sombreros al por mayor | S&S",
+  "template": "directory-page",
+  "blocks": [
+    "cards-feature",
+    "product-color-swatches"
+  ],
+  "importScript": "0ea68abe4733"
+}

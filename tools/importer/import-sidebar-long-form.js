@@ -148,7 +148,7 @@ function executeTransformers(hookName, element, payload, list = transformers) {
 function findBlocksOnPage(document, template, url) {
   const pageBlocks = [];
   const pageKey = (u) => {
-    try { const { origin, pathname } = new URL(u); return `${origin}${pathname.replace(/\/$/, '')}`; }
+    try { const { origin, pathname } = new URL(u); return `${origin.replace('//es-us.', '//www.')}${pathname.replace(/\/$/, '')}`; }
     catch { return u; }
   };
   const key = pageKey(url);
@@ -231,7 +231,9 @@ export default {
     const rawPath = new URL(params.originalURL).pathname
       .replace(/\/$/, '')
       .replace(/\.html?$/, '');
-    const path = WebImporter.FileUtils.sanitizePath(rawPath === '' ? '/index' : rawPath);
+    // Spanish site (es-us.ssactivewear.com) pages live under /es-us/ on the new site
+    const localePrefix = /^es-us\./i.test(new URL(params.originalURL).hostname) ? '/es-us' : '';
+    const path = WebImporter.FileUtils.sanitizePath(`${localePrefix}${rawPath === '' ? '/index' : rawPath}`);
 
     return [{
       element: main,

@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://es-us.ssactivewear.com/about/business-solutions/zero-touch",
   "path": "es-us/about/business-solutions/zero-touch",
-  "timestamp": "2026-12-07T14:19:51.332Z",
+  "timestamp": "2026-12-07T15:41:03.016Z",
   "title": "Soluciones empresariales | ZeroTouch | S&S",
   "template": "sidebar-content-page",
   "blocks": [
@@ -25,5 +25,5 @@
   "fragments": [
     "es-us/fragments/sidebar-nav"
   ],
-  "importScript": "cdf1a61af057"
+  "importScript": "9372e3a3ccf0"
 }

@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://es-us.ssactivewear.com/marketing/edi",
   "path": "es-us/marketing/edi",
-  "timestamp": "2026-12-07T14:14:03.057Z",
+  "timestamp": "2026-12-07T15:41:38.046Z",
   "title": "Soluciones empresariales | Integraciones de clientes (API) | S&S",
   "template": "sidebar-content-page",
   "blocks": [
@@ -21,5 +21,5 @@
   "fragments": [
     "es-us/fragments/sidebar-nav"
   ],
-  "importScript": "6588897e57fd"
+  "importScript": "9372e3a3ccf0"
 }

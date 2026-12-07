@@ -830,7 +830,8 @@ main > .section.brand-group {
   padding: 8px 0;
 }
 
-main > .section.brand-group h3 {
+/* brand index letters: h3 on English pages, h2 on Spanish pages (heading order fix); same look */
+main > .section.brand-group :is(h2, h3) {
   margin: 0 0 12px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--color-grey-border, #b0b0b0);

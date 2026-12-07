@@ -396,6 +396,43 @@ export default function transform(hookName, element, payload) {
       }
     });
 
+    // Heading order (Spanish pages): a heading that skips levels (h5 straight after h2) moves up to
+    // one level below the heading before it, so the outline never skips. Only on the page body,
+    // not on fragments, which have their own outline. Block CSS keeps the original look.
+    const doc = payload && payload.document;
+    if (spanishPage && doc && element === doc.body) {
+      // Headings that were siblings (same original level under the same parent) stay siblings.
+      // A skipped small label (h5/h6) becomes bold text, which looks the same; card and spec-table
+      // titles keep heading semantics (their block CSS sizes them whatever the level).
+      const KEEP_LEVEL_BLOCKS = /^(cards[- ]feature|table[- ]product[- ]specs)\b/i;
+      const blockNameOf = (h) => {
+        const table = h.closest('table');
+        const cell = table && table.querySelector('tr > th, tr > td');
+        return cell ? cell.textContent.trim() : '';
+      };
+      const stack = []; // { orig, level } of the open headings
+      safeQueryAll(element, 'h1, h2, h3, h4, h5, h6').forEach((h) => {
+        const orig = Number(h.tagName[1]);
+        while (stack.length && stack[stack.length - 1].orig >= orig) stack.pop();
+        const target = stack.length ? Math.min(orig, stack[stack.length - 1].level + 1) : orig;
+        if (target !== orig && orig >= 5 && !KEEP_LEVEL_BLOCKS.test(blockNameOf(h))) {
+          const p = doc.createElement('p');
+          const strong = doc.createElement('strong');
+          strong.append(...h.childNodes);
+          p.append(strong);
+          h.replaceWith(p);
+          return;
+        }
+        stack.push({ orig, level: target });
+        if (target !== orig) {
+          const heading = doc.createElement(`h${target}`);
+          [...h.attributes].forEach((attr) => heading.setAttribute(attr.name, attr.value));
+          heading.append(...h.childNodes);
+          h.replaceWith(heading);
+        }
+      });
+    }
+
     // Tracking / inline handler attributes
     safeQueryAll(element, '*').forEach((el) => {
       TRACKING_ATTRS.forEach((attr) => {

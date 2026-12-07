@@ -703,6 +703,36 @@ var CustomImportScript = (() => {
           a.setAttribute("href", `${key === "index" ? "/" : `/${key}`}${url.hash}`);
         }
       });
+      const doc = payload && payload.document;
+      if (spanishPage && doc && element === doc.body) {
+        const KEEP_LEVEL_BLOCKS = /^(cards[- ]feature|table[- ]product[- ]specs)\b/i;
+        const blockNameOf = (h) => {
+          const table = h.closest("table");
+          const cell = table && table.querySelector("tr > th, tr > td");
+          return cell ? cell.textContent.trim() : "";
+        };
+        const stack = [];
+        safeQueryAll(element, "h1, h2, h3, h4, h5, h6").forEach((h) => {
+          const orig = Number(h.tagName[1]);
+          while (stack.length && stack[stack.length - 1].orig >= orig) stack.pop();
+          const target = stack.length ? Math.min(orig, stack[stack.length - 1].level + 1) : orig;
+          if (target !== orig && orig >= 5 && !KEEP_LEVEL_BLOCKS.test(blockNameOf(h))) {
+            const p = doc.createElement("p");
+            const strong = doc.createElement("strong");
+            strong.append(...h.childNodes);
+            p.append(strong);
+            h.replaceWith(p);
+            return;
+          }
+          stack.push({ orig, level: target });
+          if (target !== orig) {
+            const heading = doc.createElement(`h${target}`);
+            [...h.attributes].forEach((attr) => heading.setAttribute(attr.name, attr.value));
+            heading.append(...h.childNodes);
+            h.replaceWith(heading);
+          }
+        });
+      }
       safeQueryAll(element, "*").forEach((el) => {
         TRACKING_ATTRS.forEach((attr) => {
           if (el.hasAttribute(attr)) el.removeAttribute(attr);

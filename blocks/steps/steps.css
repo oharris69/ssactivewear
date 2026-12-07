@@ -28,6 +28,12 @@
   margin: 0;
 }
 
+/* step titles keep one size whatever their heading level (h4 on English pages, h3 on Spanish
+   pages after the heading order fix) */
+.steps:not(.steps-testimonial) .steps-title :is(h2, h3, h4, h5, h6) {
+  font-size: var(--heading-font-size-m);
+}
+
 .steps .steps-body > :first-child {
   margin-top: 16px;
 }

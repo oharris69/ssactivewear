@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://es-us.ssactivewear.com/marketing",
   "path": "es-us/marketing",
-  "timestamp": "2026-12-07T14:13:58.547Z",
+  "timestamp": "2026-12-07T15:41:33.504Z",
   "title": "Herramientas de marketing | Herramientas para ayudar a tu negocio | S&S",
   "template": "sidebar-content-page",
   "blocks": [
@@ -14,5 +14,5 @@
   "fragments": [
     "es-us/fragments/sidebar-nav"
   ],
-  "importScript": "6588897e57fd"
+  "importScript": "9372e3a3ccf0"
 }

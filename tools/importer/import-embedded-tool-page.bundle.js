@@ -401,6 +401,53 @@ var CustomImportScript = (() => {
           a.setAttribute("href", `${key === "index" ? "/" : `/${key}`}${url.hash}`);
         }
       });
+      const GENERIC_LINK = /^(learn more|here|click here|más información|aquí)$/i;
+      const LINK_TEXT_FIXES = [
+        ["/about/sustainability/responsible-products", "Learn More About Responsible Products", "M\xE1s informaci\xF3n sobre productos responsables"],
+        ["/about/sustainability/corporate-responsibility", "Learn More About Corporate Responsibility", "M\xE1s informaci\xF3n sobre responsabilidad corporativa"],
+        ["/about/sustainability/compliance", "Learn More About Compliance", "M\xE1s informaci\xF3n sobre cumplimiento"],
+        ["/marketing/edi", "Learn More About Customer Integrations", "M\xE1s informaci\xF3n sobre integraciones de clientes"],
+        ["/about/business-solutions/fast", "Learn More About FAST", "M\xE1s informaci\xF3n sobre FAST"],
+        ["/about/business-solutions/zero-touch", "Learn More About ZeroTouch", "M\xE1s informaci\xF3n sobre ZeroTouch"],
+        ["/marketing", "Learn More About Marketing Tools", "M\xE1s informaci\xF3n sobre herramientas de marketing"],
+        ["/ps/ninja-transfers", "visit Ninja Transfers", "visite Ninja Transfers"],
+        ["/download/printingtips", "Learn More About Printing Tips", "M\xE1s informaci\xF3n sobre consejos de impresi\xF3n"],
+        ["/helpcenter/dropshipfreight", "Learn more about drop-ship freight", "M\xE1s informaci\xF3n sobre el flete de env\xEDo directo"],
+        ["/collections/24-hour-rush", "in the 24-Hour Rush collection", "en la colecci\xF3n 24-Hour Rush"],
+        ["/ordering-information/rush-ordering", "Learn more about rush ordering", "M\xE1s informaci\xF3n sobre pedidos expr\xE9s"],
+        ["/catalogs/printedcatalogs", "Printed Catalogs", "Cat\xE1logos impresos"],
+        ["/catalogs", "on our Catalogs page", "En nuestra p\xE1gina de cat\xE1logos"],
+        ["/inforequest", "on the information request page", "en la p\xE1gina de solicitud de informaci\xF3n"],
+        ["/DC_Closures_Announcement_7_31_26.pdf", "in the transition announcement (PDF)", "en el anuncio de la transici\xF3n (PDF)"]
+      ];
+      safeQueryAll(element, "a[href]").forEach((a) => {
+        const text2 = a.textContent.trim();
+        if (!GENERIC_LINK.test(text2)) return;
+        const path = a.getAttribute("href").split(/[?#]/)[0].replace(/\/$/, "");
+        const fix = LINK_TEXT_FIXES.find(([end]) => path.toLowerCase().endsWith(end.toLowerCase()));
+        if (!fix) return;
+        const spanish = /^(más información|aquí)$/i.test(text2);
+        a.textContent = spanish ? fix[2] : fix[1];
+        const before = a.previousSibling;
+        if (spanish && before && before.nodeType === 3 && /clic\s*$/.test(before.textContent)) {
+          before.textContent = before.textContent.replace(/clic\s*$/, "clic en ");
+        }
+      });
+      const docForTables = payload && payload.document;
+      if (docForTables) {
+        safeQueryAll(element, "table").forEach((table) => {
+          if (table.parentElement && table.parentElement.closest("table")) return;
+          const first = table.querySelector("tr");
+          const cells = first ? [...first.children].filter((c) => /^(TD|TH)$/.test(c.tagName)) : [];
+          if (cells.length < 2) return;
+          const nameRow = docForTables.createElement("tr");
+          const nameCell = docForTables.createElement("th");
+          nameCell.setAttribute("colspan", String(cells.length));
+          nameCell.textContent = "Table Comparison";
+          nameRow.append(nameCell);
+          first.parentElement.insertBefore(nameRow, first);
+        });
+      }
       const doc = payload && payload.document;
       if (doc && element === doc.body) {
         const KEEP_LEVEL_BLOCKS = /^(cards[- ]feature|table[- ]product[- ]specs)\b/i;

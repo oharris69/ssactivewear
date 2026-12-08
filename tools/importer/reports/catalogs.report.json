@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/catalogs",
   "path": "catalogs",
-  "timestamp": "2026-12-05T16:50:07.116Z",
+  "timestamp": "2026-12-08T20:01:40.325Z",
   "title": "Digital Catalogs | Go Green with Digital Catalogs | S&S",
   "template": "sidebar-content-page",
   "blocks": [
@@ -15,5 +15,5 @@
   "fragments": [
     "fragments/sidebar-nav"
   ],
-  "importScript": "52cd81703dcd"
+  "importScript": "10c989054598"
 }

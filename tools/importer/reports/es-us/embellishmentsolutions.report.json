@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://es-us.ssactivewear.com/embellishmentsolutions",
   "path": "es-us/embellishmentsolutions",
-  "timestamp": "2026-12-07T22:54:58.349Z",
+  "timestamp": "2026-12-08T20:01:48.357Z",
   "title": "Soluciones de embellecimiento | S&S",
   "template": "sidebar-content-page",
   "blocks": [
@@ -23,5 +23,5 @@
   "fragments": [
     "es-us/fragments/sidebar-nav"
   ],
-  "importScript": "2f53a662109c"
+  "importScript": "10c989054598"
 }

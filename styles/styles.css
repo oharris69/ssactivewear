@@ -813,6 +813,9 @@ main > .section.brand-index .product-color-swatches .product-color-swatches-item
 }
 
 main > .section.brand-index .product-color-swatches a.product-color-swatches-link:any-link {
+  /* tap target at least 24px wide, even for narrow letters ("I") */
+  min-width: 32px;
+  justify-content: center;
   padding: 4px 6px;
   border: 0;
   background: none;

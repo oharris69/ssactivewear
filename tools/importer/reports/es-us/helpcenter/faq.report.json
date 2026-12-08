@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://es-us.ssactivewear.com/helpcenter/faq",
   "path": "es-us/helpcenter/faq",
-  "timestamp": "2026-12-07T22:55:11.153Z",
+  "timestamp": "2026-12-08T20:01:58.246Z",
   "title": "Preguntas frecuentes | Centro de ayuda | S&S",
   "template": "sidebar-content-page",
   "blocks": [
@@ -13,5 +13,5 @@
   "fragments": [
     "es-us/fragments/sidebar-nav"
   ],
-  "importScript": "2f53a662109c"
+  "importScript": "10c989054598"
 }

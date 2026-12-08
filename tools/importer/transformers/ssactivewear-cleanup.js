@@ -396,6 +396,62 @@ export default function transform(hookName, element, payload) {
       }
     });
 
+    // Generic link texts ("Learn More", "here", "Más información", "aquí") say where they go, keyed by
+    // the end of the link's address. The language follows the link's own text (the Spanish about
+    // page is in English on the source site).
+    const GENERIC_LINK = /^(learn more|here|click here|más información|aquí)$/i;
+    const LINK_TEXT_FIXES = [
+      ['/about/sustainability/responsible-products', 'Learn More About Responsible Products', 'Más información sobre productos responsables'],
+      ['/about/sustainability/corporate-responsibility', 'Learn More About Corporate Responsibility', 'Más información sobre responsabilidad corporativa'],
+      ['/about/sustainability/compliance', 'Learn More About Compliance', 'Más información sobre cumplimiento'],
+      ['/marketing/edi', 'Learn More About Customer Integrations', 'Más información sobre integraciones de clientes'],
+      ['/about/business-solutions/fast', 'Learn More About FAST', 'Más información sobre FAST'],
+      ['/about/business-solutions/zero-touch', 'Learn More About ZeroTouch', 'Más información sobre ZeroTouch'],
+      ['/marketing', 'Learn More About Marketing Tools', 'Más información sobre herramientas de marketing'],
+      ['/ps/ninja-transfers', 'visit Ninja Transfers', 'visite Ninja Transfers'],
+      ['/download/printingtips', 'Learn More About Printing Tips', 'Más información sobre consejos de impresión'],
+      ['/helpcenter/dropshipfreight', 'Learn more about drop-ship freight', 'Más información sobre el flete de envío directo'],
+      ['/collections/24-hour-rush', 'in the 24-Hour Rush collection', 'en la colección 24-Hour Rush'],
+      ['/ordering-information/rush-ordering', 'Learn more about rush ordering', 'Más información sobre pedidos exprés'],
+      ['/catalogs/printedcatalogs', 'Printed Catalogs', 'Catálogos impresos'],
+      ['/catalogs', 'on our Catalogs page', 'En nuestra página de catálogos'],
+      ['/inforequest', 'on the information request page', 'en la página de solicitud de información'],
+      ['/DC_Closures_Announcement_7_31_26.pdf', 'in the transition announcement (PDF)', 'en el anuncio de la transición (PDF)'],
+    ];
+    safeQueryAll(element, 'a[href]').forEach((a) => {
+      const text = a.textContent.trim();
+      if (!GENERIC_LINK.test(text)) return;
+      const path = a.getAttribute('href').split(/[?#]/)[0].replace(/\/$/, '');
+      const fix = LINK_TEXT_FIXES.find(([end]) => path.toLowerCase().endsWith(end.toLowerCase()));
+      if (!fix) return;
+      const spanish = /^(más información|aquí)$/i.test(text);
+      a.textContent = spanish ? fix[2] : fix[1];
+      // "haciendo clic aquí" → "haciendo clic en Catálogos impresos"
+      const before = a.previousSibling;
+      if (spanish && before && before.nodeType === 3 && /clic\s*$/.test(before.textContent)) {
+        before.textContent = before.textContent.replace(/clic\s*$/, 'clic en ');
+      }
+    });
+
+    // Plain data tables from the source (privacy policy): in Edge Delivery a table's first row names
+    // the block, so give them a "Table Comparison" name row and keep their own first row as headings.
+    // Block tables made by parsers already have a single-cell name row.
+    const docForTables = payload && payload.document;
+    if (docForTables) {
+      safeQueryAll(element, 'table').forEach((table) => {
+        if (table.parentElement && table.parentElement.closest('table')) return;
+        const first = table.querySelector('tr');
+        const cells = first ? [...first.children].filter((c) => /^(TD|TH)$/.test(c.tagName)) : [];
+        if (cells.length < 2) return;
+        const nameRow = docForTables.createElement('tr');
+        const nameCell = docForTables.createElement('th');
+        nameCell.setAttribute('colspan', String(cells.length));
+        nameCell.textContent = 'Table Comparison';
+        nameRow.append(nameCell);
+        first.parentElement.insertBefore(nameRow, first);
+      });
+    }
+
     // Heading order: a heading that skips levels (h5 straight after h2) moves up to
     // one level below the heading before it, so the outline never skips. Only on the page body,
     // not on fragments, which have their own outline. Block CSS keeps the original look.

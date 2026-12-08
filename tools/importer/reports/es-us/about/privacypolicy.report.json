@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://es-us.ssactivewear.com/about/privacypolicy",
   "path": "es-us/about/privacypolicy",
-  "timestamp": "2026-12-07T22:54:27.260Z",
+  "timestamp": "2026-12-08T20:01:29.111Z",
   "title": "Política de privacidad",
   "template": "sidebar-content-page",
   "blocks": [
@@ -13,5 +13,5 @@
   "fragments": [
     "es-us/fragments/sidebar-nav"
   ],
-  "importScript": "2f53a662109c"
+  "importScript": "10c989054598"
 }

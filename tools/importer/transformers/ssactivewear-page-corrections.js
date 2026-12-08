@@ -71,6 +71,24 @@ CORRECTIONS['https://www.ssactivewear.com/marketing/flyerbuilder'] = [
   }),
 ];
 
+// Spanish contact-us: the hero photo is a CSS background on the Spanish site (rm_bg-help-img), so
+// the import finds no image and the white text sits on a light grey box. Add the English page's
+// photo as the hero's picture row.
+CORRECTIONS['https://es-us.ssactivewear.com/helpcenter/contact-us'] = [
+  (main, document) => main.querySelectorAll('table').forEach((table) => {
+    const rows = [...table.querySelectorAll(':scope > tbody > tr, :scope > tr')];
+    if (!rows.length || !/^hero[- ]banner/i.test(rows[0].textContent.trim()) || table.querySelector('img')) return;
+    const img = document.createElement('img');
+    img.src = 'https://cdn.ssactivewear.com/images/sns/2026/contact-us/img/contact-us-help.jpg';
+    img.alt = '';
+    const row = document.createElement('tr');
+    const cell = document.createElement('td');
+    cell.append(img);
+    row.append(cell);
+    rows[0].after(row);
+  }),
+];
+
 // Spanish (es-us) versions of the home and help center fixes above.
 CORRECTIONS['https://es-us.ssactivewear.com'] = [
   // "COMIENCE" (cta banner) is an h3 under the section's h2, not an h4 (heading order).

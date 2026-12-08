@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.ssactivewear.com/p/dickies/p874",
   "path": "p/dickies/p874",
-  "timestamp": "2026-12-05T16:38:25.073Z",
+  "timestamp": "2026-12-08T20:00:48.984Z",
   "title": "Dickies P874 - Unisex Industrial 874® Work Pants",
   "template": "product-detail",
   "blocks": [
@@ -11,5 +11,5 @@
     "table-product-specs",
     "cards-product"
   ],
-  "importScript": "a5e4fee8c3ae"
+  "importScript": "71f44d97f6dd"
 }

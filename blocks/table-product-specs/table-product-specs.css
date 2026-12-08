@@ -64,7 +64,9 @@
   flex-shrink: 0;
   width: auto;
   min-width: 24px;
-  color: var(--color-matcha-green);
+
+  /* lime only on dark bands; cobalt on light backgrounds for readable contrast */
+  color: var(--color-cobalt, #003da5);
   font-size: calc(1.3rem + 0.6vw);
   font-weight: 600;
   line-height: 1.2;
@@ -107,4 +109,8 @@
   .table-product-specs.table-product-specs-steps td :is(h1, h2, h3, h4, h5, h6) {
     font-size: 26px;
   }
+}
+
+main > .section:is(.dark, .slate, .cobalt) .table-product-specs.table-product-specs-steps th {
+  color: var(--color-matcha-green);
 }

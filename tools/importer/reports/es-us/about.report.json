@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://es-us.ssactivewear.com/about",
   "path": "es-us/about",
-  "timestamp": "2026-12-07T22:52:56.897Z",
+  "timestamp": "2026-12-08T20:00:40.200Z",
   "title": "Sobre nosotros | Distribuidor mayorista de ropa | S&S",
   "template": "about-landing",
   "blocks": [
@@ -19,5 +19,5 @@
     "steps",
     "accordion-faq"
   ],
-  "importScript": "713222b7ce9e"
+  "importScript": "28d70238ed70"
 }

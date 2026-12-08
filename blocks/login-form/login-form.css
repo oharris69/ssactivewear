@@ -78,7 +78,10 @@
 
 .login-form .login-form-text a:any-link {
   color: var(--color-cobalt, #003da5);
-  text-decoration: none;
+
+  /* a link inside text needs more than colour to stand out */
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .login-form .login-form-submit {

@@ -1,3 +1,5 @@
+import { getLocalePrefix } from '../../scripts/scripts.js';
+
 const COLOR_VALUE = /^(#[0-9a-f]{3,8}|(rgb|rgba|hsl|hsla)\([^)]*\))$/i;
 const STEP_NUMBER = /^\d{1,3}[.)]?$/;
 const ARROW_ICON = '<svg class="product-color-swatches-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.167 10h11.666M10 4.167 15.833 10 10 15.833"/></svg>';
@@ -113,6 +115,37 @@ function buildSwatch(row, cells) {
   return li.children.length ? li : null;
 }
 
+// Long colour lists (115 colours on some products) are costly to lay out and push the rest of the
+// page far down: show the first colours and put the rest in a native disclosure. Closed <details>
+// content isn't rendered, and find-in-page still opens it when a search matches a hidden colour.
+const COLLAPSE_OVER = 30;
+const SHOW_FIRST = 24;
+
+function collapseLongColourList(block, list) {
+  if (block.matches('.product-color-swatches-stats, .product-color-swatches-steps, .product-color-swatches-links')) return;
+  const swatches = [...list.children].filter((li) => li.querySelector('.product-color-swatches-chip'));
+  if (swatches.length <= COLLAPSE_OVER) return;
+
+  const spanish = getLocalePrefix() === '/es-us';
+  const total = swatches.length;
+  const showAll = spanish ? `Mostrar los ${total} colores` : `Show all ${total} colours`;
+  const showFewer = spanish ? 'Mostrar menos colores' : 'Show fewer colours';
+
+  const rest = document.createElement('ul');
+  rest.className = 'product-color-swatches-list';
+  rest.append(...swatches.slice(SHOW_FIRST));
+
+  const details = document.createElement('details');
+  details.className = 'product-color-swatches-more';
+  const summary = document.createElement('summary');
+  summary.textContent = showAll;
+  details.append(summary, rest);
+  details.addEventListener('toggle', () => {
+    summary.textContent = details.open ? showFewer : showAll;
+  });
+  block.append(details);
+}
+
 export default function decorate(block) {
   const list = document.createElement('ul');
   list.className = 'product-color-swatches-list';
@@ -140,4 +173,5 @@ export default function decorate(block) {
   }
 
   block.replaceChildren(list);
+  collapseLongColourList(block, list);
 }

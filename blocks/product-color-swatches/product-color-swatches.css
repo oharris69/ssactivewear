@@ -235,3 +235,44 @@ main .product-color-swatches.product-color-swatches-links a.product-color-swatch
     font-size: 48px;
   }
 }
+
+/* long colour lists: the rest of the colours behind a native disclosure */
+.product-color-swatches .product-color-swatches-more {
+  margin-top: 12px;
+}
+
+.product-color-swatches .product-color-swatches-more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  color: var(--color-cobalt, #003da5);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.product-color-swatches .product-color-swatches-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.product-color-swatches .product-color-swatches-more > summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.product-color-swatches .product-color-swatches-more[open] > summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.product-color-swatches .product-color-swatches-more[open] > summary {
+  margin-bottom: 12px;
+}

@@ -149,14 +149,15 @@
 /*
  * Banner shape: one image plus a heading row (e.g. "How It Works" on zero-touch).
  * Source shows it only at >= 992px; below that the authored mobile heading and
- * image that follow the block show instead.
+ * image that follow the block show instead. Only hide it when that mobile copy
+ * exists, otherwise small screens would lose the section (inventory reservations).
  */
-.product-gallery-wrapper:has(.product-gallery.product-gallery-single .product-gallery-intro h2) {
+.product-gallery-wrapper:has(.product-gallery.product-gallery-single .product-gallery-intro h2):has(+ .default-content-wrapper h2) {
   display: none;
 }
 
 @media (width >= 992px) {
-  .product-gallery-wrapper:has(.product-gallery.product-gallery-single .product-gallery-intro h2) {
+  .product-gallery-wrapper:has(.product-gallery.product-gallery-single .product-gallery-intro h2):has(+ .default-content-wrapper h2) {
     display: block;
   }
 

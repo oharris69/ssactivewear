@@ -915,6 +915,10 @@ main > .section.product-info .table-product-specs-wrapper {
 
 main > .section.related-products {
   padding-top: 24px;
+
+  /* below the first screen: skip rendering until it scrolls near */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1280px;
 }
 
 main > .section.related-products h2 {

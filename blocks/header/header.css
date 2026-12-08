@@ -219,12 +219,16 @@ header .nav-drawer {
   background: var(--hdr-grey-bg);
   transform: translateX(-100%);
   visibility: hidden;
-  transition: transform 0.24s ease, visibility 0.24s;
+
+  /* closed: skip rendering the ~900-element menu entirely; stays rendered until the slide-out ends */
+  content-visibility: hidden;
+  transition: transform 0.24s ease, visibility 0.24s, content-visibility 0.24s allow-discrete;
 }
 
 header nav[aria-expanded='true'] .nav-drawer {
   transform: translateX(0);
   visibility: visible;
+  content-visibility: visible;
 }
 
 header nav[aria-expanded='true']::after {
@@ -243,11 +247,13 @@ header .nav-m-panel {
   background: var(--hdr-grey-bg);
   transform: translateX(100%);
   visibility: hidden;
-  transition: transform 0.24s ease, visibility 0.24s;
+  content-visibility: hidden;
+  transition: transform 0.24s ease, visibility 0.24s, content-visibility 0.24s allow-discrete;
 }
 
 header .nav-m-panel.is-active {
   transform: translateX(0);
+  content-visibility: visible;
   visibility: visible;
 }
 
@@ -662,12 +668,16 @@ header .nav-arrow::after {
     border-radius: 0 0 10px 10px;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s;
+
+    /* closed mega menu panels skip rendering; they stay rendered until the fade-out ends */
+    content-visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s, content-visibility 0.3s allow-discrete;
   }
 
   header .nav-drop.is-open > .nav-panel {
     opacity: 1;
     visibility: visible;
+    content-visibility: visible;
   }
 
   header .nav-panel-narrow {

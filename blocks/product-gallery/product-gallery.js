@@ -125,9 +125,17 @@ export default function decorate(block) {
     });
     stage.append(track);
     block.append(stage);
-    // on a product page the first gallery photo is the Largest Contentful Paint: load it now
-    const firstImg = block.closest('.section.product-main') && track.querySelector('img');
-    if (firstImg) {
+    // the first gallery photo is the Largest Contentful Paint on a product page, and on pages where
+    // the gallery holds the first image of the content (inventory reservations banner): load it now
+    const firstImg = track.querySelector('img');
+    // below 992px a banner followed by its authored mobile copy is hidden (see the CSS): skip it
+    const next = block.parentElement?.nextElementSibling;
+    const hiddenHere = !window.matchMedia('(width >= 992px)').matches
+      && !!next?.matches('.default-content-wrapper') && !!next.querySelector('h2');
+    const isLcp = firstImg && !hiddenHere && (block.closest('.section.product-main')
+      || (document.querySelector('main img') === firstImg
+        && block.getBoundingClientRect().top < window.innerHeight));
+    if (isLcp) {
       firstImg.loading = 'eager';
       firstImg.fetchPriority = 'high';
     }

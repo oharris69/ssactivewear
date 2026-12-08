@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/kishigo/2828",
+  "path": "es-us/p/kishigo/2828",
+  "timestamp": "2026-12-07T22:41:30.098Z",
+  "title": "Kishigo 2828 - Gorro polar de alta visibilidad",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

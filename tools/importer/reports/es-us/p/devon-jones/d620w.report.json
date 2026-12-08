@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/devon_jones/d620w",
+  "path": "es-us/p/devon-jones/d620w",
+  "timestamp": "2026-12-07T22:59:39.748Z",
+  "title": "Devon & Jones D620W - Camisa tejida de paño ancho Crown Collection® para mujer",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

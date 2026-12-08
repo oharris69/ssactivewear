@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/marmot/m12402",
+  "path": "es-us/p/marmot/m12402",
+  "timestamp": "2026-12-07T22:42:00.626Z",
+  "title": "Marmot M12402 - Chaqueta Rocklin para mujer",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

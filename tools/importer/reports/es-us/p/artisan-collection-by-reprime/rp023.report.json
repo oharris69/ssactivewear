@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/artisan_collection_by_reprime/rp023",
+  "path": "es-us/p/artisan-collection-by-reprime/rp023",
+  "timestamp": "2026-12-07T22:58:20.505Z",
+  "title": "Artisan Collection by Reprime RP023 - Delantal unisex Utility 2.0 Ripstop",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

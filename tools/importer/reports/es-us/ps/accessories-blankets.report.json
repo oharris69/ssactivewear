@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/accessories-blankets",
+  "path": "es-us/ps/accessories-blankets",
+  "timestamp": "2026-12-07T22:45:48.143Z",
+  "title": "Mantas al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

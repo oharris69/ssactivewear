@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/headwear-hats-six_panel",
+  "path": "es-us/ps/headwear-hats-six-panel",
+  "timestamp": "2026-12-07T23:02:48.883Z",
+  "title": "Gorras de seis paneles al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

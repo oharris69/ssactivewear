@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/adidas/a588",
+  "path": "es-us/p/adidas/a588",
+  "timestamp": "2026-12-07T22:34:28.441Z",
+  "title": "adidas A588 Men's Spacer 1/4-Zip Pullover | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "notice"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

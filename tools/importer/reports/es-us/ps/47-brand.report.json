@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/47_brand",
+  "path": "es-us/ps/47-brand",
+  "timestamp": "2026-12-07T22:45:04.383Z",
+  "title": "Sombreros al por mayor de la marca '47 - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "accordion-faq"
+  ],
+  "importScript": "61c14a4f5067"
+}

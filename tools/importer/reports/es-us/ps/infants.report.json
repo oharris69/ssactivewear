@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/infants",
+  "path": "es-us/ps/infants",
+  "timestamp": "2026-12-07T22:48:41.444Z",
+  "title": "Ropa infantil al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

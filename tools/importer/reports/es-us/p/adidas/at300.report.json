@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/adidas/at300",
+  "path": "es-us/p/adidas/at300",
+  "timestamp": "2026-12-07T22:35:04.271Z",
+  "title": "adidas AT300 Men's 3-Stripes 7\" Shorts | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

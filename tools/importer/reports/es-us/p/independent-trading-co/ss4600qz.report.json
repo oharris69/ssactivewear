@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/independent_trading_co/ss4600qz",
+  "path": "es-us/p/independent-trading-co/ss4600qz",
+  "timestamp": "2026-12-07T23:00:21.436Z",
+  "title": "Independent Trading Co. SS4600QZ - Jersey de peso medio con cremallera de un cuarto",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

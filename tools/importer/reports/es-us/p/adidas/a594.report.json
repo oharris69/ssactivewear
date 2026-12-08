@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/adidas/a594",
+  "path": "es-us/p/adidas/a594",
+  "timestamp": "2026-12-07T22:34:36.284Z",
+  "title": "adidas A594 Women's Space Dyed 1/4-Zip Pullover | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "notice",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

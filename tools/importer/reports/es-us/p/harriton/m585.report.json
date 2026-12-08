@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/harriton/m585",
+  "path": "es-us/p/harriton/m585",
+  "timestamp": "2026-12-07T22:40:29.725Z",
+  "title": "Harriton M585 - Camisa de trabajo de manga corta Advantage IL",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

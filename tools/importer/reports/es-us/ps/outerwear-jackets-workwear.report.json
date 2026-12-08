@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/outerwear-jackets-workwear",
+  "path": "es-us/ps/outerwear-jackets-workwear",
+  "timestamp": "2026-12-07T22:50:39.049Z",
+  "title": "Chaquetas de trabajo al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

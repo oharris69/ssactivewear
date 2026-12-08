@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/youth-tops",
+  "path": "es-us/ps/youth-tops",
+  "timestamp": "2026-12-07T22:52:48.528Z",
+  "title": "Camisetas juveniles al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

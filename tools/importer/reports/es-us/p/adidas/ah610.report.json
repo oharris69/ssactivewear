@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/adidas/ah610",
+  "path": "es-us/p/adidas/ah610",
+  "timestamp": "2026-12-07T22:34:47.318Z",
+  "title": "Adidas AH610 - Sombrero de pescador Fundamental Victory",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

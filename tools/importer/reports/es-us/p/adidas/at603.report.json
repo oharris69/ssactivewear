@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/adidas/at603",
+  "path": "es-us/p/adidas/at603",
+  "timestamp": "2026-12-07T22:35:15.327Z",
+  "title": "Adidas AT603 - Chaqueta impermeable TERREX MULTI de 2 capas Climaproof para mujer",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

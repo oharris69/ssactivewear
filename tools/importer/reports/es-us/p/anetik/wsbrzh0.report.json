@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/anetik/wsbrzh0",
+  "path": "es-us/p/anetik/wsbrzh0",
+  "timestamp": "2026-12-07T22:35:53.973Z",
+  "title": "ANETIK WSBRZH0 - Camiseta de manga larga con capucha Breeze Tech para mujer",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

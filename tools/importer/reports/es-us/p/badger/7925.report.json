@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/badger/7925",
+  "path": "es-us/p/badger/7925",
+  "timestamp": "2026-12-07T22:37:07.162Z",
+  "title": "Badger 7925 - Chaqueta de calentamiento Outercore On The Rise para mujer",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

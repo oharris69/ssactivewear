@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/ladies",
+  "path": "es-us/ps/ladies",
+  "timestamp": "2026-12-07T22:48:46.655Z",
+  "title": "Ropa de mujer al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

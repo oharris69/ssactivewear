@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/oakley/921055odm",
+  "path": "es-us/p/oakley/921055odm",
+  "timestamp": "2026-12-07T22:42:40.520Z",
+  "title": "Oakley 921055ODM Outerwear | Wholesale | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

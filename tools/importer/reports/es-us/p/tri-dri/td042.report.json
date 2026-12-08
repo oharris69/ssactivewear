@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/tri_dri/td042",
+  "path": "es-us/p/tri-dri/td042",
+  "timestamp": "2026-12-07T23:01:29.250Z",
+  "title": "TriDri TD042 - Camiseta Venus con nudo en la espalda para mujer",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

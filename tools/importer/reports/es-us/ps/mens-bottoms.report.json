@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/mens-bottoms",
+  "path": "es-us/ps/mens-bottoms",
+  "timestamp": "2026-12-07T22:49:06.332Z",
+  "title": "Pantalones de hombre al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

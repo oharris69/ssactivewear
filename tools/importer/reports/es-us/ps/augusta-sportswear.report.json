@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/augusta_sportswear",
+  "path": "es-us/ps/augusta-sportswear",
+  "timestamp": "2026-12-07T23:02:19.715Z",
+  "title": "Ropa y accesorios al por mayor de Augusta Sportswear - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "accordion-faq"
+  ],
+  "importScript": "61c14a4f5067"
+}

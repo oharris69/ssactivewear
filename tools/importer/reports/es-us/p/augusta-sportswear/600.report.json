@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/augusta_sportswear/600",
+  "path": "es-us/p/augusta-sportswear/600",
+  "timestamp": "2026-12-07T22:58:57.048Z",
+  "title": "Augusta Sportswear 600 - Totalizador gigante",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

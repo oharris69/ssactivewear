@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/american_apparel",
+  "path": "es-us/ps/american-apparel",
+  "timestamp": "2026-12-07T23:02:08.498Z",
+  "title": "Ropa al por mayor estadounidense - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "accordion-faq"
+  ],
+  "importScript": "61c14a4f5067"
+}

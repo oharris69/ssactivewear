@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/accessories-towels",
+  "path": "es-us/ps/accessories-towels",
+  "timestamp": "2026-12-07T22:46:02.181Z",
+  "title": "Toallas al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

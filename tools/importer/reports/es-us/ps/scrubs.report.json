@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/scrubs",
+  "path": "es-us/ps/scrubs",
+  "timestamp": "2026-12-07T22:50:58.300Z",
+  "title": "Uniformes médicos al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/kishigo/28102813",
+  "path": "es-us/p/kishigo/28102813",
+  "timestamp": "2026-12-07T22:41:25.315Z",
+  "title": "Kishigo 2810-2813 - Casco protector solar",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

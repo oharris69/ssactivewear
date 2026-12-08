@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/shaka_wear/shgmc",
+  "path": "es-us/p/shaka-wear/shgmc",
+  "timestamp": "2026-12-07T23:01:16.448Z",
+  "title": "Shaka Wear SHGMC - Sudadera unisex de cuello redondo teñida en prenda de polar grueso Max",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

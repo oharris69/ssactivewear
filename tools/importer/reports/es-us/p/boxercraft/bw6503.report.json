@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/boxercraft/bw6503",
+  "path": "es-us/p/boxercraft/bw6503",
+  "timestamp": "2026-12-07T22:37:23.018Z",
+  "title": "Boxercraft BW6503 - Sudadera con capucha ecológica juvenil",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

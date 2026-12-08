@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/alleson_athletic/2976",
+  "path": "es-us/p/alleson-athletic/2976",
+  "timestamp": "2026-12-07T22:58:01.287Z",
+  "title": "Alleson Athletic 2976 - Tapete juvenil delantero",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

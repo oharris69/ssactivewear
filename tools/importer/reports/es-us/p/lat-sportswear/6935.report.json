@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/lat_sportswear/6935",
+  "path": "es-us/p/lat-sportswear/6935",
+  "timestamp": "2026-12-07T23:12:43.651Z",
+  "title": "Live & Tell by LAT 6935 - Sudadera de cuello redondo de polar con lavado vintage",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

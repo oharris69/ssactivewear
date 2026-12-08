@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/chef_designs/5010",
+  "path": "es-us/p/chef-designs/5010",
+  "timestamp": "2026-12-07T22:59:26.882Z",
+  "title": "Chef Designs 5010 - Camisa de cocinero con botones en la parte delantera",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

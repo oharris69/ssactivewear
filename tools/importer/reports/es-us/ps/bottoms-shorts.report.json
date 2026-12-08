@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/bottoms-shorts",
+  "path": "es-us/ps/bottoms-shorts",
+  "timestamp": "2026-12-07T22:47:24.305Z",
+  "title": "Pantalones cortos al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

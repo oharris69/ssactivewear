@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/independent_trading_co/exp99cnb",
+  "path": "es-us/p/independent-trading-co/exp99cnb",
+  "timestamp": "2026-12-07T23:00:12.905Z",
+  "title": "Independent Trading Co. EXP99CNB - Chaqueta de entrenador de rompevientos resistente al agua",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

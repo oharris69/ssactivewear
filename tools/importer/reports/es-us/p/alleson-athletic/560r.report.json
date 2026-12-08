@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/alleson_athletic/560r",
+  "path": "es-us/p/alleson-athletic/560r",
+  "timestamp": "2026-12-07T22:58:09.216Z",
+  "title": "Alleson Athletic 560R - Tanque de malla reversible",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

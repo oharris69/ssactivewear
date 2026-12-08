@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/carmel_towel_company/c3560",
+  "path": "es-us/p/carmel-towel-company/c3560",
+  "timestamp": "2026-12-07T22:59:21.640Z",
+  "title": "Carmel Towel Company C3560 - Toalla de playa de terciopelo Legacy",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

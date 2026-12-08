@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/team_365/tt90w",
+  "path": "es-us/p/team-365/tt90w",
+  "timestamp": "2026-12-07T23:01:26.000Z",
+  "title": "Team 365 TT90W - Chaqueta de microfibra Campus para mujer",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

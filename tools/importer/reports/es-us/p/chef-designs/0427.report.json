@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/chef_designs/0427",
+  "path": "es-us/p/chef-designs/0427",
+  "timestamp": "2026-12-07T22:59:24.601Z",
+  "title": "Chef Designs 0427 - Abrigo Chef Negro Nudo Botón",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

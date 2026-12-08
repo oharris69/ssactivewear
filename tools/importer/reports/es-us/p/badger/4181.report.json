@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/badger/4181",
+  "path": "es-us/p/badger/4181",
+  "timestamp": "2026-12-07T22:37:02.341Z",
+  "title": "Badger 4181 - Camiseta de manga corta de camuflaje",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/ninja_transfers",
+  "path": "es-us/ps/ninja-transfers",
+  "timestamp": "2026-12-07T22:50:08.417Z",
+  "title": "Transferencias Ninja - Transferencias DTF personalizadas - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "accordion-faq",
+    "columns-media",
+    "columns-media",
+    "cards-feature",
+    "cards-feature",
+    "cards-feature",
+    "steps",
+    "embed-iframe"
+  ],
+  "importScript": "61c14a4f5067"
+}

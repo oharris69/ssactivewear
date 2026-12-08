@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/dickies/p874",
+  "path": "es-us/p/dickies/p874",
+  "timestamp": "2026-12-07T22:39:44.275Z",
+  "title": "Dickies P874 - Pantalones de trabajo industriales 874®",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/rabbit_skins/3037",
+  "path": "es-us/p/rabbit-skins/3037",
+  "timestamp": "2026-12-07T23:01:06.497Z",
+  "title": "Rabbit Skins 3037 - Camiseta de jersey fino de fútbol para niños pequeños",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

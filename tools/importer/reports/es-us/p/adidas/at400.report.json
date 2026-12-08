@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/adidas/at400",
+  "path": "es-us/p/adidas/at400",
+  "timestamp": "2026-12-07T22:35:11.638Z",
+  "title": "Adidas AT400 - Sudadera de hombre con cremallera de un cuarto y tres rayas",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

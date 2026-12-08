@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/devon_jones/dg150",
+  "path": "es-us/p/devon-jones/dg150",
+  "timestamp": "2026-12-07T22:59:42.469Z",
+  "title": "Devon & Jones DG150 - Polo de alto rendimiento DRYTEC20™",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

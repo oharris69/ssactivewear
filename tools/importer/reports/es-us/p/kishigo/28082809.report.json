@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/kishigo/28082809",
+  "path": "es-us/p/kishigo/28082809",
+  "timestamp": "2026-12-07T22:32:34.348Z",
+  "title": "Iniciar sesión | Acceda a su cuenta mayorista | S&S",
+  "template": "embedded-tool-page",
+  "blocks": [
+    "login-form"
+  ],
+  "importScript": "0c73b22f3feb"
+}

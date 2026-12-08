@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/imperial/5055",
+  "path": "es-us/p/imperial/5055",
+  "timestamp": "2026-12-07T22:40:44.217Z",
+  "title": "Imperial 5055 - La gorra de agitador de Rabble",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

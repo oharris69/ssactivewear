@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/adidas",
+  "path": "es-us/ps/adidas",
+  "timestamp": "2026-12-07T22:46:11.479Z",
+  "title": "Adidas Venta al por mayor de ropa y bolsos - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "accordion-faq"
+  ],
+  "importScript": "61c14a4f5067"
+}

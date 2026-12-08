@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/dri_duck/1500",
+  "path": "es-us/p/dri-duck/1500",
+  "timestamp": "2026-12-07T22:59:47.892Z",
+  "title": "DRI DUCK 1500 - Delantal de obrero",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/core365/78181",
+  "path": "es-us/p/core365/78181",
+  "timestamp": "2026-12-07T23:12:25.216Z",
+  "title": "Core365 78181 Women's Origin Performance Piqué Polo | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

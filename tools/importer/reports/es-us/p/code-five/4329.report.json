@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/code_five/4329",
+  "path": "es-us/p/code-five/4329",
+  "timestamp": "2026-12-07T22:59:31.053Z",
+  "title": "Code Five 4329 - Body infantil con estampado de estrellas",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

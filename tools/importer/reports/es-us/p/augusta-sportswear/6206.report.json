@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/augusta_sportswear/6206",
+  "path": "es-us/p/augusta-sportswear/6206",
+  "timestamp": "2026-12-07T22:59:01.451Z",
+  "title": "Augusta Sportswear 6206 - Gorra de perfil bajo de sarga de algodón de seis paneles para jóvenes",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/badger",
+  "path": "es-us/ps/badger",
+  "timestamp": "2026-12-07T22:46:56.827Z",
+  "title": "Ropa deportiva al por mayor Badger Sport - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "accordion-faq"
+  ],
+  "importScript": "61c14a4f5067"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/adams_headwear",
+  "path": "es-us/ps/adams-headwear",
+  "timestamp": "2026-12-07T23:01:56.281Z",
+  "title": "Sombreros al por mayor de Adams Headwear - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "accordion-faq"
+  ],
+  "importScript": "61c14a4f5067"
+}

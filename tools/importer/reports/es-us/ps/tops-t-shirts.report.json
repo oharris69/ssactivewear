@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/tops-t_shirts",
+  "path": "es-us/ps/tops-t-shirts",
+  "timestamp": "2026-12-07T23:03:54.616Z",
+  "title": "Camisetas al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "category-banner",
+    "accordion-faq"
+  ],
+  "importScript": "61c14a4f5067"
+}

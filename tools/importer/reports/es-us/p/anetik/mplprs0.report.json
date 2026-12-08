@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/anetik/mplprs0",
+  "path": "es-us/p/anetik/mplprs0",
+  "timestamp": "2026-12-07T22:35:49.261Z",
+  "title": "ANETIK MPLPRS0 - Polo Low Pro Tech",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/alleson_athletic",
+  "path": "es-us/ps/alleson-athletic",
+  "timestamp": "2026-12-07T23:02:00.866Z",
+  "title": "Ropa deportiva al por mayor de Alleson - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "accordion-faq"
+  ],
+  "importScript": "61c14a4f5067"
+}

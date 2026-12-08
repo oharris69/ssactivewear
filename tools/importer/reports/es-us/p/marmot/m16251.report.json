@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/marmot/m16251",
+  "path": "es-us/p/marmot/m16251",
+  "timestamp": "2026-12-07T22:42:03.215Z",
+  "title": "Marmot M16251 - Chaleco polar Drop Line para mujer",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "notice",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

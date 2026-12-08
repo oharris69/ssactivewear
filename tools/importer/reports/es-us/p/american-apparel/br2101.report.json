@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/american_apparel/br2101",
+  "path": "es-us/p/american-apparel/br2101",
+  "timestamp": "2026-12-07T22:58:18.478Z",
+  "title": "American Apparel BR2101 Women's Baby Rib Tank | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

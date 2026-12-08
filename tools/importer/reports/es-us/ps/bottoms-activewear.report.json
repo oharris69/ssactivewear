@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/bottoms-activewear",
+  "path": "es-us/ps/bottoms-activewear",
+  "timestamp": "2026-12-07T22:47:05.050Z",
+  "title": "Pantalones deportivos al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

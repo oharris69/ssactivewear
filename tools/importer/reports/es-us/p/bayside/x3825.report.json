@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/bayside/x3825",
+  "path": "es-us/p/bayside/x3825",
+  "timestamp": "2026-12-07T22:37:14.433Z",
+  "title": "Bayside 3825 - Gorro de punto con puño de 12 '' hecho en EE. UU.",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

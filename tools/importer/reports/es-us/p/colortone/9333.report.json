@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/colortone/9333",
+  "path": "es-us/p/colortone/9333",
+  "timestamp": "2026-12-07T22:38:29.795Z",
+  "title": "Colortone 9333 - Bandana teñida",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

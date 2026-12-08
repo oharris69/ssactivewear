@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/champion/s600",
+  "path": "es-us/p/champion/s600",
+  "timestamp": "2026-12-07T22:32:42.854Z",
+  "title": "Champion S600 | Wholesale | S&S",
+  "template": "product-detail-alt-2",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "637674d4e11d"
+}

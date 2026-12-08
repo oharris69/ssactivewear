@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/nautica/n17789",
+  "path": "es-us/p/nautica/n17789",
+  "timestamp": "2026-12-07T22:42:27.113Z",
+  "title": "Nautica N17789 - Chaqueta Soft Shell con capucha Wavestorm",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/artisan_collection_by_reprime/rp664",
+  "path": "es-us/p/artisan-collection-by-reprime/rp664",
+  "timestamp": "2026-12-07T22:58:37.711Z",
+  "title": "Artisan Collection by Reprime RP664 - Chaqueta de chef de manga corta con diez tachuelas en la parte delantera",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

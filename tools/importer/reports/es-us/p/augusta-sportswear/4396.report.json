@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/augusta_sportswear/4396",
+  "path": "es-us/p/augusta-sportswear/4396",
+  "timestamp": "2026-12-07T22:58:51.887Z",
+  "title": "Augusta Sportswear 4396 - Chaqueta medallista juvenil 2.0",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/independent_trading_co/exp64crp",
+  "path": "es-us/p/independent-trading-co/exp64crp",
+  "timestamp": "2026-12-07T23:00:08.406Z",
+  "title": "Independent Trading Co. EXP64CRP - Chubasquero corto para mujer",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

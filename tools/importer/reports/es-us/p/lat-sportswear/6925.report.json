@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/lat_sportswear/6925",
+  "path": "es-us/p/lat-sportswear/6925",
+  "timestamp": "2026-12-07T23:00:23.973Z",
+  "title": "Live & Tell by LAT 6925 - Sudadera con cuello redondo y forro polar elevado",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

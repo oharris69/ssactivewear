@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/bottoms",
+  "path": "es-us/ps/bottoms",
+  "timestamp": "2026-12-07T22:47:01.483Z",
+  "title": "Fondos al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

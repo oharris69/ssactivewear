@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/headwear-hats-fitted_hats",
+  "path": "es-us/ps/headwear-hats-fitted-hats",
+  "timestamp": "2026-12-07T23:02:39.424Z",
+  "title": "Gorras ajustadas al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

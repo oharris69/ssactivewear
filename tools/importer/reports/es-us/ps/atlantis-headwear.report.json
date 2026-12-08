@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/atlantis_headwear",
+  "path": "es-us/ps/atlantis-headwear",
+  "timestamp": "2026-12-07T23:02:16.361Z",
+  "title": "Atlantis Headwear Venta al por mayor de sombreros y gorros - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "accordion-faq"
+  ],
+  "importScript": "61c14a4f5067"
+}

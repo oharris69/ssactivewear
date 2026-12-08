@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/mv_sport/496",
+  "path": "es-us/p/mv-sport/496",
+  "timestamp": "2026-12-07T23:00:42.116Z",
+  "title": "MV Sport 496 - Sudadera con cuello redondo Pro-Weave®",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/bulwark/ced2t",
+  "path": "es-us/p/bulwark/ced2t",
+  "timestamp": "2026-12-07T22:37:38.635Z",
+  "title": "Bulwark CED2T - Monos resistentes al fuego - Tallas grandes",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

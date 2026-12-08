@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/rabbit_skins/1014",
+  "path": "es-us/p/rabbit-skins/1014",
+  "timestamp": "2026-12-07T23:01:02.206Z",
+  "title": "Rabbit Skins 1014 - Paño de terry eructo",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

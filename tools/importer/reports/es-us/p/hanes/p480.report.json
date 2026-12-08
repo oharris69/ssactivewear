@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/hanes/p480",
+  "path": "es-us/p/hanes/p480",
+  "timestamp": "2026-12-07T22:40:27.217Z",
+  "title": "Hanes P480 Youth EcoSmart® Full-Zip Hooded Sweatshirt | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

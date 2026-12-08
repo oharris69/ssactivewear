@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/atlantis_headwear/sand",
+  "path": "es-us/p/atlantis-headwear/sand",
+  "timestamp": "2026-12-07T22:58:47.445Z",
+  "title": "Atlantis Headwear SAND - Gorra de rendimiento sostenible de arena",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

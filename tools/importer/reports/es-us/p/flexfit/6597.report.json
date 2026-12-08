@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/flexfit/6597",
+  "path": "es-us/p/flexfit/6597",
+  "timestamp": "2026-12-07T22:40:07.034Z",
+  "title": "Flexfit 6597 - Gorra deportiva Cool & Dry",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

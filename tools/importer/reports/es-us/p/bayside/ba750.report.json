@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/bayside/ba750",
+  "path": "es-us/p/bayside/ba750",
+  "timestamp": "2026-12-07T22:37:09.508Z",
+  "title": "Bayside BA750 - Bolso de mano mediano con fuelle de lona de algodón fabricado en EE. UU.",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

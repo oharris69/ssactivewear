@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/chefwear",
+  "path": "es-us/ps/chefwear",
+  "timestamp": "2026-12-07T22:47:33.645Z",
+  "title": "Ropa de chef al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

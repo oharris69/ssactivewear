@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/bulwark/ced2",
+  "path": "es-us/p/bulwark/ced2",
+  "timestamp": "2026-12-07T22:37:33.404Z",
+  "title": "Bulwark CED2 - Monos resistentes al fuego",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/anetik",
+  "path": "es-us/ps/anetik",
+  "timestamp": "2026-12-07T22:46:32.337Z",
+  "title": "Ropa al por mayor ANETIK - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "accordion-faq"
+  ],
+  "importScript": "61c14a4f5067"
+}

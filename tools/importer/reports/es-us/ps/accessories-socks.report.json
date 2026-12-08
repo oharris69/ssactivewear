@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/accessories-socks",
+  "path": "es-us/ps/accessories-socks",
+  "timestamp": "2026-12-07T22:45:58.629Z",
+  "title": "Calcetines al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

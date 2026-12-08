@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/weatherproof/207359",
+  "path": "es-us/p/weatherproof/207359",
+  "timestamp": "2026-12-07T22:43:58.673Z",
+  "title": "Weatherproof 207359 Outerwear | Wholesale | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

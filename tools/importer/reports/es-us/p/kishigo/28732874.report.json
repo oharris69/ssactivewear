@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/kishigo/28732874",
+  "path": "es-us/p/kishigo/28732874",
+  "timestamp": "2026-12-07T22:41:34.547Z",
+  "title": "Kishigo 2873-2874 - Full Brim Sun Shield",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

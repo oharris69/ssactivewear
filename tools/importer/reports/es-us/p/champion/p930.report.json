@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/champion/p930",
+  "path": "es-us/p/champion/p930",
+  "timestamp": "2026-12-07T22:38:10.080Z",
+  "title": "Champion P930 - Pantalones deportivos de polar Powerblend®",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

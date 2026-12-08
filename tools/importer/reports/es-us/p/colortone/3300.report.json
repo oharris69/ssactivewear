@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/colortone/3300",
+  "path": "es-us/p/colortone/3300",
+  "timestamp": "2026-12-07T22:38:27.537Z",
+  "title": "Colortone 3300 - Camiseta sin mangas con lavado mineral",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

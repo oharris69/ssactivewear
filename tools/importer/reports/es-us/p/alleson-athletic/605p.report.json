@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/alleson_athletic/605p",
+  "path": "es-us/p/alleson-athletic/605p",
+  "timestamp": "2026-12-07T22:58:13.945Z",
+  "title": "Alleson Athletic 605P - Pantalones de beisbol",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

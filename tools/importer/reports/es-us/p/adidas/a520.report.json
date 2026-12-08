@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/adidas/a520",
+  "path": "es-us/p/adidas/a520",
+  "timestamp": "2026-12-07T22:34:17.965Z",
+  "title": "adidas A520 Men's Stripe 1/4-Zip Pullover | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "notice",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

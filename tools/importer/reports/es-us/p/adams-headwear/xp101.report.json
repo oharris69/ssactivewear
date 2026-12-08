@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/adams_headwear/xp101",
+  "path": "es-us/p/adams-headwear/xp101",
+  "timestamp": "2026-12-07T22:57:54.560Z",
+  "title": "Adams Headwear XP101 - Sombrero de pescador de aventurero extremo",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

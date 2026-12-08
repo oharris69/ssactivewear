@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/outerwear-fleece-jackets",
+  "path": "es-us/ps/outerwear-fleece-jackets",
+  "timestamp": "2026-12-07T22:50:15.858Z",
+  "title": "Chaquetas de forro polar al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

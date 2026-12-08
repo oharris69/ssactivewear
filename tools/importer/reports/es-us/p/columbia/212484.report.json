@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/columbia/212484",
+  "path": "es-us/p/columbia/212484",
+  "timestamp": "2026-12-07T22:38:45.349Z",
+  "title": "Columbia 212484 - Camisa de campamento PFG Slack Tide™",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "notice",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

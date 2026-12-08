@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/outerwear-jackets-rain_coats",
+  "path": "es-us/ps/outerwear-jackets-rain-coats",
+  "timestamp": "2026-12-07T23:02:53.951Z",
+  "title": "Impermeables al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/accessories-bags-backpacks",
+  "path": "es-us/ps/accessories-bags-backpacks",
+  "timestamp": "2026-12-07T22:45:22.702Z",
+  "title": "Mochilas al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

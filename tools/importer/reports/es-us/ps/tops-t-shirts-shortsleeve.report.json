@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/tops-t_shirts-shortsleeve",
+  "path": "es-us/ps/tops-t-shirts-shortsleeve",
+  "timestamp": "2026-12-07T23:04:03.590Z",
+  "title": "Camisetas de manga corta al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "accordion-faq"
+  ],
+  "importScript": "61c14a4f5067"
+}

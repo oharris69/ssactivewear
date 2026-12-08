@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/artisan_collection_by_reprime",
+  "path": "es-us/ps/artisan-collection-by-reprime",
+  "timestamp": "2026-12-07T23:02:12.101Z",
+  "title": "Colección Artesanal de Reprime Wholesale Delantales y Ropa de Chef - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing",
+    "accordion-faq"
+  ],
+  "importScript": "61c14a4f5067"
+}

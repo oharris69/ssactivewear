@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/adidas/at215",
+  "path": "es-us/p/adidas/at215",
+  "timestamp": "2026-12-07T22:34:54.723Z",
+  "title": "Adidas AT215 - Pantalones de forro polar para hombre",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

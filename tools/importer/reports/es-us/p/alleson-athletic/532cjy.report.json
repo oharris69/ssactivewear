@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/alleson_athletic/532cjy",
+  "path": "es-us/p/alleson-athletic/532cjy",
+  "timestamp": "2026-12-07T22:58:05.807Z",
+  "title": "Alleson Athletic 532CJY - Jersey de béisbol con cuello redondo juvenil",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

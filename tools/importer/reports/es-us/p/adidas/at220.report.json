@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/adidas/at220",
+  "path": "es-us/p/adidas/at220",
+  "timestamp": "2026-12-07T22:34:59.310Z",
+  "title": "Adidas AT220 - Sudadera con capucha y cremallera completa Z.N.E para hombre",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

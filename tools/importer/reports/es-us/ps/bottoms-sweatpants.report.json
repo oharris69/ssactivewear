@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/bottoms-sweatpants",
+  "path": "es-us/ps/bottoms-sweatpants",
+  "timestamp": "2026-12-07T22:47:29.037Z",
+  "title": "Pantalones deportivos y joggers al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

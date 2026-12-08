@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/carmel_towel_company/c1118m",
+  "path": "es-us/p/carmel-towel-company/c1118m",
+  "timestamp": "2026-12-07T22:59:12.380Z",
+  "title": "Carmel Towel Company C1118M - Toalla de microfibra Rally",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

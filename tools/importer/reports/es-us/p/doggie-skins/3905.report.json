@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/doggie_skins/3905",
+  "path": "es-us/p/doggie-skins/3905",
+  "timestamp": "2026-12-07T22:59:45.214Z",
+  "title": "Doggie Skins 3905 - Bandana para perros hecha en EE. UU.",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

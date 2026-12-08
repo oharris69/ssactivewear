@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://es-us.ssactivewear.com/samples",
   "path": "es-us/samples",
-  "timestamp": "2026-12-07T14:14:13.462Z",
+  "timestamp": "2026-12-07T22:55:47.607Z",
   "title": "Solicitar muestras | Comprueba primero el ajuste y la tela | S&S",
   "template": "sidebar-content-page",
   "blocks": [
@@ -13,5 +13,5 @@
   "fragments": [
     "es-us/fragments/sidebar-nav"
   ],
-  "importScript": "6588897e57fd"
+  "importScript": "2f53a662109c"
 }

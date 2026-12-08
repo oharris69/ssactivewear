@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/tri_dri/td049",
+  "path": "es-us/p/tri-dri/td049",
+  "timestamp": "2026-12-07T23:12:52.405Z",
+  "title": "TriDri TD049 - Pantalones cortos para correr para mujer",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

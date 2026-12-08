@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/headwear-bucket",
+  "path": "es-us/ps/headwear-bucket",
+  "timestamp": "2026-12-07T22:47:56.900Z",
+  "title": "Sombreros tipo pescador al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

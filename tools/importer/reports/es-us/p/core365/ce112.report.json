@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/core365/ce112",
+  "path": "es-us/p/core365/ce112",
+  "timestamp": "2026-12-07T23:12:30.080Z",
+  "title": "Core365 CE112 Men's Fusion ChromaSoft™ Pique Polo | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

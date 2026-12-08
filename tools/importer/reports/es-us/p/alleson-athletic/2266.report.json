@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/alleson_athletic/2266",
+  "path": "es-us/p/alleson-athletic/2266",
+  "timestamp": "2026-12-07T22:57:57.283Z",
+  "title": "Alleson Athletic 2266 - B-Pivot Rev. Shorts juveniles",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

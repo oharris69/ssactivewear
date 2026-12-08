@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/comfort_colors/6014",
+  "path": "es-us/p/comfort-colors/6014",
+  "timestamp": "2026-12-07T22:59:35.227Z",
+  "title": "Comfort Colors 6014 | Wholesale | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

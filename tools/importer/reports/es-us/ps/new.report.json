@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/new",
+  "path": "es-us/ps/new",
+  "timestamp": "2026-12-07T22:49:14.453Z",
+  "title": "Nuevas prendas de vestir y accesorios al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

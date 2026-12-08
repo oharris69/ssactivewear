@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/liberty_bags/psb5060st",
+  "path": "es-us/p/liberty-bags/psb5060st",
+  "timestamp": "2026-12-07T23:00:38.100Z",
+  "title": "Liberty Bags PSB5060ST - Manta de tacto sedoso para sublimación",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

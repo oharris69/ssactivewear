@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/artisan_collection_by_reprime/rp102",
+  "path": "es-us/p/artisan-collection-by-reprime/rp102",
+  "timestamp": "2026-12-07T22:58:24.471Z",
+  "title": "Artisan Collection by Reprime RP102 - Delantal con pechera de algodón orgánico",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

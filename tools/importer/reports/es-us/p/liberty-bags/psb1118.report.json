@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/liberty_bags/psb1118",
+  "path": "es-us/p/liberty-bags/psb1118",
+  "timestamp": "2026-12-07T23:00:33.462Z",
+  "title": "Liberty Bags PSB1118 - Toalla de rally por sublimación",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

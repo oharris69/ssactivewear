@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/bulwark/clb3",
+  "path": "es-us/p/bulwark/clb3",
+  "timestamp": "2026-12-07T22:37:41.004Z",
+  "title": "Bulwark CLB3 - Overol de primera calidad para mujer con ribete reflectante compatible con CSA",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

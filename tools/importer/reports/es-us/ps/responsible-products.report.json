@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/responsible_products",
+  "path": "es-us/ps/responsible-products",
+  "timestamp": "2026-12-07T23:03:07.059Z",
+  "title": "Ropa responsable al por mayor y productos certificados. - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

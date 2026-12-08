@@ -2,11 +2,11 @@
   "status": "success",
   "url": "https://es-us.ssactivewear.com/marketing/websites",
   "path": "es-us/marketing/websites",
-  "timestamp": "2026-12-07T14:12:17.142Z",
+  "timestamp": "2026-12-07T22:53:44.634Z",
   "title": "Iniciar sesión | Acceda a su cuenta mayorista | S&S",
   "template": "embedded-tool-page",
   "blocks": [
     "login-form"
   ],
-  "importScript": "50ce0302f958"
+  "importScript": "0c73b22f3feb"
 }

@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/adidas/a231",
+  "path": "es-us/p/adidas/a231",
+  "timestamp": "2026-12-07T22:34:13.958Z",
+  "title": "adidas A231 Women's Performance Polo | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

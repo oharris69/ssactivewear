@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/badger/1216",
+  "path": "es-us/p/badger/1216",
+  "timestamp": "2026-12-07T22:36:54.249Z",
+  "title": "Badger 1216 - Joggers deportivos con forro polar para mujer",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

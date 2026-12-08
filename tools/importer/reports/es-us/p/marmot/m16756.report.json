@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/marmot/m16756",
+  "path": "es-us/p/marmot/m16756",
+  "timestamp": "2026-12-07T22:42:08.176Z",
+  "title": "Marmot M16756 - Chaqueta PreCip Evo Flex para mujer",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

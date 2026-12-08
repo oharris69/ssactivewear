@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/independent_trading_co/exp54lwz",
+  "path": "es-us/p/independent-trading-co/exp54lwz",
+  "timestamp": "2026-12-07T23:12:38.061Z",
+  "title": "Independent Trading Co. EXP54LWZ | Wholesale | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

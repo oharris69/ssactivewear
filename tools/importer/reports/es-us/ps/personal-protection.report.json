@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/personal_protection",
+  "path": "es-us/ps/personal-protection",
+  "timestamp": "2026-12-07T23:03:01.164Z",
+  "title": "Ropa y accesorios de seguridad al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

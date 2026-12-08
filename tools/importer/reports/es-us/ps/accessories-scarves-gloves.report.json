@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/accessories-scarves_gloves",
+  "path": "es-us/ps/accessories-scarves-gloves",
+  "timestamp": "2026-12-07T23:01:51.795Z",
+  "title": "Bufandas al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

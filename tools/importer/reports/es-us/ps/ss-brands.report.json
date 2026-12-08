@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/ss_brands",
+  "path": "es-us/ps/ss-brands",
+  "timestamp": "2026-12-07T23:03:12.311Z",
+  "title": "Marcas S&S - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

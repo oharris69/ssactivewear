@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/dri_duck/3562",
+  "path": "es-us/p/dri-duck/3562",
+  "timestamp": "2026-12-07T22:59:52.762Z",
+  "title": "DRI DUCK 3562 - Gorro de punto de rendimiento de basecamp de 12 \"",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

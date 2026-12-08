@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/tops-sweatshirts_fleece-hooded",
+  "path": "es-us/ps/tops-sweatshirts-fleece-hooded",
+  "timestamp": "2026-12-07T23:03:44.258Z",
+  "title": "Sudaderas con capucha al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

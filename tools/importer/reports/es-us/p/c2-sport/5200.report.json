@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/c2_sport/5200",
+  "path": "es-us/p/c2-sport/5200",
+  "timestamp": "2026-12-07T22:59:09.502Z",
+  "title": "C2 Sport 5200 Performance | Wholesale | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

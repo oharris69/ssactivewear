@@ -2,11 +2,11 @@
   "status": "success",
   "url": "https://es-us.ssactivewear.com/ninja_transfers_samples_form",
   "path": "es-us/ninja-transfers-samples-form",
-  "timestamp": "2026-12-07T15:40:35.129Z",
+  "timestamp": "2026-12-07T22:53:19.628Z",
   "title": "Transferencias Ninja - Formulario de muestra",
   "template": "directory-page",
   "blocks": [
     "embed-iframe"
   ],
-  "importScript": "811dc136c753"
+  "importScript": "fe5854b2e623"
 }

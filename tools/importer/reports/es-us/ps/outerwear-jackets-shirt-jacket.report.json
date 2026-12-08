@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/outerwear-jackets-shirt_jacket",
+  "path": "es-us/ps/outerwear-jackets-shirt-jacket",
+  "timestamp": "2026-12-07T23:02:56.660Z",
+  "title": "Chaquetas de camisa al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

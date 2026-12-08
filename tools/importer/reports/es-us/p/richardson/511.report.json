@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/richardson/511",
+  "path": "es-us/p/richardson/511",
+  "timestamp": "2026-12-07T22:43:23.161Z",
+  "title": "Richardson 511 Wool Blend Flat Bill Trucker Cap | S&S",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

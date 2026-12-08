@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/meret/m10118tbs",
+  "path": "es-us/p/meret/m10118tbs",
+  "timestamp": "2026-12-07T22:42:13.412Z",
+  "title": "MERET M10118-TBS - Bolsa bandolera TRS™ PRO X TAC Response",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

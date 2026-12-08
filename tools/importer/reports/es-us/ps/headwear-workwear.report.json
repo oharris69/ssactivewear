@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/ps/headwear-workwear",
+  "path": "es-us/ps/headwear-workwear",
+  "timestamp": "2026-12-07T22:48:36.713Z",
+  "title": "Sombreros de trabajo al por mayor - S&S",
+  "template": "product-listing",
+  "blocks": [
+    "product-listing"
+  ],
+  "importScript": "61c14a4f5067"
+}

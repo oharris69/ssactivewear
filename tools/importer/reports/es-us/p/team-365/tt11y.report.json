@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/team_365/tt11y",
+  "path": "es-us/p/team-365/tt11y",
+  "timestamp": "2026-12-07T23:01:20.842Z",
+  "title": "Team 365 TT11Y - Camiseta de rendimiento de Youth Zone",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

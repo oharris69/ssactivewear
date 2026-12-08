@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/independent_trading_co/exp25ph",
+  "path": "es-us/p/independent-trading-co/exp25ph",
+  "timestamp": "2026-12-07T22:59:59.841Z",
+  "title": "Independent Trading Co. EXP25PH - Sudadera con capucha de alto rendimiento",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

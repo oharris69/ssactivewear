@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/north_end/ne430",
+  "path": "es-us/p/north-end/ne430",
+  "timestamp": "2026-12-07T23:00:49.693Z",
+  "title": "North End NE430 - Chaqueta con capucha de forro polar Terrain Bonded para hombre",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

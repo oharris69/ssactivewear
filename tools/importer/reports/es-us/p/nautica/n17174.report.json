@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/nautica/n17174",
+  "path": "es-us/p/nautica/n17174",
+  "timestamp": "2026-12-07T22:42:22.615Z",
+  "title": "Nautica N17174 - Chaqueta con capucha y cremallera de un cuarto Windward Anorak",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "notice"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://es-us.ssactivewear.com/p/q_tees/q2115",
+  "path": "es-us/p/q-tees/q2115",
+  "timestamp": "2026-12-07T23:00:54.636Z",
+  "title": "Q-Tees Q2115 - Delantal de cintura con bolsillos",
+  "template": "product-detail",
+  "blocks": [
+    "product-gallery",
+    "product-color-swatches",
+    "product-order-grid",
+    "table-product-specs",
+    "cards-product",
+    "cards-product"
+  ],
+  "importScript": "7375fa9eb0ac"
+}

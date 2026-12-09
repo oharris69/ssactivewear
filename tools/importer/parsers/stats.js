@@ -303,11 +303,40 @@ function isFigureText(text) {
   return t.length > 0 && t.length <= 16 && /\d/.test(t);
 }
 
+// The source styles figures as large type (rm_h2, rm_display-1); Spanish figures ("Más de 2
+// millones") are too long for the text check alone.
+function isFigure(el) {
+  if (el.children.length || !/\d/.test(el.textContent)) return false;
+  return /(^|\s)rm_(h[1-3]|display-\d)(\s|$)/.test(el.className || '') || isFigureText(el.textContent);
+}
+
+/**
+ * The photo behind the stats: the source sets it as a CSS background, inline or in a class rule
+ * of an inline <style> (.rm_bg-actions-img). Imported as an authored image so it can be swapped.
+ */
+function backgroundPhoto(element, document) {
+  const css = [...document.querySelectorAll('style')].map((s) => s.textContent).join('\n');
+  // the band itself, a wrapper around it, or (when the block is the band's wrapper) a band inside
+  const candidates = [];
+  for (let el = element; el && el.tagName !== 'BODY'; el = el.parentElement) candidates.push(el);
+  candidates.push(...element.querySelectorAll('[style*="url("], [class*="rm_bg-"]'));
+  for (const el of candidates) {
+    const inline = bgImage(el, document);
+    if (inline) return inline;
+    const src = [...el.classList].map((cls) => {
+      const escaped = cls.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const m = new RegExp(`\\.${escaped}\\s*\\{[^}]*url\\(\\s*['"]?([^'")]+)`).exec(css);
+      return m && m[1];
+    }).find(Boolean);
+    if (src) return makeImg(document, src, '');
+  }
+  return null;
+}
+
 export default function parse(element, { document }) {
   const pairs = [...element.querySelectorAll('*')].filter((el) => {
     const kids = [...el.children];
-    return kids.length >= 2 && kids[0].children.length === 0 && isFigureText(kids[0].textContent)
-      && !isFigureText(kids[1].textContent);
+    return kids.length >= 2 && isFigure(kids[0]) && !isFigure(kids[1]);
   });
 
   const seen = new Set();
@@ -334,9 +363,17 @@ export default function parse(element, { document }) {
   const clone2 = element.cloneNode(true);
   used.forEach((u) => u.removeAttribute(mark));
   clone2.querySelectorAll(`[${mark}]`).forEach((n) => n.remove());
+  const photo = backgroundPhoto(element, document);
+  if (photo) {
+    clone2.querySelectorAll('img').forEach((img) => {
+      if (imgSrc(img) === photo.getAttribute('src')) img.remove();
+    });
+  }
   const extra = clone2.textContent.trim() || clone2.querySelector('img') ? toContent(clone2, document, []) : [];
   if (extra.length) cells.unshift([extra]);
   if (!cells.length) cells.push([toContent(element, document, [])]);
+  // an image-only first row: the block's background photo
+  if (photo) cells.unshift([[photo]]);
 
   const block = WebImporter.Blocks.createBlock(document, { name: 'stats', cells });
   element.replaceWith(block);

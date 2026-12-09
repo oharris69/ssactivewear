@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://es-us.ssactivewear.com/about/business-solutions/fast",
   "path": "es-us/about/business-solutions/fast",
-  "timestamp": "2026-12-07T22:54:17.804Z",
+  "timestamp": "2026-12-09T15:51:23.435Z",
   "title": "Soluciones empresariales | Rápidas | S&S",
   "template": "sidebar-content-page",
   "blocks": [
@@ -16,10 +16,11 @@
     "product-gallery",
     "table-product-specs",
     "product-color-swatches",
-    "product-color-swatches"
+    "product-color-swatches",
+    "stats"
   ],
   "fragments": [
     "es-us/fragments/sidebar-nav"
   ],
-  "importScript": "2f53a662109c"
+  "importScript": "6c7daad94f3b"
 }

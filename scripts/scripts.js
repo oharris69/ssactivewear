@@ -76,12 +76,218 @@ function buildWidgetAutoBlocks(main) {
   });
 }
 
+// --- BEGIN DM/Scene7 auto-block v2 (excat-generated) ---
+// Images picked from AEM Assets with Dynamic Media delivery arrive as links to the delivery URL
+// (DA "link-image": <a href="https://delivery-p…/adobe/assets/urn:…/as/name.jpg" title="alt">).
+// They are turned into responsive <picture> elements before any block decorates, so every block
+// that takes an authored picture takes an AEM Assets one too. Blocks leave cross-origin pictures
+// as they are (their createOptimizedPicture calls are same-origin only), so delivery URLs and
+// their Smart Imaging stay intact. Adapted: no scripts/aem.js dispatcher (that file is vendored),
+// and a lone link-image keeps its <p>, like a regular image.
+
+const DM_BREAKPOINTS = [
+  { media: '(min-width: 600px)', width: 2000 }, // desktop
+  { width: 750 }, // mobile / fallback (no media)
+];
+
+function detectDynamicMediaUrl(urlStr) {
+  if (typeof urlStr !== 'string') return false;
+  if (!/^(https?:\/\/|\/\/)/i.test(urlStr)) return false;
+  let u;
+  try { u = new URL(urlStr, 'https://x/'); } catch { return false; }
+  // Scene7 by path alone: sites CNAME vanity hosts to Scene7
+  if (u.pathname.startsWith('/is/image/')) return 'scene7';
+  if (/^delivery-p\d+-e\d+\.adobeaemcloud\.com$/.test(u.hostname)
+      && u.pathname.startsWith('/adobe/assets/urn:')) {
+    return 'dm-openapi';
+  }
+  return false;
+}
+
+function buildScene7Rendition(src, { width, format }) {
+  // Edit the query string verbatim: URLSearchParams would encode Scene7's literal `$` parameters.
+  // Path-style modifiers without a `?` (`…/16x9/500&qlt=60`) continue after the first `&`.
+  const normalized = src.startsWith('//') ? `https:${src}` : src;
+  const qIdx = normalized.indexOf('?');
+  const sepIdx = qIdx >= 0 ? qIdx : normalized.indexOf('&');
+  const sep = sepIdx >= 0 ? normalized[sepIdx] : '?';
+  const base = sepIdx >= 0 ? normalized.slice(0, sepIdx) : normalized;
+  const query = sepIdx >= 0 ? normalized.slice(sepIdx + 1) : '';
+  const filtered = query.split('&').filter((p) => p).filter((p) => {
+    const k = p.split('=')[0];
+    return k !== 'wid' && k !== 'fmt';
+  });
+  filtered.push(`wid=${width}`);
+  filtered.push(`fmt=${format}`);
+  return `${base}${sep}${filtered.join('&')}`;
+}
+
+function buildDmOpenApiRendition(src, { width }) {
+  const url = new URL(src, 'https://x/');
+  // `…/original/as/` serves the stored file and ignores `width`; `…/as/` renders these formats
+  if (/\.(jpe?g|png|webp|avif)$/i.test(url.pathname)) {
+    url.pathname = url.pathname.replace(/^(\/adobe\/assets\/urn:[^/]+)\/original\/as\//, '$1/as/');
+  }
+  url.searchParams.set('width', String(width));
+  return url.toString();
+}
+
+// The DM Open API host also serves videos (`…/urn:…/play`, video files): those stay links.
+function isDynamicMediaImageUrl(urlStr) {
+  const family = detectDynamicMediaUrl(urlStr);
+  if (family !== 'dm-openapi') return family === 'scene7';
+  const { pathname } = new URL(urlStr, 'https://x/');
+  return /^\/adobe\/assets\/urn:[^/]+\/(original\/)?as\/[^/]+$/.test(pathname)
+    && !/\.(mp4|m4v|mov|webm|m3u8|mpd)$/i.test(pathname);
+}
+
+function findDmOnAnchor(a) {
+  if (!a || typeof a.getAttribute !== 'function') return null;
+  const href = a.getAttribute('href') || '';
+  if (isDynamicMediaImageUrl(href)) return { mode: 'unlinked', dmUrl: href };
+  // a linked image: <a href="/page" title="DM-URL">alt</a>
+  const title = a.getAttribute('title') || '';
+  if (isDynamicMediaImageUrl(title)) return { mode: 'linked', dmUrl: title };
+  return null;
+}
+
+// Link text the importer uses for an image without alt text: rendered as alt="".
+const EMPTY_ALT_SENTINEL = 'Image without alt text';
+
+function isUrlLike(text) {
+  return /^(https?:)?\/\//i.test((text || '').trim());
+}
+
+// Alt: a DA link-image keeps it in `title`, older links in the link text; a URL is never the alt.
+function dmAnchorAlt({ mode, title, text }) {
+  const trimmedTitle = (title || '').trim();
+  const trimmedText = (text || '').trim();
+  if (mode === 'unlinked' && trimmedTitle && trimmedTitle !== trimmedText && !isUrlLike(trimmedTitle)) {
+    return trimmedTitle;
+  }
+  if (isUrlLike(trimmedText)) return '';
+  return trimmedText === EMPTY_ALT_SENTINEL ? '' : trimmedText;
+}
+
+// DA's canvas stamps data-image-index/-version on each image and link-image so its layout mode
+// can select and replace it: they have to end up on the rendered `picture img`.
+function copyImageDataAttributes(from, to) {
+  if (!from || !to || !from.attributes) return 0;
+  let copied = 0;
+  [...from.attributes].forEach((attr) => {
+    if (attr.name.startsWith('data-image-')) {
+      to.setAttribute(attr.name, attr.value);
+      copied += 1;
+    }
+  });
+  return copied;
+}
+
+function carryImageDataAttributes(removed, added) {
+  const imgOf = (node) => {
+    if (!node || node.nodeType !== 1) return null;
+    if (node.tagName === 'IMG') return node;
+    return node.tagName === 'PICTURE' ? node.querySelector('img') : null;
+  };
+  const from = imgOf(removed);
+  const to = imgOf(added);
+  if (!from || !to || to.hasAttribute('data-image-index')) return false;
+  return copyImageDataAttributes(from, to) > 0;
+}
+
+// Blocks that rebuild a picture (`picture.replaceWith(createOptimizedPicture(...))`) drop the
+// data-image-* attributes: only in DA's canvas (where they exist), carry them onto the new one.
+const DM_OBSERVED_MAINS = new WeakSet();
+function keepImageDataOnPictureSwap(main) {
+  if (typeof MutationObserver === 'undefined' || DM_OBSERVED_MAINS.has(main)) return;
+  if (!main.querySelector('[data-image-index]')) return;
+  DM_OBSERVED_MAINS.add(main);
+  new MutationObserver((records) => {
+    records.forEach((record) => {
+      if (record.removedNodes.length === 1 && record.addedNodes.length === 1) {
+        carryImageDataAttributes(record.removedNodes[0], record.addedNodes[0]);
+      }
+    });
+  }).observe(main, { childList: true, subtree: true });
+}
+
+function appendSource(picture, { type, srcset, media }) {
+  const source = document.createElement('source');
+  if (type) source.type = type;
+  source.srcset = srcset;
+  if (media) source.setAttribute('media', media);
+  picture.append(source);
+}
+
+function renderScene7Picture(src, alt) {
+  const picture = document.createElement('picture');
+  DM_BREAKPOINTS.forEach((bp) => appendSource(picture, {
+    type: 'image/webp',
+    srcset: buildScene7Rendition(src, { width: bp.width, format: 'webp' }),
+    media: bp.media,
+  }));
+  DM_BREAKPOINTS.forEach((bp) => appendSource(picture, {
+    type: 'image/jpeg',
+    srcset: buildScene7Rendition(src, { width: bp.width, format: 'jpg' }),
+    media: bp.media,
+  }));
+  const img = document.createElement('img');
+  img.src = buildScene7Rendition(src, { width: 750, format: 'jpg' });
+  img.alt = alt;
+  img.loading = 'lazy';
+  picture.append(img);
+  return picture;
+}
+
+function renderDmOpenApiPicture(src, alt) {
+  const picture = document.createElement('picture');
+  DM_BREAKPOINTS.forEach((bp) => appendSource(picture, {
+    srcset: buildDmOpenApiRendition(src, { width: bp.width }),
+    media: bp.media,
+  }));
+  const img = document.createElement('img');
+  img.src = buildDmOpenApiRendition(src, { width: 750 });
+  img.alt = alt;
+  img.loading = 'lazy';
+  picture.append(img);
+  return picture;
+}
+
+/**
+ * Turns links to Dynamic Media / AEM Assets delivery images into pictures (see above).
+ * Also used by the header and footer for their fragments.
+ * @param {Element} main The container element
+ */
+export function buildDynamicMediaImages(main) {
+  main.querySelectorAll('a').forEach((a) => {
+    const match = findDmOnAnchor(a);
+    if (!match) return;
+    const { mode, dmUrl } = match;
+    const alt = dmAnchorAlt({ mode, title: a.getAttribute('title'), text: a.textContent });
+    const picture = detectDynamicMediaUrl(dmUrl) === 'scene7'
+      ? renderScene7Picture(dmUrl, alt)
+      : renderDmOpenApiPicture(dmUrl, alt);
+    copyImageDataAttributes(a, picture.querySelector('img'));
+    if (mode === 'linked') {
+      // keep the link, drop the consumed DM URL from its title
+      a.removeAttribute('title');
+      a.replaceChildren(picture);
+      return;
+    }
+    a.replaceWith(picture);
+  });
+  keepImageDataOnPictureSwap(main);
+}
+// --- END DM/Scene7 auto-block v2 ---
+
 /**
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
 function buildAutoBlocks(main) {
   try {
+    // first, so blocks and the fragment / widget auto-blocks see AEM Assets images as pictures
+    buildDynamicMediaImages(main);
     // auto load `*/fragments/*` references
     const fragments = [...main.querySelectorAll('a[href*="/fragments/"]')].filter((f) => !f.closest('.fragment'));
     if (fragments.length > 0) {

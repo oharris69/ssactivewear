@@ -1818,10 +1818,31 @@ var CustomImportScript = (() => {
     const t = (text || "").trim();
     return t.length > 0 && t.length <= 16 && /\d/.test(t);
   }
+  function isFigure(el) {
+    if (el.children.length || !/\d/.test(el.textContent)) return false;
+    return /(^|\s)rm_(h[1-3]|display-\d)(\s|$)/.test(el.className || "") || isFigureText(el.textContent);
+  }
+  function backgroundPhoto(element, document) {
+    const css = [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n");
+    const candidates = [];
+    for (let el = element; el && el.tagName !== "BODY"; el = el.parentElement) candidates.push(el);
+    candidates.push(...element.querySelectorAll('[style*="url("], [class*="rm_bg-"]'));
+    for (const el of candidates) {
+      const inline = bgImage6(el, document);
+      if (inline) return inline;
+      const src = [...el.classList].map((cls) => {
+        const escaped = cls.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const m = new RegExp(`\\.${escaped}\\s*\\{[^}]*url\\(\\s*['"]?([^'")]+)`).exec(css);
+        return m && m[1];
+      }).find(Boolean);
+      if (src) return makeImg6(document, src, "");
+    }
+    return null;
+  }
   function parse7(element, { document }) {
     const pairs = [...element.querySelectorAll("*")].filter((el) => {
       const kids = [...el.children];
-      return kids.length >= 2 && kids[0].children.length === 0 && isFigureText(kids[0].textContent) && !isFigureText(kids[1].textContent);
+      return kids.length >= 2 && isFigure(kids[0]) && !isFigure(kids[1]);
     });
     const seen = /* @__PURE__ */ new Set();
     const used = [];
@@ -1845,9 +1866,16 @@ var CustomImportScript = (() => {
     const clone2 = element.cloneNode(true);
     used.forEach((u) => u.removeAttribute(mark));
     clone2.querySelectorAll(`[${mark}]`).forEach((n) => n.remove());
+    const photo = backgroundPhoto(element, document);
+    if (photo) {
+      clone2.querySelectorAll("img").forEach((img) => {
+        if (imgSrc6(img) === photo.getAttribute("src")) img.remove();
+      });
+    }
     const extra = clone2.textContent.trim() || clone2.querySelector("img") ? toContent6(clone2, document, []) : [];
     if (extra.length) cells.unshift([extra]);
     if (!cells.length) cells.push([toContent6(element, document, [])]);
+    if (photo) cells.unshift([[photo]]);
     const block = WebImporter.Blocks.createBlock(document, { name: "stats", cells });
     element.replaceWith(block);
   }
@@ -5634,6 +5662,7 @@ var CustomImportScript = (() => {
         "name": "stats",
         "instances": [
           "div.rm_bg-actions-img.rm_py-9.rm_px-7",
+          "div.rm_bg-actions-img.rm_py-9.rm_px-10",
           "div.rm_p-7.rm_p-lg-12.rm_bg-actions-img"
         ],
         "pageInstances": {

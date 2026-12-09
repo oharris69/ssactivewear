@@ -5,7 +5,7 @@
  * layout wrappers and behaviour.
  */
 
-import { getLocalePrefix, normalizeSiteLinks } from '../../scripts/scripts.js';
+import { buildDynamicMediaImages, getLocalePrefix, normalizeSiteLinks } from '../../scripts/scripts.js';
 
 // breakpoint-exception: the source site switches to its desktop header at 768px
 const isDesktop = window.matchMedia('(width >= 768px)');
@@ -417,6 +417,7 @@ export default async function decorate(block) {
   block.textContent = '';
   if (!fragment) return;
   const doc = new DOMParser().parseFromString(fragment.html, 'text/html');
+  buildDynamicMediaImages(doc.body);
   resolveImages(doc.body, fragment.base);
   normalizeSiteLinks(doc.body);
   const sections = [...doc.body.children].filter((s) => s.tagName === 'DIV');

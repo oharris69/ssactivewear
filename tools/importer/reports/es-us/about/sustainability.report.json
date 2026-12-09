@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://es-us.ssactivewear.com/about/sustainability",
   "path": "es-us/about/sustainability",
-  "timestamp": "2026-12-08T20:01:37.186Z",
+  "timestamp": "2026-12-09T15:51:14.182Z",
   "title": "Sostenibilidad | S&S",
   "template": "sidebar-content-page",
   "blocks": [
@@ -15,5 +15,5 @@
   "fragments": [
     "es-us/fragments/sidebar-nav"
   ],
-  "importScript": "10c989054598"
+  "importScript": "6c7daad94f3b"
 }

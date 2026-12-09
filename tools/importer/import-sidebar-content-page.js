@@ -338,6 +338,7 @@ const PAGE_TEMPLATE = {
       "name": "stats",
       "instances": [
         "div.rm_bg-actions-img.rm_py-9.rm_px-7",
+        "div.rm_bg-actions-img.rm_py-9.rm_px-10",
         "div.rm_p-7.rm_p-lg-12.rm_bg-actions-img"
       ],
       "pageInstances": {

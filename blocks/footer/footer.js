@@ -9,7 +9,7 @@
  * - legal bar: a single ul of links (last group)
  */
 
-import { getLocalePrefix, normalizeSiteLinks } from '../../scripts/scripts.js';
+import { buildDynamicMediaImages, getLocalePrefix, normalizeSiteLinks } from '../../scripts/scripts.js';
 
 async function fetchFooterFragment() {
   // /content/ only when the page itself is a local workspace preview; root on DA / Edge
@@ -27,6 +27,7 @@ async function fetchFooterFragment() {
   const html = await resp.text();
   const wrapper = document.createElement('div');
   wrapper.innerHTML = html;
+  buildDynamicMediaImages(wrapper);
   normalizeSiteLinks(wrapper);
   return { wrapper, base };
 }

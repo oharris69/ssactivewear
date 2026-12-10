@@ -1,5 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
-import { privacyEmbedSrc } from '../../scripts/scripts.js';
+import { createVideoPlayer, getVideoSource, privacyEmbedSrc } from '../../scripts/scripts.js';
 
 /**
  * Hero banner: full-width background photo with heading, text and CTA overlaid.
@@ -36,17 +36,25 @@ export default function decorate(block) {
     else if (node.nodeType === 1 && node.tagName === 'P' && !node.textContent.trim() && !node.querySelector('img, picture')) node.remove();
   });
 
-  // no picture but a Vimeo/YouTube link: the video is the banner's background media
+  // no picture but a video link (Vimeo, YouTube, AEM Assets or a video file): the video is the
+  // banner's background media
   let video = null;
   if (!picture) {
     const link = [...content.querySelectorAll('a[href]')]
-      .find((a) => /player\.vimeo\.com|vimeo\.com\/\d|youtube\.com|youtu\.be/.test(a.href));
+      .find((a) => /player\.vimeo\.com|vimeo\.com\/\d|youtube\.com|youtu\.be/.test(a.href)
+        || getVideoSource(a.href));
     if (link) {
-      video = document.createElement('iframe');
-      video.src = privacyEmbedSrc(link.href);
-      video.title = block.querySelector('h1, h2')?.textContent.trim() || 'Video';
-      video.loading = 'lazy';
-      video.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      const title = block.querySelector('h1, h2')?.textContent.trim() || 'Video';
+      const source = getVideoSource(link.href);
+      if (source) {
+        video = createVideoPlayer(source, { title, ambient: true });
+      } else {
+        video = document.createElement('iframe');
+        video.src = privacyEmbedSrc(link.href);
+        video.title = title;
+        video.loading = 'lazy';
+        video.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      }
       media.append(video);
       const wrapper = link.closest('p');
       if (wrapper && wrapper.textContent.trim() === link.textContent.trim()) wrapper.remove();

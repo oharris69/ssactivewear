@@ -1,4 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { createVideoPlayer, getVideoSource } from '../../scripts/scripts.js';
 
 function optimize(picture, width) {
   const img = picture.querySelector('img');
@@ -11,6 +12,8 @@ function optimize(picture, width) {
 /**
  * Normalises authored rows into slides. A row is a slide when it holds a picture
  * or a link (e.g. a product video). Remaining text becomes the caption.
+ * A video from AEM Assets or a video file (.mp4) plays in the gallery; a picture in the same
+ * row is its poster.
  * Rows with neither are kept as extra content (e.g. a heading) above the gallery.
  */
 function readSlides(block) {
@@ -43,15 +46,42 @@ function readSlides(block) {
         if (cell.textContent.trim()) captionEl.append(...cell.childNodes);
       });
     }
+    const video = href ? getVideoSource(href) : null;
     slides.push({
       picture,
       captionEl,
       href,
+      video,
       label: caption || linkLabel || picture?.querySelector('img')?.alt || '',
-      isVideo: !!href && (/video|youtube|vimeo|\.mp4/i.test(href) || /video/i.test(linkLabel)),
+      isVideo: !!video || (!!href && (/video|youtube|vimeo|\.mp4/i.test(href) || /video/i.test(linkLabel))),
     });
   });
   return { slides, extras };
+}
+
+/** A slide that plays its video in place: the player, or a poster that loads it on click. */
+function buildPlayer(slide, width) {
+  const media = document.createElement('div');
+  media.className = 'product-gallery-media product-gallery-media-video product-gallery-media-player';
+  const title = slide.label || 'Product video';
+  if (!slide.picture) {
+    media.append(createVideoPlayer(slide.video, { title }));
+    return media;
+  }
+  const poster = document.createElement('button');
+  poster.type = 'button';
+  poster.className = 'product-gallery-poster';
+  poster.setAttribute('aria-label', `Play ${title}`);
+  poster.append(optimize(slide.picture.cloneNode(true), width));
+  poster.addEventListener('click', () => {
+    const player = createVideoPlayer(slide.video, { title });
+    if (player.tagName === 'IFRAME') player.loading = 'eager';
+    media.replaceChildren(player);
+    if (player.tagName === 'VIDEO') player.play().catch(() => {});
+    else player.focus();
+  });
+  media.append(poster);
+  return media;
 }
 
 function buildMedia(slide, width) {
@@ -104,6 +134,8 @@ export default function decorate(block) {
     if (stage) {
       stage.querySelectorAll('.product-gallery-slide').forEach((slide, i) => {
         slide.setAttribute('aria-hidden', i === current ? 'false' : 'true');
+        // a video keeps playing out of sight otherwise
+        if (i !== current) slide.querySelectorAll('video').forEach((v) => v.pause());
       });
     } else {
       thumbs.children[current]?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
@@ -119,7 +151,7 @@ export default function decorate(block) {
       const li = document.createElement('li');
       li.className = 'product-gallery-slide';
       li.setAttribute('aria-hidden', i === 0 ? 'false' : 'true');
-      li.append(buildMedia(slide, 1200));
+      li.append(slide.video ? buildPlayer(slide, 1200) : buildMedia(slide, 1200));
       if (slide.captionEl) li.append(slide.captionEl);
       track.append(li);
     });

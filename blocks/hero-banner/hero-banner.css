@@ -185,10 +185,12 @@ main > .section .hero-banner:not(.centered) a.button:any-link {
   background-color: var(--color-navy);
 }
 
-.hero-banner.has-video .hero-banner-media iframe {
+.hero-banner.has-video .hero-banner-media :is(iframe, video) {
+  display: block;
   width: 100%;
   height: 100%;
   border: 0;
+  object-fit: cover;
 }
 
 .hero-banner.has-video .hero-banner-content {

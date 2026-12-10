@@ -27,7 +27,7 @@
   height: 800px;
 }
 
-.embed-iframe .embed-iframe-frame iframe {
+.embed-iframe .embed-iframe-frame :is(iframe, video) {
   position: absolute;
   inset: 0;
   width: 100%;

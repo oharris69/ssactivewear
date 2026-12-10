@@ -1,9 +1,12 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
-import { privacyEmbedSrc } from '../../scripts/scripts.js';
+import { createVideoPlayer, getVideoSource, privacyEmbedSrc } from '../../scripts/scripts.js';
 
 const RATIO_HOSTS = [/(^|\.)youtube(-nocookie)?\.com$/, /^youtu\.be$/, /(^|\.)vimeo\.com$/];
 
 function toEmbedUrl(href) {
+  // AEM Assets videos play in their player; video files (.mp4) in a native player
+  const video = getVideoSource(href);
+  if (video) return { src: video.src, kind: 'video', file: video.type === 'file' };
   let url;
   try {
     url = new URL(href, window.location.href);
@@ -55,6 +58,7 @@ function optimizePictures(root) {
 }
 
 function createIframe(embed, title) {
+  if (embed.file) return createVideoPlayer({ type: 'file', src: embed.src }, { title });
   const iframe = document.createElement('iframe');
   iframe.src = privacyEmbedSrc(embed.src);
   iframe.title = title || (embed.kind === 'video' ? 'Embedded video' : 'Embedded content');
@@ -153,6 +157,11 @@ export default function decorate(block) {
       poster.append(picture);
       poster.addEventListener('click', () => {
         const iframe = createIframe(embed, title);
+        if (iframe.tagName === 'VIDEO') {
+          frame.replaceChildren(iframe);
+          iframe.play().catch(() => {});
+          return;
+        }
         if (embed.kind === 'video') {
           const u = new URL(iframe.src);
           u.searchParams.set('autoplay', '1');

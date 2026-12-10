@@ -1,5 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
-import { privacyEmbedSrc } from '../../scripts/scripts.js';
+import { createVideoPlayer, getVideoSource, privacyEmbedSrc } from '../../scripts/scripts.js';
 
 /**
  * Columns Media: a text column beside a media column (image, video or embedded form/iframe).
@@ -25,6 +25,37 @@ function embedUrl(href) {
   } catch {
     return null;
   }
+}
+
+/**
+ * A video link on its own line (an AEM Assets video or a video file) plays in place, muted and
+ * looping like the source's intro videos, with controls. A picture in the same cell is the
+ * poster of a video file.
+ */
+function embedVideoLinks(cell) {
+  let found = false;
+  cell.querySelectorAll('a[href]').forEach((a) => {
+    const source = getVideoSource(a.href);
+    if (!source) return;
+    const parent = a.parentElement;
+    const alone = parent !== cell && parent.textContent.trim() === a.textContent.trim();
+    const holder = alone ? parent : a;
+    const text = a.textContent.trim();
+    const title = (a.title && a.title !== text ? a.title : '') || (/^(https?:)?\/\//.test(text) ? '' : text);
+    const picture = source.type === 'file' ? cell.querySelector('picture') : null;
+    const poster = picture?.querySelector('img')?.src;
+    const player = createVideoPlayer(source, { title, poster, ambient: true });
+    player.classList.add('columns-media-video');
+    holder.replaceWith(player);
+    if (picture) {
+      const wrapper = picture.parentElement;
+      picture.remove();
+      const empty = !wrapper.textContent.trim() && !wrapper.children.length;
+      if (wrapper !== cell && empty) wrapper.remove();
+    }
+    found = true;
+  });
+  return found;
 }
 
 /** Turn a cell that holds only a media link into an embedded video/iframe. */
@@ -74,10 +105,10 @@ export default function decorate(block) {
   rows.forEach((row) => {
     row.classList.add('columns-media-row');
     [...row.children].forEach((cell) => {
-      const embedded = embedLoneLink(cell);
+      const embedded = embedVideoLinks(cell) ? isMediaCell(cell) : embedLoneLink(cell);
       if (embedded || isMediaCell(cell)) {
         cell.classList.add('columns-media-media');
-        if (cell.querySelector('iframe')) cell.classList.add('columns-media-embed');
+        if (cell.querySelector('iframe:not(.columns-media-video)')) cell.classList.add('columns-media-embed');
       } else {
         cell.classList.add('columns-media-text');
         // tag legend entries and check-list lines by position, so CSS never relies on

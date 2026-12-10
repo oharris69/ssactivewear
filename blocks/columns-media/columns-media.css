@@ -382,3 +382,16 @@ main > .section.stats-photo .columns-media > div > div:last-child {
 main > .section.stats-photo .columns-media > div > div:last-child p {
   margin: 0 0 4px;
 }
+
+/* a video from AEM Assets or a video file, in either column */
+.columns-media .columns-media-video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 0;
+}
+
+.columns-media iframe.columns-media-video {
+  aspect-ratio: 16 / 9;
+}

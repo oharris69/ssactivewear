@@ -399,6 +399,66 @@ export function privacyEmbedSrc(src) {
   }
 }
 
+const VIDEO_FILE_RE = /\.(mp4|m4v|webm|mov|ogv)$/i;
+
+/**
+ * What an authored video link points at: an AEM Assets (Dynamic Media OpenAPI) video, played in
+ * its adaptive-streaming player, or a video file (e.g. an .mp4 uploaded to DA). YouTube and Vimeo
+ * links are not covered here: blocks embed those themselves.
+ * @param {string} href The link
+ * @returns {{type: 'player'|'file', src: string}|null}
+ */
+export function getVideoSource(href) {
+  let url;
+  try { url = new URL(href, window.location.href); } catch (e) { return null; }
+  if (/^delivery-p\d+-e\d+\.adobeaemcloud\.com$/.test(url.hostname)) {
+    // …/urn:…/play is the player; a link to the video file itself plays in the player too
+    const m = url.pathname.match(/^\/adobe\/assets\/(urn:[^/]+)(\/.*)?$/);
+    if (!m || !(/^\/play\/?$/.test(m[2] || '') || VIDEO_FILE_RE.test(url.pathname))) return null;
+    return { type: 'player', src: `${url.origin}/adobe/assets/${m[1]}/play` };
+  }
+  if (/^https?:$/.test(url.protocol) && VIDEO_FILE_RE.test(url.pathname)) return { type: 'file', src: url.href };
+  return null;
+}
+
+/**
+ * Builds the element that plays a video from getVideoSource().
+ * @param {{type: string, src: string}} source
+ * @param {Object} [options]
+ * @param {string} [options.title] Accessible name
+ * @param {string} [options.poster] Poster image URL (video files)
+ * @param {boolean} [options.ambient] Muted, looping and autoplaying (unless the visitor prefers
+ *   reduced motion), with controls so it can be paused
+ * @returns {HTMLElement}
+ */
+export function createVideoPlayer(source, { title, poster, ambient } = {}) {
+  if (source.type === 'player') {
+    const iframe = document.createElement('iframe');
+    iframe.src = source.src;
+    iframe.title = title || 'Video';
+    iframe.loading = 'lazy';
+    iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+    iframe.setAttribute('allowfullscreen', '');
+    return iframe;
+  }
+  const video = document.createElement('video');
+  video.src = source.src;
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = 'metadata';
+  if (title) video.setAttribute('aria-label', title);
+  if (poster) {
+    video.poster = poster;
+    video.preload = 'none';
+  }
+  if (ambient) {
+    video.muted = true;
+    video.loop = true;
+    video.autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  return video;
+}
+
 /**
  * Edge Delivery page paths are lowercase with hyphens, but migrated content still links to the
  * source site's paths (e.g. /ps/tops-t_shirts). Rewrites same-site links to the Edge path so they

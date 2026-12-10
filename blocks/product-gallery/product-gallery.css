@@ -201,3 +201,40 @@
     object-fit: fill;
   }
 }
+
+/* video slides (AEM Assets player or a video file): product videos are 4:5 like the photos */
+.product-gallery .product-gallery-media-player :is(iframe, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border: 0;
+  background: #000;
+}
+
+.product-gallery .product-gallery-poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.product-gallery .product-gallery-poster::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgb(5 28 44 / 80%) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 32px no-repeat;
+  transform: translate(-50%, -50%);
+}
+
+.product-gallery .product-gallery-poster:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}

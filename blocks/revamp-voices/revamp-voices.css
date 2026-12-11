@@ -1,0 +1,87 @@
+main > .section.revamp-voices-container {
+  padding-block: var(--rv-section-padding) calc(var(--rv-section-padding) + 32px);
+  background-color: var(--rv-paper);
+  color: var(--rv-navy);
+}
+
+main > .section.revamp-voices-container :focus-visible {
+  outline-color: var(--rv-orange);
+}
+
+.revamp-voices-container > .default-content-wrapper h2 {
+  font-size: var(--rv-heading-lg);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.revamp-voices .voice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 48px;
+  border-top: 2px solid var(--rv-navy);
+}
+
+.revamp-voices .voice {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin: 0;
+  padding: 40px 48px 44px 0;
+  border-bottom: 1px solid var(--rv-rule);
+}
+
+.revamp-voices .voice:nth-child(even) {
+  padding: 40px 0 44px 48px;
+  border-left: 1px solid var(--rv-rule);
+}
+
+.revamp-voices blockquote {
+  margin: 0;
+}
+
+.revamp-voices blockquote p {
+  color: var(--rv-navy);
+  font-size: var(--rv-heading-md);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.revamp-voices figcaption {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: auto;
+}
+
+.revamp-voices .voice-logo {
+  flex: none;
+  width: 106px;
+}
+
+.revamp-voices .voice-logo :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.revamp-voices .voice-name p {
+  font-weight: 600;
+}
+
+.revamp-voices .voice-since p {
+  color: var(--rv-slate);
+  font-size: var(--rv-body-sm);
+}
+
+@media (width <= 768px) {
+  .revamp-voices .voice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .revamp-voices .voice,
+  .revamp-voices .voice:nth-child(even) {
+    padding: 32px 0;
+    border-left: 0;
+  }
+}

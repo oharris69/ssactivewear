@@ -1,0 +1,161 @@
+main > .section.revamp-hero-container {
+  position: relative;
+  z-index: 1;
+  background-color: var(--rv-navy);
+  color: var(--rv-paper);
+}
+
+.revamp-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: min(calc(100svh - 190px), 860px);
+  overflow: clip;
+  background-color: var(--rv-navy);
+}
+
+.revamp-hero .hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.revamp-hero .hero-media :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.revamp-hero .hero-media img {
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+.revamp-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgb(5 28 44 / 88%) 0%, rgb(5 28 44 / 72%) 46%, rgb(5 28 44 / 25%) 100%),
+    linear-gradient(0deg, var(--rv-scrim-strong) 0%, rgb(5 28 44 / 0%) 55%);
+}
+
+.revamp-hero .hero-copy {
+  padding-block: 72px calc(var(--rv-section-padding) + 16px);
+}
+
+.revamp-hero .hero-title :is(h1, h2) {
+  max-width: 11ch;
+  font-size: min(var(--rv-heading-xxl), 14vh);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.revamp-hero .hero-title .rv-word {
+  overflow: clip;
+  vertical-align: top;
+  padding-bottom: 0.04em;
+  margin-bottom: -0.04em;
+}
+
+.revamp-hero .hero-title .rv-word > span {
+  display: inline-block;
+}
+
+.revamp-hero .hero-lede {
+  max-width: 52ch;
+  margin-top: 32px;
+  font-size: var(--rv-lead);
+  line-height: 1.5;
+}
+
+.revamp-hero .rv-actions {
+  margin-top: 40px;
+}
+
+@keyframes rv-word-rise {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+
+@keyframes rv-enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .revamp-hero .hero-title .rv-word > span {
+    animation: rv-word-rise var(--rv-enter-duration) var(--rv-ease-expo) both;
+  }
+
+  .revamp-hero .hero-title .rv-word:nth-of-type(2) > span { animation-delay: 110ms; }
+  .revamp-hero .hero-title .rv-word:nth-of-type(3) > span { animation-delay: 220ms; }
+  .revamp-hero .hero-title .rv-word:nth-of-type(4) > span { animation-delay: 330ms; }
+  .revamp-hero .hero-title .rv-word:nth-of-type(n + 5) > span { animation-delay: 440ms; }
+
+  .revamp-hero .hero-enter {
+    animation: rv-enter-up 700ms var(--rv-ease-out-cubic) 420ms both;
+  }
+
+  .revamp-hero .hero-enter-2 {
+    animation-delay: 540ms;
+  }
+}
+
+@media (width >= 768px) {
+  /* the photo runs below the fold so the parallax pull never exposes the ground */
+  .revamp-hero .hero-media {
+    bottom: -32vh;
+    will-change: transform;
+  }
+}
+
+@media (width >= 1101px) {
+  .revamp-hero .hero-title :is(h1, h2) {
+    font-size: max(min(var(--rv-heading-xxl), 14vh), 8.3vw);
+  }
+}
+
+@media (width >= 1101px) and (height <= 820px) {
+  .revamp-hero .hero-copy { padding-top: 40px; }
+}
+
+@media (width <= 768px) {
+  .revamp-hero {
+    min-height: 0;
+  }
+
+  .revamp-hero .hero-media img {
+    object-position: 72% 30%;
+  }
+
+  .revamp-hero .hero-copy {
+    padding-block: 200px var(--rv-section-padding);
+  }
+
+  .revamp-hero::before {
+    background: linear-gradient(0deg, rgb(5 28 44 / 94%) 0%, rgb(5 28 44 / 80%) 55%, rgb(5 28 44 / 35%) 100%);
+  }
+}
+
+@media (width <= 480px) {
+  .revamp-hero .rv-actions { gap: 16px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revamp-hero .hero-media {
+    transform: none !important;
+  }
+}

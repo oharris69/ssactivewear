@@ -1,0 +1,31 @@
+{"ts":"2026-12-11T17:46:19Z","skill":"stardust:stardust","phase":"hands-off","event":"start","detail":"hands-off activated: home-page redesign, user unreachable"}
+{"ts":"2026-12-11T17:46:19Z","skill":"stardust:extract","phase":"discovery","event":"start"}
+{"ts":"2026-12-11T17:49:49Z","skill":"stardust:extract","phase":"discovery","event":"end","detail":"single page; www walled by Cloudflare 403 -> Bright Data render served via local proxy"}
+{"ts":"2026-12-11T17:49:49Z","skill":"stardust:extract","phase":"per-page-extraction","event":"start"}
+{"ts":"2026-12-11T17:53:36Z","skill":"stardust:extract","phase":"per-page-extraction","event":"end","detail":"1/1 live (playwright via proxy)"}
+{"ts":"2026-12-11T17:53:36Z","skill":"stardust:extract","phase":"vision-verification","event":"start"}
+{"ts":"2026-12-11T17:53:36Z","skill":"stardust:extract","phase":"vision-verification","event":"end","detail":"index ok"}
+{"ts":"2026-12-11T17:53:36Z","skill":"stardust:extract","phase":"brand-surface-extraction","event":"start"}
+{"ts":"2026-12-11T17:53:36Z","skill":"stardust:extract","phase":"brand-surface-extraction","event":"end"}
+{"ts":"2026-12-11T17:57:02Z","skill":"stardust:extract","phase":"seed","event":"start"}
+{"ts":"2026-12-11T17:57:02Z","skill":"stardust:extract","phase":"seed","event":"end"}
+{"ts":"2026-12-11T17:57:02Z","skill":"stardust:extract","phase":"brand-review","event":"start"}
+{"ts":"2026-12-11T17:57:02Z","skill":"stardust:extract","phase":"brand-review","event":"end"}
+{"ts":"2026-12-11T18:01:57Z","skill":"stardust:stardust","phase":"intent","event":"start"}
+{"ts":"2026-12-11T18:01:57Z","skill":"stardust:stardust","phase":"intent","event":"end","detail":"direct: Mode A, drenched, kinetic-display; lime conflict resolved by named assumption","artifact":"stardust/direction.md"}
+{"ts":"2026-12-11T18:04:50Z","skill":"stardust:prototype","phase":"plan","event":"start"}
+{"ts":"2026-12-11T18:04:50Z","skill":"stardust:prototype","phase":"plan","event":"end","artifact":"stardust/prototypes/index-shape.md"}
+{"ts":"2026-12-11T18:40:47Z","skill":"stardust:prototype","phase":"render","event":"start"}
+{"ts":"2026-12-11T18:40:47Z","skill":"stardust:prototype","phase":"render","event":"end"}
+{"ts":"2026-12-11T18:40:47Z","skill":"stardust:prototype","phase":"motion","event":"start"}
+{"ts":"2026-12-11T18:40:47Z","skill":"stardust:prototype","phase":"motion","event":"end"}
+{"ts":"2026-12-11T18:40:47Z","skill":"stardust:prototype","phase":"critique","event":"start"}
+{"ts":"2026-12-11T18:40:48Z","skill":"stardust:prototype","phase":"critique","event":"end"}
+{"ts":"2026-12-11T18:40:48Z","skill":"stardust:prototype","phase":"audit","event":"start"}
+{"ts":"2026-12-11T18:40:48Z","skill":"stardust:prototype","phase":"audit","event":"end"}
+{"ts":"2026-12-11T18:40:48Z","skill":"stardust:prototype","phase":"adapt","event":"start"}
+{"ts":"2026-12-11T18:40:48Z","skill":"stardust:prototype","phase":"adapt","event":"end"}
+{"ts":"2026-12-11T18:40:48Z","skill":"stardust:prototype","phase":"motion-validation","event":"start"}
+{"ts":"2026-12-11T18:40:48Z","skill":"stardust:prototype","phase":"motion-validation","event":"end"}
+{"ts":"2026-12-11T18:41:07Z","skill":"stardust:prototype","phase":"approval","event":"start"}
+{"ts":"2026-12-11T18:41:08Z","skill":"stardust:prototype","phase":"approval","event":"end","detail":"approvedBy hands-off","artifact":"stardust/prototypes/index-proposed.html"}

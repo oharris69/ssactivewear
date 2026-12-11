@@ -9,3 +9,4 @@ sync-block-collection.sh
 catalog/
 tools/importer/
 migration-work/
+stardust/

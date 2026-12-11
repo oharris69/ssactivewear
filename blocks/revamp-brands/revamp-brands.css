@@ -1,0 +1,223 @@
+main > .section.revamp-brands-container {
+  padding-block: calc(var(--rv-section-padding) + 32px) var(--rv-section-padding);
+  background-color: var(--rv-navy);
+  color: var(--rv-paper);
+}
+
+main > .section.revamp-brands-container > .default-content-wrapper:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(280px, 1fr);
+  gap: 32px 64px;
+  align-items: end;
+}
+
+.revamp-brands-container > .default-content-wrapper h2 {
+  font-size: var(--rv-heading-xl);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.revamp-brands-container > .default-content-wrapper:first-child p {
+  max-width: 52ch;
+  color: var(--rv-mist);
+}
+
+main > .section.revamp-brands-container > .default-content-wrapper:last-child {
+  margin-top: 32px;
+}
+
+.revamp-brands .marquee {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 56px;
+}
+
+.revamp-brands .marquee-row {
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+  overflow: clip;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.revamp-brands .marquee-track {
+  display: flex;
+  flex: none;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: rv-marquee-scroll var(--rv-marquee-duration) linear infinite;
+}
+
+.revamp-brands .marquee-row-rtl .marquee-track {
+  animation-direction: reverse;
+}
+
+.revamp-brands .marquee:hover .marquee-track,
+.revamp-brands .marquee.is-paused .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes rv-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - 12px)); }
+}
+
+.revamp-brands .brand-tile {
+  position: relative;
+  width: 216px;
+  margin: 0;
+  aspect-ratio: 8 / 3;
+  border: 1px solid var(--rv-slate);
+  border-radius: var(--rv-radius);
+  background-color: var(--rv-navy-raised);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.revamp-brands .brand-tile:hover {
+  border-color: var(--rv-cobalt-bright);
+  background-color: var(--rv-cobalt);
+}
+
+.revamp-brands .brand-logo {
+  position: absolute;
+  inset: 22% 18%;
+}
+
+.revamp-brands .brand-logo :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.revamp-brands .brand-logo img {
+  object-fit: contain;
+}
+
+.revamp-brands .brand-tile .brand-link a:any-link {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--rv-radius);
+  color: transparent;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* keyboard focus on a logo turns the belt into a still, wrapped grid */
+.revamp-brands .marquee:has(.brand-link a:focus-visible) .marquee-row {
+  flex-wrap: wrap;
+  overflow: visible;
+  mask-image: none;
+}
+
+.revamp-brands .marquee:has(.brand-link a:focus-visible) .marquee-track {
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  transform: none;
+  animation: none;
+}
+
+.revamp-brands .marquee:has(.brand-link a:focus-visible) .marquee-dup {
+  display: none;
+}
+
+.revamp-brands .marquee-toggle {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--rv-slate);
+  border-radius: var(--rv-radius-pill);
+  background: transparent;
+  color: var(--rv-paper);
+  font: 600 var(--rv-label) var(--rv-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.revamp-brands .marquee-toggle:hover {
+  background-color: var(--rv-navy-raised);
+}
+
+.revamp-brands .marquee-toggle-play,
+.revamp-brands .marquee-toggle[aria-pressed='true'] .marquee-toggle-pause {
+  display: none;
+}
+
+.revamp-brands .marquee-toggle[aria-pressed='true'] .marquee-toggle-play {
+  display: inline;
+}
+
+@media (width <= 1100px) {
+  main > .section.revamp-brands-container > .default-content-wrapper:first-child {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (width <= 768px) {
+  .revamp-brands .marquee-track {
+    animation-duration: calc(var(--rv-marquee-duration) * 2);
+  }
+
+  .revamp-brands .brand-tile {
+    width: 168px;
+  }
+}
+
+/* reduced motion: the belt rests as a static grid of the 12 tiles */
+@media (prefers-reduced-motion: reduce) {
+  .revamp-brands .marquee {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .revamp-brands .marquee-row,
+  .revamp-brands .marquee-track {
+    display: contents;
+  }
+
+  .revamp-brands .marquee-dup,
+  .revamp-brands .marquee-toggle {
+    display: none;
+  }
+
+  .revamp-brands .brand-tile {
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (width <= 1100px) {
+  .revamp-brands .marquee { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) and (width <= 768px) {
+  .revamp-brands .marquee {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (width <= 480px) {
+  .revamp-brands .marquee { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* the "Shop All Brands" text link (default content after the belt) */
+.revamp-brands-container > .default-content-wrapper:last-child a:any-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--rv-paper);
+  font-weight: 600;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.3em;
+}
+
+.revamp-brands-container > .default-content-wrapper:last-child a:any-link:hover {
+  text-decoration-color: var(--rv-orange-on-navy);
+}

@@ -1,0 +1,230 @@
+/*
+ * Home revamp (/home-revamp) — shared layer for the revamp-* blocks.
+ * Loaded ONLY by scripts/revamp.js, which only revamp-* blocks import, so no other page
+ * ever fetches this file. Chrome rules are additionally keyed on body.revamp
+ * (page metadata "Template: revamp"), so the site header and footer are untouched
+ * everywhere else.
+ */
+:root {
+  --rv-navy: #051c2c;
+  --rv-navy-raised: #0a2a42;
+  --rv-cobalt: #003da5;
+  --rv-cobalt-bright: #1a50ae;
+  --rv-orange: #dc3205;
+  --rv-orange-deep: #841e03;
+  --rv-orange-on-navy: #ff5a2a;
+  --rv-slate: #4c5f71;
+  --rv-mist: #ccd8ed;
+  --rv-steel: #b7bfc6;
+  --rv-paper: #fff;
+  --rv-rule: #ebebeb;
+  --rv-rule-on-navy: rgb(183 191 198 / 22%);
+  --rv-rule-on-cobalt: rgb(204 216 237 / 40%);
+  --rv-scrim-strong: rgb(5 28 44 / 90%);
+  --rv-font: poppins, poppins-fallback, ui-sans-serif, system-ui, sans-serif;
+  --rv-heading-xxl: clamp(3.5rem, 9vw, 9rem);
+  --rv-heading-xl: clamp(2.25rem, 5vw, 4.5rem);
+  --rv-heading-lg: clamp(1.5rem, 2.4vw, 2.375rem);
+  --rv-heading-md: clamp(1.25rem, 1.6vw, 1.5rem);
+  --rv-numeral: clamp(3rem, 6.5vw, 6.25rem);
+  --rv-lead: clamp(1.125rem, 1.4vw, 1.375rem);
+  --rv-body: 1.0625rem;
+  --rv-body-sm: 0.875rem;
+  --rv-label: 0.8125rem;
+  --rv-section-padding: 64px;
+  --rv-gutter: 24px;
+  --rv-max-width: 1400px;
+  --rv-radius: 20px;
+  --rv-radius-pill: 40px;
+  --rv-ease-out-cubic: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --rv-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --rv-enter-duration: 800ms;
+  --rv-enter-stagger: 110ms;
+  --rv-marquee-duration: 30s;
+}
+
+@media (width <= 1100px) {
+  :root { --rv-section-padding: 48px; }
+}
+
+@media (width <= 768px) {
+  :root {
+    --rv-section-padding: 32px;
+    --rv-gutter: 16px;
+  }
+}
+
+/* Lenis (v1.3.19 lenis.min.css) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+/* stylelint-disable-next-line selector-class-pattern -- Lenis' own class name */
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* page ground between the revamp bands */
+body.revamp {
+  background-color: var(--rv-navy);
+}
+
+body.revamp main {
+  overflow-x: clip;
+}
+
+/* Revamp sections: full-bleed bands; each block builds its own capped .rv-wrap */
+main > .section[class*='revamp-'] {
+  margin: 0;
+  font-family: var(--rv-font);
+  font-size: var(--rv-body);
+  line-height: 1.6;
+}
+
+main > .section[class*='revamp-'] *,
+main > .section[class*='revamp-'] *::before,
+main > .section[class*='revamp-'] *::after {
+  box-sizing: border-box;
+}
+
+main > .section[class*='revamp-'] > div {
+  max-width: none;
+  padding: 0;
+}
+
+main > .section[class*='revamp-'] .rv-wrap,
+main > .section[class*='revamp-'] > .default-content-wrapper {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--rv-max-width);
+  margin-inline: auto;
+  padding-inline: var(--rv-gutter);
+}
+
+main > .section[class*='revamp-'] :is(h1, h2, h3) {
+  margin: 0;
+  font-family: var(--rv-font);
+  color: inherit;
+  text-wrap: balance;
+}
+
+main > .section[class*='revamp-'] p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+main > .section[class*='revamp-'] img {
+  display: block;
+  max-width: 100%;
+}
+
+main > .section[class*='revamp-'] a:any-link {
+  color: inherit;
+}
+
+main > .section[class*='revamp-'] :focus-visible {
+  outline: 3px solid var(--rv-paper);
+  outline-offset: 3px;
+}
+
+/* Actions: primary CTA = orange pill with arrow; a bare link = underlined text link */
+main > .section[class*='revamp-'] .rv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+}
+
+main > .section[class*='revamp-'] .rv-actions p {
+  margin: 0;
+}
+
+main > .section[class*='revamp-'] a.button.primary {
+  gap: 0.7em;
+  min-height: 56px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: var(--rv-radius-pill);
+  background-color: var(--rv-orange);
+  color: var(--rv-paper);
+  font: 600 var(--rv-label) / 1 var(--rv-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: none;
+  transition: background-color 0.2s ease;
+}
+
+main > .section[class*='revamp-'] a.button.primary::after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M4 12h15m-6-6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.25s var(--rv-ease-expo);
+}
+
+main > .section[class*='revamp-'] a.button.primary:hover,
+main > .section[class*='revamp-'] a.button.primary:focus-visible {
+  background-color: var(--rv-orange-deep);
+  color: var(--rv-paper);
+}
+
+main > .section[class*='revamp-'] a.button.primary:hover::after {
+  transform: translateX(4px);
+}
+
+main > .section[class*='revamp-'] .rv-actions a:any-link:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: currentcolor;
+}
+
+main > .section[class*='revamp-'] .rv-actions a:any-link:not(.button):hover {
+  color: inherit;
+  text-decoration-color: var(--rv-orange-on-navy);
+}
+
+/* Section heads: word wipes are driven by scripts/revamp.js */
+main > .section[class*='revamp-'] [data-rv-head] {
+  overflow: clip;
+  padding-bottom: 0.06em;
+}
+
+main > .section[class*='revamp-'] .rv-word {
+  display: inline-block;
+}
+
+/* Footer wordmark (decoration appended by scripts/revamp.js on body.revamp only) */
+body.revamp > footer .rv-wordmark {
+  box-sizing: border-box;
+  max-width: var(--rv-max-width);
+  margin: 0 auto;
+  padding: 24px var(--rv-gutter) 32px;
+  color: var(--rv-navy-raised);
+}
+
+body.revamp > footer .rv-wordmark-band {
+  background-color: var(--rv-navy);
+}
+
+body.revamp > footer .rv-wordmark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > .section[class*='revamp-'] a.button.primary::after {
+    transition: none;
+  }
+}

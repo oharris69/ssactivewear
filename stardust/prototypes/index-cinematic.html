@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- stardust:provenance
+  writtenBy:         stardust:prototype --cinematic (Phase 2.4, derived from index-proposed.html by stardust/.work/prototype/cine-build.mjs)
+  writtenAt:         2026-12-11T18:20:00Z
+  page:              index
+  pageUrl:           https://www.ssactivewear.com/
+  againstDirection:  stardust/direction.md (Active 2026-12-11T18:01:00Z)
+  shapeBrief:        stardust/prototypes/index-shape.md
+  readArtifacts:
+    - stardust/current/pages/index.json
+    - stardust/.work/extract/sections.json
+    - stardust/current/_brand-extraction.json
+    - DESIGN.md
+    - DESIGN.json
+    - stardust/prototypes/index-improvements.md
+  divergenceVersion: v1.0 (stardust v2)
+  fontDeck:          brand-inherited (Poppins 400/500/600/700, self-hosted assets/fonts/)
+  paletteSource:     inherited from _brand-extraction.json (+2 contrast-derived same-hue siblings)
+  fidelity:          quick
+  handsOff:          true
+  reflexRejectAudit: { bypassed: "Mode A — captured family Poppins pinned" }
+  variableAxisAudit: { exempt: "Poppins ships static weights only (no fvar); weight steps 400/500/600/700 carry expression", note: "recorded in DESIGN.json divergence.font_deck notes" }
+  copyCadenceBypass: { rules: ["em-dash-overuse", "marketing-buzzword", "triplet-cadence"], basis: "all copy captured-verbatim (shape brief voiceClassification)" }
+  guidesConsulted:   ["modern-web-guidance:scroll-entry-exit-effects (reduced-motion gating, compositor-only properties, feature detection) — static file carries no scroll motion"]
+  imageSources:
+    - https://cdn.ssactivewear.com/images/sns/home/2026/08-aug/home-hero.57c31e6c.jpeg
+    - https://cdn.ssactivewear.com/images/sns/home/2026/08-aug/container-stats-block.67d77876.jpeg
+    - https://cdn.ssactivewear.com/images/sns/home/2026/08-aug/s6.73841abc1.jpeg
+    - https://cdn.ssactivewear.com/images/sns/home/2026/08-aug/{natural_tease@2x.80053b2d,topshelf_printers@2x.9e9e1b82,eagle_print_dynamics2x.48b582fe,whitestone@2x.728f6203}.png
+    - https://cdn.ssactivewear.com/images/sns/logos/2026/Primary_logo.svg
+    - brand logos: sprite symbols in the rendered home DOM (stardust/current/assets/media/brands/)
+  gates:
+    critique:   [{ at: 2026-12-11T18:40Z, via: "impeccable critique (subagent, screenshots)", P0: 0, P1: 1, P2: 3, P3: 8, dismissedAsBrandFaithful: 3, p1: "mobile newsletter input collapsed (fixed)", score: "22/32" }]
+    audit:      [{ at: 2026-12-11T18:40Z, via: "impeccable audit (subagent, rendered)", P0: 0, P1: 1, P2: 6, P3: 9, dismissedAsBrandFaithful: 2, p1: "cinematic belt focus off-screen at 390/768 (fixed: :has(.brand-tile:focus-visible) reflow, 12/12 tiles fully visible)", contrastMin: "4.67:1 white on #dc3205 13px/600; hero h1 worst pixel 4.91:1" }]
+    detector:   { rule: "marketing-buzzword (industry-leading)", disposition: "captured-verbatim copy — copyCadenceBypass" }
+    visionCheck: { verdict: pass, observations: ["brand owner reads it as S&S, bolder: navy-tinted dugout hero, orange only on actions, Poppins at poster scale", "listing ledger is the page spine", "first viewport shows search, nav, h1, Get Started, and the cobalt plate edge (64px at 1440x900)"] }
+    adapt:      [{ at: 2026-12-11T18:50Z, breakpoints: [1920, 1440, 1366x768, 1280, 1100, 768, 480, 390, 360], mediaRules: 8, decisions: ["header: search full-width row + hamburger <=768 (data-nav-collapse=hamburger)", "ledger 3x2 -> 2x3 (<=1100, 481-768) -> 1-up (<=480)", "compare rows stack, labels repeated", "closing photo stacks above copy", "hero display capped 14vh so the CTA stays in a 768px-tall viewport"], mobileNavAudit360: clean }]
+    finishReview: { reviewer: "impeccable-finish-reviewer (2 correction rounds)", resolved: 9, partial: 2, partialItems: ["warehouse strip: captured source is a dark motion-blurred 1400px image — position kept per image-reuse contract, cut to 21:3", "hero h1 ~126px at 1440x900 vs ~144px intended — capped at 14vh to keep the cobalt plate edge and CTA in the first viewport (recorded trade-off)"] }
+    validation: { viewports: [1440x900, 768x1024, 390x844], overflow: 0, consoleErrors: 0, failedRequests: 0, h1: 1, headingSkips: 0, unlabeledInputs: 0, screenshots: stardust/validation/index/ }
+  unsourcedContent:
+    - { selector: "form.search", kind: "behaviour-gap", note: "search submit not wired; source posts an ASP.NET postback (M$zSearchTBNew). Deploy wires the endpoint." }
+    - { selector: "form.newsletter", kind: "behaviour-gap", note: "newsletter subscribe not wired; source uses its own handler." }
+    - { selector: ".legal-btn", kind: "behaviour-gap", note: "Your Privacy Choices opens the OneTrust consent centre on the source (href=#); inert here." }
+  motion:
+    register:          kinetic-display
+    registerSource:    direct
+    runtimeVersion:    v1 (motion-runtime.md canonical script; animConfig tuned per kinetic-display: parallax 30vh, slide 48px; cards.stagger 0.16 → 0.08 so a 6-cell ledger never leaves its last cell hidden in the reading window)
+    lenisAssets:       { js: lenis.min.js, css: lenis.min.css, version: 1.3.19 }
+    attributesEmitted: [data-anim, data-flip, data-split, data-parallax, .display-head .word, .marquee__track, .site-footer__wordmark, .hero-marquee, .post-hero]
+    choreographies:    [hero-title word rise on load, hero photo parallax, cobalt proof plate rising over the hero, section-head word wipes, ledger split-flap numerals, brand signage belt (two rows, opposite directions, pause control), footer wordmark wipe-up]
+  motionValidation:
+    passedAt:          2026-12-11T18:55Z
+    probe:             stardust/.work/prototype/motion-probe.mjs (positions every 0.5vh at 1440x900 and 390x844)
+    viewportsTested:   [1440x900, 390x844, 1440x900 reduced-motion, 1440x900 no-JS]
+    findings:          { hiddenInViewport: "11 by-design (entrance in progress, element top in lower half of viewport), 0 bugs", sectionOverlaps: [{ a: hero, b: proof, by: 40, classification: "by-design (rising plate)" }], clippedReveals: [], rangeMismatches: [] }
+    fixesApplied:      ["runtime measure() no longer re-hides elements under reduced motion (canonical-runtime bug: load re-measure stranded 48 elements hidden)", "no idle rAF under reduced motion", "split-flap cycles n-digit values (no width jump)", "reveal windows tightened (cards trigger .92/range .22; head words .95/.24, stagger .08)", "will-change released after entrance", "belt: :has(.brand-tile:focus-visible) reflow, fixed accessible toggle name, DOM order", "marquee grid minmax(0,1fr) (1328px overflow)", "hero photo extension desktop-only"]
+    cinematic:         { register: kinetic-display, registerSource: direct, lenisBoot: ok, reducedMotionFallback: complete, noJs: complete, scrollJackCheck: pass (wheel <250ms, skip link focus+scroll, ArrowDown, PageDown), registerMatchAudit: "pass (no data-fill / ambient micro-anims)", cliffDetector: { animElementCount: 22, maxSectionStaggerUnits: 0.4, maxParallaxVh: 30, activeInfiniteLoops: 2, verdict: pass }, screenshots: { desktopTop: stardust/validation/index-cinematic/cine-top.png, desktopMid: stardust/validation/index-cinematic/cine-mid.png, desktopDeep: stardust/validation/index-cinematic/cine-deep.png, mobile: stardust/validation/index-cinematic/cine-mobile.png } }
+  stardustVersion:   0.37.2
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="lenis.min.css">
+<title>Wholesale Blank Apparel, Hats &amp; Fleece | S&amp;S</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAABaUExURQAcKzpPWtja3Obn6MnN0dja3Z6nrZCboXOBimV0fo+bocnO0GV1foGPlSxCToGOlnOCibvBxXOBicnO0UhcZixCTx02Q7rBxYGOlVZoch01Q1docqy0uQ4pN3QCKnwAAACcSURBVHja5ZPbCsMgEESjZ82996ZNGv3/3ywiQsBNfiDnaWGHYUbZ6nz8Wm/B+uWj7zsyttP2LYATIbKU+wA4E4c7YEMhMECdxlpEpkKwAv6wAsAwmn2FJ/Gdd0ShITO0usQ0jmwTKp3rOD+IPI/i1oAta67re/NmqCVyfN0BsEuIBjegrwpSSxEBcNqPXyDzmvT4s3fgpDfnO5Y/wmYGQH0QAIMAAAAASUVORK5CYII=">
+<meta name="description" content="S&amp;S Activewear — wholesale blank apparel, hats and fleece. 80+ brands, 6M+ square feet of warehouse space, 99.9% order accuracy.">
+<link rel="preload" as="image" href="assets/media/home-hero-1400.jpg" imagesrcset="assets/media/home-hero-1280.jpg 1280w, assets/media/home-hero-1400.jpg 1400w" imagesizes="100vw" fetchpriority="high">
+<style>
+:root {
+  /* Type — DESIGN.md typography (Poppins, brand-inherited) */
+  --heading-font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --body-font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --heading-xxl: clamp(3.5rem, 9vw, 9rem);        /* display */
+  --heading-xl: clamp(2.25rem, 5vw, 4.5rem);      /* headline */
+  --heading-lg: clamp(1.5rem, 2.4vw, 2.375rem);   /* title */
+  --heading-md: clamp(1.25rem, 1.6vw, 1.5rem);    /* computed: title ÷ 1.333 */
+  --numeral: clamp(3rem, 6.5vw, 6.25rem);
+  --lead: clamp(1.125rem, 1.4vw, 1.375rem);
+  --body: 1.0625rem;
+  --body-sm: 0.875rem;
+  --label: 0.8125rem;
+  --line-height-heading: 1;
+  --line-height-body: 1.6;
+
+  /* Colour — DESIGN.md colors (role names in comments) */
+  --color-bg: #051c2c;      /* navy — default drench substrate */
+  --color-fg: #ffffff;      /* paper — text on the drench */
+  --color-accent: #dc3205;  /* signal-orange — action only */
+  --navy: #051c2c;
+  --navy-raised: #0a2a42;
+  --cobalt: #003da5;
+  --cobalt-bright: #1a50ae;
+  --orange: #dc3205;
+  --orange-deep: #841e03;
+  --orange-on-navy: #ff5a2a;
+  --slate: #4c5f71;
+  --mist: #ccd8ed;
+  --steel: #b7bfc6;
+  --paper: #ffffff;
+  --surface: #f2f2f2;
+  --rule: #ebebeb;
+
+  /* Space — DESIGN.md spacing (2xl computed: xl × 1.5) */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 40px;
+  --spacing-xl: 64px;
+  --spacing-2xl: 96px;
+  --section-padding: 64px;  /* balanced density */
+  --gutter: 24px;
+  --max-width: 1400px;      /* DESIGN.json extensions.breakpoints.containerMaxWidth (captured) */
+  --radius: 20px;           /* rounded.md */
+  --radius-sm: 10px;
+  --radius-pill: 40px;
+  --rule-on-navy: rgba(183, 191, 198, .22);   /* steel @ 22% */
+  --rule-on-cobalt: rgba(204, 216, 237, .4);  /* mist @ 40% */
+  --scrim-strong: rgba(5, 28, 44, .9);        /* navy @ 90% */
+
+  /* Motion (cinematic only) — DESIGN.json extensions.motion (kinetic-display) */
+  --ease-out-cubic: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out-quart: cubic-bezier(0.42, 0, 0, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --enter-duration: 800ms;
+  --enter-stagger: 110ms;
+  --letter-stagger: 50ms;
+  --marquee-duration: 30s;
+  --parallax-translate: 30;
+  --parallax-fade: 0.55;
+  --parallax-progress: 0;
+}
+@media (max-width: 1100px) { :root { --section-padding: 48px; } }
+@media (max-width: 768px) { :root { --section-padding: 32px; --gutter: 16px; } }
+
+@font-face { font-family: 'Poppins'; font-weight: 400; font-style: normal; font-display: swap; src: url('assets/fonts/poppins-400-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 500; font-style: normal; font-display: swap; src: url('assets/fonts/poppins-500-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; font-style: normal; font-display: swap; src: url('assets/fonts/poppins-600-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 700; font-style: normal; font-display: swap; src: url('assets/fonts/poppins-700-latin.woff2') format('woff2'); }
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; hanging-punctuation: first; }
+body { margin: 0; background: var(--color-bg); color: var(--color-fg); font: 400 var(--body)/var(--line-height-body) var(--body-font-family); -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--heading-font-family); text-wrap: balance; }
+p { text-wrap: pretty; }
+.wrap { width: 100%; max-width: var(--max-width); margin-inline: auto; padding-inline: var(--gutter); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+main:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+.on-paper :focus-visible { outline-color: var(--orange); }
+.skip { position: absolute; left: var(--gutter); top: -100px; z-index: 50; background: var(--paper); color: var(--navy); padding: 12px 20px; border-radius: var(--radius-pill); font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
+
+/* Mobile nav burger — base rule first (mobile-nav-collapse § Source order) */
+.ds-nav-burger { display: none; }
+
+/* Actions */
+.btn { display: inline-flex; align-items: center; gap: .7em; min-height: 56px; padding: 0 32px; border: 0; border-radius: var(--radius-pill); background: var(--orange); color: var(--paper); font: 600 var(--label)/1 var(--body-font-family); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color .2s ease; }
+.btn:hover { background: var(--orange-deep); }
+.btn .arrow { transition: transform .25s cubic-bezier(0.16, 1, 0.3, 1); }
+.btn:hover .arrow { transform: translateX(4px); }
+.textlink { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; text-decoration-color: currentColor; }
+.textlink:hover { text-decoration-color: var(--orange-on-navy); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
+
+/* Header — navy chrome, scrolls away (not sticky) */
+.site-header { position: relative; z-index: 10; background: var(--navy); color: var(--paper); }
+.header-util { display: flex; justify-content: flex-end; gap: 28px; padding-block: 10px; font-size: var(--body-sm); border-bottom: 1px solid var(--rule-on-navy); }
+.header-util a { text-decoration: none; color: var(--mist); }
+.header-util a:hover { color: var(--paper); text-decoration: underline; text-underline-offset: .3em; }
+.header-main { display: grid; grid-template-columns: auto minmax(240px, 520px) 1fr; align-items: center; gap: 40px; padding-block: 18px; }
+.brand-mark { color: var(--paper); text-decoration: none; display: inline-flex; }
+.brand-mark svg { width: 92px; height: auto; }
+.search { position: relative; display: flex; align-items: center; }
+.search input { width: 100%; height: 48px; padding: 0 60px 0 22px; border: 2px solid transparent; border-radius: var(--radius-pill); background: var(--paper); color: var(--navy); font: 400 var(--body) var(--body-font-family); }
+.search input::placeholder { color: var(--slate); }
+.search input:focus-visible { outline: 3px solid var(--orange-on-navy); outline-offset: 2px; }
+.search button { position: absolute; right: 2px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--orange); color: var(--paper); display: grid; place-items: center; cursor: pointer; }
+.search button:hover { background: var(--orange-deep); }
+.search button svg { width: 18px; height: 18px; }
+.ds-nav { justify-self: end; }
+.ds-nav ul { display: flex; gap: 6px; }
+.ds-nav a { display: block; padding: 10px 16px; border-radius: var(--radius-pill); font-weight: 600; font-size: var(--body); text-decoration: none; transition: background-color .2s ease; }
+.ds-nav a:hover { background: var(--navy-raised); }
+
+/* Hero — full-bleed dugout photo, navy scrim, poster headline */
+.hero { position: relative; isolation: isolate; min-height: min(calc(100svh - 190px), 860px); display: grid; align-items: end; overflow: clip; background: var(--navy); }
+.hero-media { position: absolute; inset: 0; z-index: -2; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(90deg, rgba(5, 28, 44, .88) 0%, rgba(5, 28, 44, .72) 46%, rgba(5, 28, 44, .25) 100%),
+  linear-gradient(0deg, var(--scrim-strong) 0%, rgba(5, 28, 44, 0) 55%); }
+.hero-copy { padding-block: 72px calc(var(--section-padding) + 16px); }
+.display { font-size: min(var(--heading-xxl), 14vh); font-weight: 700; line-height: .92; letter-spacing: -0.02em; text-transform: uppercase; max-width: 11ch; }
+.display .word { display: inline-block; }
+.hero-lede { margin-top: 32px; max-width: 52ch; font-size: var(--lead); line-height: 1.5; color: var(--paper); }
+.hero .actions { margin-top: 40px; }
+
+/* Proof — cobalt rising plate with the listing ledger */
+.proof { position: relative; z-index: 2; background: var(--cobalt); color: var(--paper); padding-block: var(--section-padding) 0; border-radius: var(--radius) var(--radius) 0 0; margin-top: -40px; }
+.proof-intro { display: grid; grid-template-columns: 7fr 5fr; gap: 48px 64px; align-items: end; }
+.headline { font-size: var(--heading-xl); font-weight: 700; line-height: 1; letter-spacing: -0.015em; }
+.proof-intro p { color: var(--mist); max-width: 52ch; }
+.ledger { margin-top: 72px; border-top: 2px solid var(--paper); }
+.ledger-head { display: grid; grid-template-columns: 4fr 8fr; gap: 24px 64px; padding-block: 28px; border-bottom: 1px solid var(--rule-on-cobalt); }
+.ledger-head h3 { font-size: var(--heading-lg); font-weight: 700; line-height: 1.1; }
+.ledger-head p { font-size: var(--lead); line-height: 1.45; max-width: 60ch; }
+.ledger-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+.fact { padding: 36px 32px 40px 0; border-bottom: 1px solid var(--rule-on-cobalt); }
+.fact + .fact { padding-left: 32px; border-left: 1px solid var(--rule-on-cobalt); }
+.fact:nth-child(4) { padding-left: 0; border-left: 0; }
+.fact-figure { display: flex; align-items: baseline; font-size: var(--numeral); font-weight: 700; line-height: .9; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.fact-figure .unit { font-size: .6em; letter-spacing: -0.01em; }
+.fact p { margin-top: 18px; max-width: 30ch; color: var(--mist); }
+.fact strong { color: var(--paper); font-weight: 600; }
+.proof-photo { margin-top: 0; aspect-ratio: 21 / 3; overflow: clip; }
+.proof-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; filter: brightness(1.45) contrast(1.12) saturate(1.1); }
+
+/* Brands — navy, the assortment wall */
+.brands { padding-block: calc(var(--section-padding) + 32px) var(--section-padding); }
+.brands-head { display: grid; grid-template-columns: minmax(0, auto) minmax(280px, 1fr); gap: 32px 64px; align-items: end; }
+.brands-head p { color: var(--mist); max-width: 52ch; }
+.brand-grid { margin-top: 56px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.brand-tile { position: relative; display: block; aspect-ratio: 8 / 3; background: var(--navy-raised); border: 1px solid var(--slate); border-radius: var(--radius); transition: background-color .2s ease, border-color .2s ease; }
+.brand-tile img { position: absolute; left: 18%; top: 22%; width: 64%; height: 56%; object-fit: contain; }
+.brand-tile:hover { background: var(--cobalt); border-color: var(--cobalt-bright); }
+.brands-more { margin-top: 32px; }
+
+/* Compare + voices — the paper evidence run */
+.on-paper { background: var(--paper); color: var(--navy); }
+.headline--sm { font-size: var(--heading-lg); line-height: 1.05; }
+.compare { padding-block: calc(var(--section-padding) + 32px) var(--section-padding); }
+.compare-head { display: grid; grid-template-columns: 7fr 5fr; gap: 32px 64px; align-items: end; }
+.compare-head p { color: var(--slate); max-width: 52ch; font-size: var(--lead); line-height: 1.45; }
+.vs { margin-top: 56px; }
+.vs-cols { display: grid; grid-template-columns: 5fr 7fr; align-items: center; padding-bottom: 16px; }
+.vs-cols p { font-size: var(--heading-md); font-weight: 600; color: var(--slate); }
+.vs-cols .vs-us { padding-left: 40px; color: var(--cobalt); }
+.vs-cols .vs-us svg { width: 64px; height: auto; }
+.vs-row { display: grid; grid-template-columns: 5fr 7fr; border-top: 1px solid var(--rule); }
+.vs-row:last-child { border-bottom: 1px solid var(--rule); }
+.vs-alt, .vs-ss { display: grid; grid-template-columns: 28px 1fr; gap: 4px 16px; padding: 28px 32px 28px 0; }
+.vs-alt h3, .vs-ss h3 { margin: 0; font-size: var(--heading-md); font-weight: 600; line-height: 1.2; }
+.vs-alt h3 { color: var(--slate); }
+.vs-alt p { grid-column: 2; color: var(--slate); }
+.vs-ss { padding-left: 40px; background: var(--cobalt); color: var(--paper); }
+.vs-cols + .vs-row .vs-ss { border-radius: var(--radius) var(--radius) 0 0; }
+.vs-row:last-child .vs-ss { border-radius: 0 0 var(--radius) var(--radius); }
+.vs-ss p { grid-column: 2; color: var(--mist); }
+.vs-glyph { width: 24px; height: 24px; margin-top: 4px; }
+
+.voices { padding-block: var(--section-padding) calc(var(--section-padding) + 32px); }
+.voice-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 2px solid var(--navy); }
+.voice { display: flex; flex-direction: column; gap: 28px; padding: 40px 48px 44px 0; border-bottom: 1px solid var(--rule); }
+.voice:nth-child(even) { padding: 40px 0 44px 48px; border-left: 1px solid var(--rule); }
+.voice blockquote p { font-size: var(--heading-md); font-weight: 500; line-height: 1.4; color: var(--navy); }
+.voice figcaption { margin-top: auto; display: flex; align-items: center; gap: 20px; }
+.voice figcaption img { width: 106px; height: auto; }
+.voice cite { font-style: normal; font-weight: 600; display: block; }
+.voice .since { display: block; color: var(--slate); font-size: var(--body-sm); }
+
+/* Closing — one account ask */
+.closing { display: grid; grid-template-columns: 7fr 5fr; min-height: 640px; }
+.closing-copy { padding: calc(var(--section-padding) + 32px) 64px var(--section-padding) max(var(--gutter), calc((100vw - var(--max-width)) / 2 + var(--gutter))); display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.closing-copy > p { color: var(--mist); max-width: 46ch; font-size: var(--lead); line-height: 1.45; }
+.get-started { margin-top: 28px; padding-top: 32px; border-top: 2px solid var(--paper); display: grid; gap: 20px; }
+.get-started h3 { font-size: var(--numeral); font-weight: 700; line-height: .92; letter-spacing: -0.02em; }
+.get-started p { font-size: var(--lead); line-height: 1.45; }
+.get-started p { color: var(--mist); }
+.closing-media { position: relative; min-height: 360px; }
+.closing-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Footer */
+.site-footer { background: var(--navy); color: var(--paper); padding-top: var(--section-padding); border-top: 1px solid var(--rule-on-navy); overflow: clip; }
+.footer-grid { display: grid; grid-template-columns: repeat(3, 1fr) 1.4fr; gap: 40px; }
+.footer-grid h2 { font-size: var(--label); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--steel); margin-bottom: 16px; }
+.footer-grid li a { display: inline-block; padding-block: 10px; color: var(--paper); text-decoration: none; }
+.footer-grid li a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.newsletter p { color: var(--mist); margin-bottom: 16px; }
+.newsletter .field { display: flex; gap: 8px; }
+.newsletter input { flex: 1; min-width: 0; height: 48px; padding: 0 20px; border: 0; border-radius: var(--radius-pill); background: var(--paper); color: var(--navy); font: 400 var(--body) var(--body-font-family); }
+.newsletter input::placeholder { color: var(--slate); }
+.newsletter .btn { min-height: 48px; padding: 0 24px; }
+.social { margin-top: 28px; display: flex; gap: 8px; }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--navy-raised); }
+.social a:hover { background: var(--cobalt); }
+.social svg { width: 20px; height: 20px; fill: currentColor; }
+.lang { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--body-sm); color: var(--mist); }
+.lang a { color: var(--mist); }
+.legal { margin-top: 56px; padding-block: 20px; border-top: 1px solid var(--rule-on-navy); display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: var(--body-sm); color: var(--mist); }
+.legal a { color: var(--mist); text-decoration: none; }
+.legal-btn { padding: 0; border: 0; background: none; color: var(--mist); font: inherit; cursor: pointer; }
+.legal-btn:hover { color: var(--paper); text-decoration: underline; }
+.legal a:hover { color: var(--paper); text-decoration: underline; }
+.site-footer__wordmark { color: var(--navy-raised); max-width: var(--max-width); margin: 24px auto 0; padding: 0 var(--gutter) 32px; }
+.site-footer__wordmark svg { width: 100%; height: auto; }
+
+/* Responsive */
+@media (min-width: 1101px) { .display { font-size: max(min(var(--heading-xxl), 14vh), 8.3vw); } }
+@media (min-width: 1101px) and (max-height: 820px) { .hero-copy { padding-top: 40px; } }
+@media (max-width: 1100px) {
+  .header-main { grid-template-columns: auto 1fr; }
+  .ds-nav { grid-column: 1 / -1; justify-self: start; margin-left: -16px; }
+  .proof-intro, .brands-head, .compare-head { grid-template-columns: 1fr; }
+  .ledger-head { grid-template-columns: 1fr; }
+  .ledger-grid { grid-template-columns: repeat(2, 1fr); }
+  .fact:nth-child(n) { padding-left: 0; border-left: 0; }
+  .fact:nth-child(even) { padding-left: 32px; border-left: 1px solid var(--rule-on-cobalt); }
+  .brand-grid { grid-template-columns: repeat(4, 1fr); }
+  .closing { grid-template-columns: 1fr; }
+  .closing-copy { padding: var(--section-padding) var(--gutter); }
+  .closing-media { order: -1; min-height: 0; aspect-ratio: 16 / 9; }
+  .footer-grid { grid-template-columns: repeat(3, 1fr); }
+  .newsletter { grid-column: 1 / -1; }
+}
+@media (max-width: 768px) {
+  .header-util { display: none; }
+  .header-main { grid-template-columns: 1fr auto; gap: 16px; padding-block: 14px; }
+  .brand-mark svg { width: 76px; }
+  .search { grid-column: 1 / -1; grid-row: 2; }
+  .ds-nav-burger { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 1px solid var(--slate); border-radius: var(--radius-pill); background: transparent; color: var(--paper); font: 600 var(--label) var(--body-font-family); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .ds-nav-burger-icon { width: 18px; height: 12px; border-block: 2px solid currentColor; position: relative; }
+  .ds-nav-burger-icon::after { content: ""; position: absolute; left: 0; right: 0; top: 3px; border-top: 2px solid currentColor; }
+  .ds-nav { display: none; grid-column: 1 / -1; margin: 0; }
+  .site-header.is-open .ds-nav { display: block; }
+  .ds-nav ul { flex-direction: column; gap: 0; }
+  .ds-nav a { padding: 14px 0; border-radius: 0; border-bottom: 1px solid var(--rule-on-navy); font-size: var(--lead); }
+  .ds-nav .nav-util { display: block; }
+  .hero { min-height: 0; }
+  .hero-media img { object-position: 72% 30%; }
+  .hero-copy { padding-block: 200px var(--section-padding); }
+  .hero::before { background: linear-gradient(0deg, rgba(5, 28, 44, .94) 0%, rgba(5, 28, 44, .8) 55%, rgba(5, 28, 44, .35) 100%); }
+  .proof { margin-top: -20px; }
+  .ledger { margin-top: 48px; }
+  .ledger-grid { grid-template-columns: 1fr 1fr; }
+  .fact:nth-child(n) { padding: 24px 16px 24px 0; border-left: 0; }
+  .fact:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--rule-on-cobalt); }
+  .fact-figure { font-size: var(--heading-xl); }
+  .fact p { margin-top: 12px; font-size: var(--body-sm); }
+  .proof-photo { aspect-ratio: 3 / 1; }
+  .brand-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .vs-cols { display: none; }
+  .vs-row { grid-template-columns: 1fr; border-top: 0; margin-top: 16px; }
+  .vs-row:last-child { border-bottom: 0; }
+  .vs-alt { padding: 0 0 20px; }
+  .vs-ss, .vs-cols + .vs-row .vs-ss, .vs-row:last-child .vs-ss { padding: 24px 20px; border-radius: var(--radius); }
+  .vs-alt::before { content: "The Alternative" / ""; grid-column: 1 / -1; font-size: var(--label); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--slate); }
+  .voice-grid { grid-template-columns: 1fr; }
+  .voice, .voice:nth-child(even) { padding: 32px 0; border-left: 0; }
+  .get-started { padding-top: 24px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 769px) { .ds-nav .nav-util { display: none; } }
+@media (max-width: 480px) {
+  .ledger-grid { grid-template-columns: 1fr; }
+  .fact:nth-child(n) { padding: 24px 0; border-left: 0; }
+  .fact-figure { font-size: var(--numeral); }
+  .fact p { font-size: var(--body); }
+  .brand-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; }
+  .newsletter .field { flex-direction: column; }
+  .newsletter input { flex: none; }
+  .actions { gap: 16px 24px; }
+}
+
+/* ── Cinematic layer · kinetic-display register ─────────────────────────── */
+/* Hero photo extends below the fold so the parallax pull never exposes the ground */
+@media (min-width: 768px) { .hero-marquee { bottom: -32vh; will-change: transform; } }
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) { .post-hero { will-change: transform; } }
+
+/* Hero title: words rise out of a mask on load (once, CSS only, ends visible) */
+@keyframes wordRise { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes enterUp { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+.hero-title .word { overflow: clip; vertical-align: top; padding-bottom: .04em; margin-bottom: -.04em; }
+.hero-title .word > span { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title .word > span { animation: wordRise var(--enter-duration) var(--ease-expo) both; }
+  .hero-title .word:nth-child(2) > span { animation-delay: calc(var(--enter-stagger) * 1); }
+  .hero-title .word:nth-child(3) > span { animation-delay: calc(var(--enter-stagger) * 2); }
+  .hero-title .word:nth-child(4) > span { animation-delay: calc(var(--enter-stagger) * 3); }
+  .hero-enter { animation: enterUp 700ms var(--ease-out-cubic) 420ms both; }
+  .hero-enter--2 { animation-delay: 540ms; }
+}
+
+/* Section heads: word wipes are driven by the runtime (.display-head .word) */
+.display-head .word { display: inline-block; }
+.display-head { overflow: clip; padding-bottom: .06em; }
+
+/* Ledger numerals: split-flap digits hold their width while cycling */
+[data-flip] { display: inline-block; }
+
+/* Brand signage belt — two rows, opposite directions; the static grid is the rest state */
+.brands .brand-grid { display: none; }
+.marquee { position: relative; margin-top: 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.marquee__row { min-width: 0; }
+.marquee__row { display: flex; gap: 12px; overflow: clip; mask-image: linear-gradient(90deg, transparent, var(--navy) 6%, var(--navy) 94%, transparent); }
+.marquee__track { flex: none; display: flex; gap: 12px; }
+.marquee__track .brand-tile { width: 216px; }
+@keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(calc(-100% - 12px)); } }
+.marquee__track { animation: marqueeScroll var(--marquee-duration) linear infinite; }
+.marquee__row--rtl .marquee__track { animation-direction: reverse; }
+.marquee:hover .marquee__track, .marquee.is-paused .marquee__track { animation-play-state: paused; }
+/* Keyboard focus on a logo turns the belt into a still, wrapped grid so every focused logo is on screen */
+.marquee:has(.brand-tile:focus-visible) .marquee__row { flex-wrap: wrap; overflow: visible; mask-image: none; }
+.marquee:has(.brand-tile:focus-visible) .marquee__track { flex: 1 1 100%; flex-wrap: wrap; animation: none; transform: none; }
+.marquee:has(.brand-tile:focus-visible) .marquee__dup { display: none; }
+.marquee__toggle { justify-self: end; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid var(--slate); border-radius: var(--radius-pill); background: transparent; color: var(--paper); font: 600 var(--label) var(--body-font-family); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.marquee__toggle:hover { background: var(--navy-raised); }
+.marquee__toggle-play { display: none; }
+.marquee__toggle[aria-pressed="true"] .marquee__toggle-play { display: inline; }
+.marquee__toggle[aria-pressed="true"] .marquee__toggle-pause { display: none; }
+@media (max-width: 768px) {
+  .marquee__track { animation-duration: calc(var(--marquee-duration) * 2); }
+  .marquee__track .brand-tile { width: 168px; }
+}
+
+/* Footer wordmark wipe-up is driven by the runtime (.site-footer__wordmark) */
+
+/* Reduced motion: everything rests — belt becomes the static grid */
+@media (prefers-reduced-motion: reduce) {
+  .marquee { display: none; }
+  .brands .brand-grid { display: grid; }
+  .marquee__track { animation: none; }
+  .hero-marquee, .post-hero { transform: none !important; }
+}
+
+</style>
+<noscript><style>
+  [data-anim], [data-tile-anim], [data-split] span { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+  .word { clip-path: none !important; transform: none !important; }
+  [data-parallax], .hero-marquee, .post-hero { transform: none !important; }
+  .marquee { display: none !important; } .brands .brand-grid { display: grid !important; }
+  .site-footer__wordmark { clip-path: none !important; }
+</style><style>@media (max-width: 768px) { .ds-nav { display: block; } .ds-nav-burger { display: none; } }</style></noscript>
+</head>
+<body>
+<!--
+THESIS: S&S proves itself by scale and precision, so the page is a drenched freight poster over a listing sheet — it refuses the eight even white bands and the stat-grid-over-photo the category ships.
+OWN-WORLD: S&S navy and cobalt flood whole planes; orange appears only where a buyer acts; Poppins at poster scale, uppercase display, hairline-ruled ledgers, 20px tiles, flat planes, real dugout / warehouse / press photography under navy scrims.
+STORY: A trade buyer sees S&S is the partner with the stock, reach and accuracy (six published numbers, 80+ brands, four real customers) and opens a trade account — or logs in and searches.
+FIRST VIEWPORT: navy header with search and five catalogue links; full-bleed dugout photo; TAKE YOUR VISION FURTHER at ~126px (capped at 14vh), left, three lines; lede; orange Get Started + Log in text link; the cobalt proof plate's edge rising at the fold.
+FORM: listing-ledger poster, #1 of the shape brief's alternatives; staging: rising plates. Concept roll waived — the user pinned the direction (via stardust direct) and is unreachable; seed key: stardust 0bcc1cf6 (1930s × ceramic transfer × real-estate listing).
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ss-mark" viewBox="0 0 237 90"><path fill="currentColor" d="M43.32 34.88C27.62 32.01 23.07 29.48 23.07 23.62C23.07 20.04 25.11 14.03 38.75 14.03C52.39 14.03 56.04 19.33 57.52 24.16H77.04C76.16 17.55 70.83 0 39.41 0C17.49 0 3.33 10.08 3.33 25.68C3.33 42.32 17.17 48.14 37.95 51.76C55.1 54.73 60.6 57.95 60.6 65.03C60.6 72.11 54.74 75.55 42.67 75.55C29.89 75.55 22.52 71.57 19.51 63.04H0C3.24 80.16 17.65 89.57 40.7 89.57C65.96 89.57 80.46 79.84 80.46 62.87C80.46 52.15 77.59 41.16 43.32 34.89V34.88Z"/><path fill="currentColor" d="M199.73 34.88C184.03 32.01 179.48 29.48 179.48 23.62C179.48 20.04 181.52 14.03 195.16 14.03C208.8 14.03 212.45 19.33 213.93 24.16H233.45C232.57 17.55 227.24 0 195.82 0C173.9 0 159.74 10.08 159.74 25.68C159.74 42.32 173.58 48.14 194.36 51.76C211.5 54.73 217.01 57.95 217.01 65.03C217.01 72.11 211.15 75.55 199.08 75.55C186.3 75.55 178.93 71.57 175.92 63.04H156.42C159.66 80.16 174.07 89.57 197.12 89.57C222.38 89.57 236.88 79.84 236.88 62.87C236.88 52.15 234.01 41.16 199.74 34.89L199.73 34.88Z"/><path fill="currentColor" d="M93.5601 83.95H146.71V72.41H93.5601V83.95Z"/><path fill="currentColor" d="M116.01 53.13C110.57 53.9 105.44 50.69 104.56 45.99C103.98 42.87 105.44 39.77 108.37 37.88L108.71 37.66L121.63 50.49C120.15 51.9 118.22 52.81 116.01 53.13ZM134.73 48.86V41.69H141.08V31.65H124.48V38.94L112.45 26.21C111.85 25.56 110.91 24.53 110.78 24.35C109.52 22.73 108.99 21.27 109.21 20.02C109.57 17.99 111.32 17.03 112.32 16.64C115.16 15.53 119.54 15.79 121.31 17.94C122.19 19 122.62 19.9 122.68 20.15L122.86 20.85L133.43 20.77L133.37 19.8C132.94 13.1 127.42 7.98002 119.63 7.06002C115.57 6.59002 105.6 6.28002 100.55 13.68C98.3601 16.88 97.7601 21.19 98.9801 24.94C99.4901 26.5 100.27 27.89 101.32 29.08C95.1 33.47 92.0801 40.55 93.4101 47.68C95.1301 56.87 103.78 63.75 113.99 64.06C114.23 64.07 114.46 64.07 114.7 64.07C115.81 64.07 116.93 63.99 118.03 63.84C122.47 63.2 126.48 61.37 129.64 58.52L133.54 62.39H147.12L134.73 48.86Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="m7 7 10 10M17 7 7 17"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="nav" data-section="header" data-intent="navigate and search" data-layout="contained" data-nav-collapse="hamburger">
+  <nav class="wrap header-util" aria-label="Account and help">
+    <a href="https://www.ssactivewear.com/myaccount/trackyourorder">Track Your Order</a>
+    <a href="https://www.ssactivewear.com/helpcenter">Help Center</a>
+    <a href="https://www.ssactivewear.com/myaccount/login">Log in</a>
+    <a href="https://www.ssactivewear.com/myaccount/register">Register</a>
+  </nav>
+  <div class="wrap header-main">
+    <a class="brand-mark" href="https://www.ssactivewear.com/" aria-label="S&amp;S Activewear home"><svg viewBox="0 0 237 90" aria-hidden="true"><use href="#ss-mark"/></svg></a>
+    <form class="search" role="search" action="#" onsubmit="return false">
+      <label class="sr-only" for="q">Style # or Keyword</label>
+      <input id="q" name="q" type="search" placeholder="Style # or Keyword" autocomplete="off">
+      <button type="submit" aria-label="Search"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+    </form>
+    <button class="ds-nav-burger" type="button" aria-expanded="false" aria-controls="ds-nav-list"><span class="ds-nav-burger-icon" aria-hidden="true"></span>Menu</button>
+    <nav class="ds-nav" id="ds-nav-list" aria-label="Main">
+      <ul>
+        <li><a href="https://www.ssactivewear.com/categories">Shop</a></li>
+        <li><a href="https://www.ssactivewear.com/brands">Brands</a></li>
+        <li><a href="https://www.ssactivewear.com/ps/sale">Sale</a></li>
+        <li><a href="https://www.ssactivewear.com/ps/new">Explore</a></li>
+        <li><a href="https://www.ssactivewear.com/marketing">Resources</a></li>
+        <li class="nav-util"><a href="https://www.ssactivewear.com/myaccount/trackyourorder">Track Your Order</a></li>
+        <li class="nav-util"><a href="https://www.ssactivewear.com/helpcenter">Help Center</a></li>
+        <li class="nav-util"><a href="https://www.ssactivewear.com/myaccount/login">Log in</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero hero-marquee-host" data-section="hero" data-intent="emotional hook + primary action" data-layout="full-bleed" data-media="image">
+    <div class="hero-media hero-marquee" data-parallax>
+      <img src="assets/media/home-hero-1400.jpg" srcset="assets/media/home-hero-1280.jpg 1280w, assets/media/home-hero-1400.jpg 1400w" sizes="100vw" width="1400" height="700" alt="Youth baseball players in blue uniforms and caps sitting in a dugout" loading="eager" fetchpriority="high">
+    </div>
+    <div class="wrap hero-copy">
+      <h1 class="display hero-title"><span class="word"><span>TAKE</span></span> <span class="word"><span>YOUR</span></span> <span class="word"><span>VISION</span></span> <span class="word"><span>FURTHER</span></span></h1>
+      <p class="hero-lede hero-enter">Welcome to S&amp;S. We make everything about branded merchandise easier, faster, and smarter. It’s all here: the industry’s largest product assortment, smarter technology, faster fulfillment, and innovation built around your needs.</p>
+      <div class="actions hero-enter hero-enter--2">
+        <a class="btn" href="https://www.ssactivewear.com/myaccount/register">Get Started <svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="textlink" href="https://www.ssactivewear.com/myaccount/login">Log in</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof post-hero" data-section="proof" data-intent="prove scale" data-layout="grid" data-items="6" data-media="image" aria-labelledby="proof-h">
+    <div class="wrap">
+      <div class="proof-intro">
+        <h2 class="headline display-head" id="proof-h"><span class="word">S&amp;S</span> <span class="word">is</span> <span class="word">leading</span> <span class="word">the</span> <span class="word">future</span> <span class="word">of</span> <span class="word">branded</span> <span class="word">merchandise.</span></h2>
+        <p data-anim>We challenge what’s possible, move fast, and innovate relentlessly to help our customers win. We’ve built our business by listening closely to the people we serve, understanding the pressures they face and the speed they need. Those insights have driven us to invest in industry-leading technology and smarter solutions designed 100% around their success.</p>
+      </div>
+      <div class="ledger">
+        <div class="ledger-head">
+          <h3 data-split aria-label="The result?">The result?</h3>
+          <p data-anim>The industry’s best inventory. Supply chain excellence. Responsive customer service. And business tools that give them a nonstop advantage.</p>
+        </div>
+        <dl class="ledger-grid band">
+          <div class="fact" data-anim><dt class="fact-figure"><span class="sr-only">80+</span><span data-flip="80" aria-hidden="true">80</span><span class="unit" aria-hidden="true">+</span></dt><dd><p><strong>brands</strong> — the industry’s largest inventory.</p></dd></div>
+          <div class="fact" data-anim><dt class="fact-figure"><span class="sr-only">6M+</span><span data-flip="6" aria-hidden="true">6</span><span class="unit" aria-hidden="true">M+</span></dt><dd><p><strong>square feet</strong> of warehouse space.</p></dd></div>
+          <div class="fact" data-anim><dt class="fact-figure"><span class="sr-only">99%</span><span data-flip="99" aria-hidden="true">99</span><span class="unit" aria-hidden="true">%</span></dt><dd><p>of the <strong>U.S. and Canada</strong> within two-day reach.</p></dd></div>
+          <div class="fact" data-anim><dt class="fact-figure"><span class="sr-only">46</span><span data-flip="46" aria-hidden="true">46</span></dt><dd><p><strong>states</strong> in the contiguous U.S. covered by one-day delivery.</p></dd></div>
+          <div class="fact" data-anim><dt class="fact-figure"><span class="sr-only">99.9%</span><span data-flip="99" aria-hidden="true">99</span><span class="unit" aria-hidden="true">.9%</span></dt><dd><p><strong>order accuracy</strong> — the lowest error rate in the industry.</p></dd></div>
+          <div class="fact" data-anim><dt class="fact-figure"><span class="sr-only">12.3M</span><span data-flip="12" aria-hidden="true">12</span><span class="unit" aria-hidden="true">.3M</span></dt><dd><p><strong>orders fulfilled</strong> in 2025. One order fulfilled every 2.6 seconds.</p></dd></div>
+        </dl>
+      </div>
+    </div>
+    <figure class="proof-photo">
+      <img src="assets/media/warehouse-1400.jpg" srcset="assets/media/warehouse-900.jpg 900w, assets/media/warehouse-1400.jpg 1400w" sizes="100vw" width="1400" height="552" alt="Rows of stacked boxes in a warehouse" loading="lazy" decoding="async">
+    </figure>
+  </section>
+  <section class="brands" data-section="brands" data-intent="show assortment breadth" data-layout="edge-to-edge" data-items="12" aria-labelledby="brands-h">
+    <div class="wrap">
+      <div class="brands-head">
+        <h2 class="headline display-head" id="brands-h"><span class="word">Nobody</span> <span class="word">carries</span> <span class="word">more.</span><br><span class="word">Nobody</span> <span class="word">curates</span> <span class="word">better.</span></h2>
+        <p data-anim>With 80+ brands spanning every category, occasion, and price point — basics, fashion, performance, premium and owned brands built for every budget — the depth of the S&amp;S assortment offers the best selection in the industry.</p>
+      </div>
+      <ul class="brand-grid brand-belt" aria-label="Featured brands">
+        <li><a class="brand-tile" href="https://www.ssactivewear.com/ps/adidas"><img src="assets/media/brands/adidas.svg" alt="adidas" width="128" height="48" loading="lazy"></a></li>
+        <li><a class="brand-tile" href="https://www.ssactivewear.com/ps/american_apparel"><img src="assets/media/brands/american_apparel.svg" alt="American Apparel" width="128" height="48" loading="lazy"></a></li>
+        <li><a class="brand-tile" href="https://www.ssactivewear.com/ps/waterproof"><img src="assets/media/brands/waterproof.svg" alt="Weatherproof" width="256" height="40" loading="lazy"></a></li>
+        <li><a class="brand-tile" href="https://www.ssactivewear.com/ps/richardson"><img src="assets/media/brands/richardson.svg" alt="Richardson" width="128" height="48" loading="lazy"></a></li>
+        <li><a class="brand-tile" href="https://www.ssactivewear.com/ps/tultex"><img src="assets/media/brands/tultex.svg" alt="Tultex" width="128" height="48" loading="lazy"></a></li>
+        <li><a class="brand-tile" href="https://www.ssactivewear.com/ps/columbia"><img src="assets/media/brands/columbia.svg" alt="Columbia" width="128" height="48" loading="lazy"></a></li>
+        <li><a class="brand-tile" href="https://www.ssactivewear.com/ps/independent_trading_co"><img src="assets/media/brands/independent_trading_co.svg" alt="Independent Trading Co." width="128" height="48" loading="lazy"></a></li>
+        <li><a class="brand-tile" href="https://www.ssactivewear.com/ps/m_o"><img src="assets/media/brands/m_o.svg" alt="M&amp;O" width="197" height="96" loading="lazy"></a></li>
+        <li><a class="brand-tile" href="https://www.ssactivewear.com/ps/next_level"><img src="assets/media/brands/next_level.svg" alt="Next Level Apparel" width="128" height="48" loading="lazy"></a></li>
+        <li><a class="brand-tile" href="https://www.ssactivewear.com/ps/locale"><img src="assets/media/brands/locale.svg" alt="LOCALE" width="256" height="63" loading="lazy"></a></li>
+        <li><a class="brand-tile" href="https://www.ssactivewear.com/ps/harriton"><img src="assets/media/brands/harriton.svg" alt="Harriton" width="375" height="56" loading="lazy"></a></li>
+        <li><a class="brand-tile" href="https://www.ssactivewear.com/ps/econscious"><img src="assets/media/brands/econscious.svg" alt="econscious" width="256" height="42" loading="lazy"></a></li>
+      </ul>
+      <div class="marquee" role="region" aria-label="Featured brands, moving">
+      <div class="marquee__row marquee__row--ltr"><ul class="marquee__track"><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/adidas"><img src="assets/media/brands/adidas.svg" alt="adidas" width="128" height="48" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/american_apparel"><img src="assets/media/brands/american_apparel.svg" alt="American Apparel" width="128" height="48" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/waterproof"><img src="assets/media/brands/waterproof.svg" alt="Weatherproof" width="256" height="40" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/richardson"><img src="assets/media/brands/richardson.svg" alt="Richardson" width="128" height="48" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/tultex"><img src="assets/media/brands/tultex.svg" alt="Tultex" width="128" height="48" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/columbia"><img src="assets/media/brands/columbia.svg" alt="Columbia" width="128" height="48" loading="lazy"></a></li></ul><ul class="marquee__track marquee__dup" aria-hidden="true"><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/adidas" tabindex="-1"><img src="assets/media/brands/adidas.svg" alt="" width="128" height="48" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/american_apparel" tabindex="-1"><img src="assets/media/brands/american_apparel.svg" alt="" width="128" height="48" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/waterproof" tabindex="-1"><img src="assets/media/brands/waterproof.svg" alt="" width="256" height="40" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/richardson" tabindex="-1"><img src="assets/media/brands/richardson.svg" alt="" width="128" height="48" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/tultex" tabindex="-1"><img src="assets/media/brands/tultex.svg" alt="" width="128" height="48" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/columbia" tabindex="-1"><img src="assets/media/brands/columbia.svg" alt="" width="128" height="48" loading="lazy"></a></li></ul></div>
+      <div class="marquee__row marquee__row--rtl"><ul class="marquee__track"><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/independent_trading_co"><img src="assets/media/brands/independent_trading_co.svg" alt="Independent Trading Co." width="128" height="48" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/m_o"><img src="assets/media/brands/m_o.svg" alt="M&amp;O" width="197" height="96" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/next_level"><img src="assets/media/brands/next_level.svg" alt="Next Level Apparel" width="128" height="48" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/locale"><img src="assets/media/brands/locale.svg" alt="LOCALE" width="256" height="63" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/harriton"><img src="assets/media/brands/harriton.svg" alt="Harriton" width="375" height="56" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/econscious"><img src="assets/media/brands/econscious.svg" alt="econscious" width="256" height="42" loading="lazy"></a></li></ul><ul class="marquee__track marquee__dup" aria-hidden="true"><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/independent_trading_co" tabindex="-1"><img src="assets/media/brands/independent_trading_co.svg" alt="" width="128" height="48" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/m_o" tabindex="-1"><img src="assets/media/brands/m_o.svg" alt="" width="197" height="96" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/next_level" tabindex="-1"><img src="assets/media/brands/next_level.svg" alt="" width="128" height="48" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/locale" tabindex="-1"><img src="assets/media/brands/locale.svg" alt="" width="256" height="63" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/harriton" tabindex="-1"><img src="assets/media/brands/harriton.svg" alt="" width="375" height="56" loading="lazy"></a></li><li><a class="brand-tile" href="https://www.ssactivewear.com/ps/econscious" tabindex="-1"><img src="assets/media/brands/econscious.svg" alt="" width="256" height="42" loading="lazy"></a></li></ul></div>
+        <button class="marquee__toggle" type="button" aria-pressed="false" aria-label="Pause brand belt"><span class="marquee__toggle-pause" aria-hidden="true">Pause</span><span class="marquee__toggle-play" aria-hidden="true">Play</span></button>
+      </div>
+      <p class="brands-more" data-anim><a class="textlink" href="https://www.ssactivewear.com/brands">Shop All Brands</a></p>
+    </div>
+  </section>
+
+  <div class="on-paper">
+    <section class="compare" data-section="compare" data-intent="differentiate" data-layout="grid" data-items="5" aria-labelledby="compare-h">
+      <div class="wrap">
+        <div class="compare-head">
+          <h2 class="headline display-head" id="compare-h"><span class="word">What</span> <span class="word">Sets</span> <span class="word">S&amp;S</span> <span class="word">Apart</span></h2>
+          <p data-anim>The partner you need for deep inventory, fast fulfillment, and innovative tools that keep you in total control.</p>
+        </div>
+        <div class="vs" role="list">
+          <div class="vs-cols" aria-hidden="true"><p>The Alternative</p><p class="vs-us">vs. <svg viewBox="0 0 237 90" style="display:inline-block;vertical-align:middle"><use href="#ss-mark"/></svg></p></div>
+          <div class="vs-row" role="listitem" data-anim>
+            <div class="vs-alt"><svg class="vs-glyph" aria-hidden="true"><use href="#i-x"/></svg><h3><span class="sr-only">The Alternative: </span>Inventory gaps</h3><p>Out-of-stocks, limited depth, and too many compromises.</p></div>
+            <div class="vs-ss"><svg class="vs-glyph" aria-hidden="true"><use href="#i-check"/></svg><h3><span class="sr-only">S&amp;S: </span>Consistent inventory that keeps up</h3><p>The styles, the brands and the inventory depth you need, when you need them.</p></div>
+          </div>
+          <div class="vs-row" role="listitem" data-anim>
+            <div class="vs-alt"><svg class="vs-glyph" aria-hidden="true"><use href="#i-x"/></svg><h3><span class="sr-only">The Alternative: </span>Slow to move</h3><p>Delays, rigid processes, and timelines that don’t match demand.</p></div>
+            <div class="vs-ss"><svg class="vs-glyph" aria-hidden="true"><use href="#i-check"/></svg><h3><span class="sr-only">S&amp;S: </span>Speed you can count on</h3><p>Operational efficiency and a solid supply chain to deliver your orders faster.</p></div>
+          </div>
+          <div class="vs-row" role="listitem" data-anim>
+            <div class="vs-alt"><svg class="vs-glyph" aria-hidden="true"><use href="#i-x"/></svg><h3><span class="sr-only">The Alternative: </span>Too hard to do business</h3><p>Clunky tools, limited visibility, and extra friction every step.</p></div>
+            <div class="vs-ss"><svg class="vs-glyph" aria-hidden="true"><use href="#i-check"/></svg><h3><span class="sr-only">S&amp;S: </span>Tools that put control in your hands</h3><p>Real-time inventory, streamlined ordering, and business tools designed to help you work smarter.</p></div>
+          </div>
+          <div class="vs-row" role="listitem" data-anim>
+            <div class="vs-alt"><svg class="vs-glyph" aria-hidden="true"><use href="#i-x"/></svg><h3><span class="sr-only">The Alternative: </span>Support without substance</h3><p>Generic service, limited expertise, and little strategic help</p></div>
+            <div class="vs-ss"><svg class="vs-glyph" aria-hidden="true"><use href="#i-check"/></svg><h3><span class="sr-only">S&amp;S: </span>Support from industry experts</h3><p>Responsive customer service backed by real expertise in apparel, brands, and decoration.</p></div>
+          </div>
+          <div class="vs-row" role="listitem" data-anim>
+            <div class="vs-alt"><svg class="vs-glyph" aria-hidden="true"><use href="#i-x"/></svg><h3><span class="sr-only">The Alternative: </span>Not built to scale</h3><p>Inconsistent fulfillment and unreliable support as your business grows.</p></div>
+            <div class="vs-ss"><svg class="vs-glyph" aria-hidden="true"><use href="#i-check"/></svg><h3><span class="sr-only">S&amp;S: </span>A partner built for your growth</h3><p>Ready to help you scale your business with dependable fulfillment, national reach, and dedicated support.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="voices" data-section="voices" data-intent="build trust" data-layout="grid" data-items="4" aria-labelledby="voices-h">
+      <div class="wrap">
+        <h2 class="headline headline--sm display-head" id="voices-h"><span class="word">What</span> <span class="word">Our</span> <span class="word">Customers</span> <span class="word">Are</span> <span class="word">Saying</span></h2>
+        <div class="voice-grid">
+          <figure class="voice" data-anim>
+            <blockquote><p>“S&amp;S’ products help me serve my customers from resorts to construction workers to landscapers. Having such a huge array of products is why I use S&amp;S so often.”</p></blockquote>
+            <figcaption><img src="assets/media/natural_tease.png" alt="Natural Tease logo" width="106" height="37" loading="lazy"><span><cite>Michelle Diaz, Natural Tease</cite><span class="since">Customer since 2013</span></span></figcaption>
+          </figure>
+          <figure class="voice" data-anim>
+            <blockquote><p>“S&amp;S is right beside us in every growth opportunity we see. They listen to us as the customer and allow us to grow alongside them.”</p></blockquote>
+            <figcaption><img src="assets/media/topshelf_printers.png" alt="Topshelf Printers logo" width="106" height="40" loading="lazy"><span><cite>Blake Burroughs, Topshelf Printers</cite><span class="since">Customer since 2011</span></span></figcaption>
+          </figure>
+          <figure class="voice" data-anim>
+            <blockquote><p>“S&amp;S has given us the confidence to go after larger opportunities through technology and their people. We have confidence in the people that we’re working with and the technology that they’ve developed.”</p></blockquote>
+            <figcaption><img src="assets/media/eagle_print_dynamics.png" alt="Eagle Print Dynamics logo" width="106" height="30" loading="lazy"><span><cite>Andrew Carte, Eagle Print Dynamics</cite><span class="since">Customer since 2007</span></span></figcaption>
+          </figure>
+          <figure class="voice" data-anim>
+            <blockquote><p>“S&amp;S customer service and sales reps are an extension of our team. They’ve earned that recognition from us because they are always willing to help.”</p></blockquote>
+            <figcaption><img src="assets/media/whitestone.png" alt="Whitestone logo" width="106" height="29" loading="lazy"><span><cite>Kylie Jones, Whitestone</cite><span class="since">Customer since 2013</span></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="closing" data-section="closing" data-intent="drive action" data-layout="split-media" data-media="image" aria-labelledby="closing-h">
+    <div class="closing-copy">
+      <h2 class="headline display-head" id="closing-h"><span class="word">Discover</span> <span class="word">What’s</span> <span class="word">Possible</span></h2>
+      <p data-anim>This is S&amp;S. Built around your success. Invested in your growth. Ready to help you take your vision further.</p>
+      <div class="get-started" data-anim>
+        <h3>GET STARTED</h3>
+        <p>Industry-leading brands, deep inventory, and the tools to grow your business.</p>
+        <div class="actions">
+          <a class="btn" href="https://www.ssactivewear.com/myaccount/register">Get Started <svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="textlink" href="https://www.ssactivewear.com/myaccount/login">Log in</a>
+        </div>
+      </div>
+    </div>
+    <figure class="closing-media">
+      <img src="assets/media/screen-printer-1024.jpg" srcset="assets/media/screen-printer-900.jpg 900w, assets/media/screen-printer-1024.jpg 1024w" sizes="(max-width: 1100px) 100vw, 42vw" width="1024" height="908" alt="Screen printer operating a press in a workshop" loading="lazy" decoding="async">
+    </figure>
+  </section>
+</main>
+<footer class="site-footer" data-section="footer" data-intent="navigate" data-layout="contained">
+  <div class="wrap">
+    <div class="footer-grid">
+      <nav aria-labelledby="f-resources">
+        <h2 id="f-resources">Resources</h2>
+        <ul>
+          <li><a href="https://www.ssactivewear.com/marketing">Marketing Tools</a></li>
+          <li><a href="https://www.ssactivewear.com/marketing/imagelibrary">Image Library</a></li>
+          <li><a href="https://www.ssactivewear.com/catalogs">Catalogs</a></li>
+          <li><a href="https://www.ssactivewear.com/about/business-solutions/fast">FAST</a></li>
+          <li><a href="https://www.ssactivewear.com/about/business-solutions/zero-touch">ZeroTouch</a></li>
+          <li><a href="https://www.ssactivewear.com/marketing/edi">Customer Integrations</a></li>
+          <li><a href="https://www.ssactivewear.com/welcometossactivewear">Get Started Hub</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-support">
+        <h2 id="f-support">Support</h2>
+        <ul>
+          <li><a href="https://www.ssactivewear.com/helpcenter">Help Center</a></li>
+          <li><a href="https://www.ssactivewear.com/helpcenter/contact-us">Contact Us</a></li>
+          <li><a href="https://www.ssactivewear.com/helpcenter/faq">FAQs</a></li>
+          <li><a href="https://www.ssactivewear.com/myaccount/credit-application">Apply For Credit</a></li>
+          <li><a href="https://www.ssactivewear.com/helpcenter/returns">Return Policy</a></li>
+          <li><a href="https://www.ssactivewear.com/helpcenter/shipping">Shipping Coverage</a></li>
+          <li><a href="https://www.ssactivewear.com/helpcenter/forgotpassword">Forgot Password</a></li>
+          <li><a href="https://www.ssactivewear.com/myaccount/register">Register For An Account</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-this">
+        <h2 id="f-this">This is S&amp;S</h2>
+        <ul>
+          <li><a href="https://www.ssactivewear.com/about">About Us</a></li>
+          <li><a href="https://www.ssactivewear.com/about/sustainability">Sustainability</a></li>
+          <li><a href="https://www.ssactivewear.com/about/tradeshows">Tradeshows</a></li>
+          <li><a href="https://www.ssactivewear.com/about/pressroom">Press Room</a></li>
+          <li><a href="https://www.ssactivewear.com/about/primeline">Prime Line Hard Goods</a></li>
+          <li><a href="https://www.ssactivewear.com/accessibilitystatement">Accessibility Statement</a></li>
+          <li><a href="https://www.ssactivewear.com/about/careers">Careers</a></li>
+        </ul>
+      </nav>
+      <div class="newsletter">
+        <h2 id="f-news">We make your inbox look good.</h2>
+        <p>Sign up to receive S&amp;S inspiration and industry insights right in your inbox.</p>
+        <form class="field" action="#" onsubmit="return false" aria-labelledby="f-news">
+          <label class="sr-only" for="email">Your Email</label>
+          <input id="email" name="email" type="email" placeholder="Your Email" autocomplete="email">
+          <button class="btn" type="submit">Subscribe</button>
+        </form>
+        <div class="social">
+          <a href="https://www.linkedin.com/company/502982" aria-label="LinkedIn"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M11.167 9.584a1.584 1.584 0 1 1-3.168-.002 1.584 1.584 0 0 1 3.168.002m.047 2.755H8.047v9.912h3.167zm5.004 0h-3.151v9.912h3.119v-5.202c0-2.897 3.776-3.166 3.776 0v5.202h3.127v-6.278c0-4.885-5.589-4.703-6.903-2.304z"/></svg></a>
+          <a href="https://www.facebook.com/pages/SS-Activewear/194707383924999" aria-label="Facebook"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M16.833 16.104h2.084l.833-3.166h-2.917v-1.584c0-.815 0-1.583 1.667-1.583h1.25V7.11A25 25 0 0 0 17.37 7c-2.263 0-3.87 1.312-3.87 3.72v2.217H11v3.167h2.5v6.73h3.333z"/></svg></a>
+          <a href="http://instagram.com/ssactivewear" aria-label="Instagram"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M12.841 9A3.856 3.856 0 0 0 9 12.841v5.38a3.856 3.856 0 0 0 3.841 3.841h5.38a3.856 3.856 0 0 0 3.841-3.84v-5.38A3.856 3.856 0 0 0 18.223 9zm0 1.188h5.38a2.65 2.65 0 0 1 2.654 2.653v5.38a2.65 2.65 0 0 1-2.654 2.654h-5.38a2.65 2.65 0 0 1-2.653-2.654v-5.38a2.65 2.65 0 0 1 2.653-2.653m6.197 1.299a.536.536 0 0 0-.538.538.535.535 0 0 0 .744.497.537.537 0 0 0-.206-1.035m-3.507.482a3.573 3.573 0 0 0-3.562 3.562 3.573 3.573 0 0 0 3.562 3.563 3.573 3.573 0 0 0 3.563-3.563 3.573 3.573 0 0 0-3.563-3.562m0 1.187a2.364 2.364 0 0 1 2.375 2.375 2.364 2.364 0 0 1-2.375 2.375 2.364 2.364 0 0 1-2.375-2.375 2.365 2.365 0 0 1 2.375-2.375"/></svg></a>
+          <a href="https://www.youtube.com/user/SSActivewear1" aria-label="YouTube"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M22.914 10.64a1.88 1.88 0 0 0-1.33-1.33c-1.995-.19-3.99-.38-5.985-.285q-2.992 0-5.985.285c-.57.19-1.14.76-1.33 1.33a35.2 35.2 0 0 0 0 8.93c.19.665.665 1.14 1.33 1.33 1.995.19 3.99.38 5.985.285q2.992 0 5.985-.285a1.88 1.88 0 0 0 1.33-1.33 35.2 35.2 0 0 0 0-8.93M13.7 17.955v-5.7l4.94 2.85z"/></svg></a>
+        </div>
+        <p class="lang"><span>English</span><a href="https://es-us.ssactivewear.com/default.aspx?langswitch=es-us" hreflang="es" lang="es">Spanish</a><a href="https://www.ssactivewear.com/about/languagesettings">Learn More</a></p>
+      </div>
+    </div>
+    <div class="legal">
+      <span>©2026 S&amp;S Activewear, LLC</span>
+      <a href="https://www.ssactivewear.com/">Home</a>
+      <a href="https://www.ssactivewear.com/about/privacypolicy">Privacy</a>
+      <a href="https://www.ssactivewear.com/about/termsofuse">Terms of Use</a>
+      <a href="https://www.ssactivewear.com/?Download=/Downloads/SNS/Downloads/CA_Supply_Chain_Report_SS_oct_2026.pdf">California Supply Chains Act</a>
+      <a href="https://www.ssactivewear.com/?Download=/Downloads/SNS/Downloads/Canadian_Forced_Labor_Law_oct_2026_en.pdf">Canada Forced Labor Law</a>
+      <a href="https://www.ssactivewear.com/about/sitemap">Site Map</a>
+      <button class="legal-btn" type="button">Your Privacy Choices</button>
+    </div>
+  </div>
+  <div class="site-footer__wordmark" aria-hidden="true"><svg viewBox="0 0 237 90"><use href="#ss-mark"/></svg></div>
+</footer>
+<script>
+(() => {
+  const h = document.querySelector('.site-header'), b = document.querySelector('.ds-nav-burger');
+  if (!h || !b) return;
+  const set = (open) => { h.classList.toggle('is-open', open); b.setAttribute('aria-expanded', open); };
+  b.addEventListener('click', () => set(!h.classList.contains('is-open')));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && h.classList.contains('is-open')) { set(false); b.focus(); } });
+})();
+</script>
+<script src="lenis.min.js"></script>
+<script>
+(function () {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── Lenis bootstrap ────────────────────────────────────────────
+  const lenis = new Lenis({ lerp: 0.1, smoothWheel: !prefersReducedMotion });
+  window.__lenis = lenis;
+  (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+
+  // ── Nav scrolled state ─────────────────────────────────────────
+  const nav = document.getElementById('nav');
+  if (nav) lenis.on('scroll', ({ scroll }) => {
+    nav.classList.toggle('scrolled', scroll > 40);
+  });
+
+  // ── Helpers ────────────────────────────────────────────────────
+  const clamp = (v, lo, hi) => v < lo ? lo : v > hi ? hi : v;
+  const easeOut3 = t => 1 - Math.pow(1 - t, 3);
+  const getDocTop = el => el.getBoundingClientRect().top + (window.__lenis ? window.__lenis.scroll : window.scrollY);
+
+  // ── Register-specific configuration ────────────────────────────
+  // `prototype --cinematic` rewrites this block per the active register.
+  const animConfig = {
+    // kinetic-display (motion-runtime.md § Per-register tuning): parallax 30, slide 48;
+    // stagger 0.16 → 0.08 (a 6-cell ledger would otherwise hold its last cell hidden in the reading window)
+    parallax:      { translate: 30, fade: 0.55, rangeStart: 0, range: 80 },
+    plansParallax: { translate: 16, rangeStart: 0, range: 80 },
+    cards:         { trigger: 0.92, range: 0.22, slide: 48, stagger: 0.08 },
+    wordmark:      { range: 0.6, clip: 80 },
+  };
+
+  // ── data-split: pre-process letter spans ───────────────────────
+  document.querySelectorAll('[data-split]').forEach((el) => {
+    const text = el.textContent;
+    el.textContent = '';
+    text.split('').forEach((ch) => {
+      const s = document.createElement('span');
+      s.textContent = ch === ' ' ? ' ' : ch;
+      s.style.opacity = '0';
+      s.style.transform = 'translateY(60%)';
+      s.style.filter = 'blur(8px)';
+      el.appendChild(s);
+    });
+  });
+
+  // ── Register lists ─────────────────────────────────────────────
+  const animList = [];     // [data-anim] / [data-tile-anim]
+  const headWords = [];    // .display-head .word — clip-path reveals
+  const splitLetters = []; // [data-split] letters
+  let wordmarkEl = null, wordmarkTop = 0;
+
+  function measure() {
+    // Fix (Phase 2.8, 3d): the load/resize re-measure must not re-hide elements under reduced motion,
+    // where tick() never runs to reveal them again.
+    if (prefersReducedMotion) return;
+    const postHeroEl = document.querySelector('.post-hero');
+    const savedTransform = postHeroEl ? postHeroEl.style.transform : '';
+    if (postHeroEl) postHeroEl.style.transform = '';
+
+    animList.forEach(({ el }) => { el.style.opacity = el.style.transform = el.style.willChange = ''; });
+    animList.length = 0;
+    headWords.length = 0;
+    splitLetters.length = 0;
+
+    document.querySelectorAll('[data-anim], [data-tile-anim]').forEach((el) => {
+      const parent = el.closest('.band, .ops-band, .alerts, .access, .news, .ops-section > div, .ops-tiles, .ops-alerts, .ops-mini, section');
+      let stagger = 0;
+      if (parent) {
+        const peers = parent.querySelectorAll('[data-anim], [data-tile-anim]');
+        const idx = Array.prototype.indexOf.call(peers, el);
+        stagger = (idx % 8) * animConfig.cards.stagger;
+      }
+      el.style.opacity = '0';
+      el.style.transform = el.hasAttribute('data-tile-anim')
+        ? `translateY(28px) rotateX(8deg)`
+        : `translateY(${animConfig.cards.slide}px)`;
+      el.style.willChange = 'opacity, transform';
+      animList.push({ el, triggerTop: getDocTop(el), staggerDelay: stagger });
+    });
+
+    // Display-head word clip-path reveals (kinetic-display register)
+    document.querySelectorAll('.display-head, .terminals-band__head h2').forEach((head) => {
+      const words = head.querySelectorAll('.word');
+      const top = getDocTop(head);
+      words.forEach((w, i) => {
+        w.style.clipPath = 'inset(0 100% 0 0)';
+        w.style.transform = 'translateY(110%)';
+        w.style.willChange = 'clip-path, transform';
+        headWords.push({ el: w, triggerTop: top, staggerDelay: i * 0.08 });
+      });
+    });
+
+    // [data-split] letter list
+    document.querySelectorAll('[data-split]').forEach((el) => {
+      const top = getDocTop(el);
+      el.querySelectorAll('span').forEach((s, i) => {
+        splitLetters.push({ el: s, triggerTop: top, staggerDelay: i * 0.05 });
+      });
+    });
+
+    // Footer wordmark wipe-up
+    wordmarkEl = document.querySelector('.site-footer__wordmark');
+    if (wordmarkEl) {
+      wordmarkTop = getDocTop(wordmarkEl);
+      wordmarkEl.style.clipPath = `inset(${animConfig.wordmark.clip}% 0 0 0)`;
+      wordmarkEl.style.willChange = 'clip-path';
+    }
+
+    if (postHeroEl) postHeroEl.style.transform = savedTransform;
+  }
+
+  // ── [data-countup]: IO-triggered numeric tween ─────────────────
+  const countSeen = new WeakSet();
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting || countSeen.has(entry.target)) return;
+      countSeen.add(entry.target);
+      const target = +entry.target.getAttribute('data-countup');
+      const duration = target > 20 ? 1400 : target > 5 ? 900 : 600;
+      const start = performance.now();
+      (function step(now) {
+        const t = clamp((now - start) / duration, 0, 1);
+        entry.target.textContent = String(Math.round(easeOut3(t) * target));
+        if (t < 1) requestAnimationFrame(step);
+      })(performance.now());
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('[data-countup]').forEach((el) => countObserver.observe(el));
+
+  // ── [data-flip]: IO-triggered split-flap digit randomization ───
+  const flipObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting || entry.target.dataset.flipped === '1') return;
+      entry.target.dataset.flipped = '1';
+      const target = +entry.target.getAttribute('data-flip');
+      const total = 8 + Math.floor(Math.random() * 4);
+      let i = 0;
+      (function flap() {
+        if (i >= total) { entry.target.textContent = String(target); return; }
+        const n = String(target).length;
+        entry.target.textContent = Array.from({ length: n }, () => Math.floor(Math.random() * 10)).join('');
+        i++;
+        setTimeout(flap, 60);
+      })();
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-flip]').forEach((el) => flipObserver.observe(el));
+
+  // ── [data-fill]: IO-triggered bar fill ─────────────────────────
+  const fillObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting || entry.target.dataset.filled === '1') return;
+      entry.target.dataset.filled = '1';
+      const pct = +entry.target.getAttribute('data-fill');
+      setTimeout(() => { entry.target.style.width = pct + '%'; }, 120);
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('[data-fill]').forEach((el) => fillObserver.observe(el));
+
+  // ── Live refresh sweep (live-systems register) ─────────────────
+  const sweepEl = document.querySelector('.live-sweep');
+  if (sweepEl && !prefersReducedMotion) {
+    setInterval(() => {
+      sweepEl.classList.add('sweep');
+      setTimeout(() => sweepEl.classList.remove('sweep'), 1700);
+    }, 5400);
+  }
+
+  // ── rAF loop: scroll-progress reveals + parallax ───────────────
+  const heroMarqueeEl = document.querySelector('.hero-marquee');
+  const postHeroEl = document.querySelector('.post-hero');
+  let _lastMB = null;
+
+  (function tick() {
+    if (prefersReducedMotion) return; // fix: no idle rAF loop when motion is reduced
+    const sY = window.__lenis ? window.__lenis.scroll : window.scrollY;
+    const vh = window.innerHeight;
+    const isDesktop = window.innerWidth > 767;
+
+    // Hero parallax
+    if (heroMarqueeEl) {
+      const pp = animConfig.parallax;
+      if (isDesktop) {
+        const rs = pp.rangeStart / 100 * vh;
+        const re = pp.range / 100 * vh;
+        const p = easeOut3(clamp((sY - rs) / (re - rs), 0, 1));
+        heroMarqueeEl.style.transform = `translateY(${p * -pp.translate}vh)`;
+        document.documentElement.style.setProperty('--parallax-progress', p);
+      } else {
+        heroMarqueeEl.style.transform = '';
+        document.documentElement.style.setProperty('--parallax-progress', 0);
+      }
+    }
+
+    // Post-hero rises faster
+    let postHeroOffsetPx = 0;
+    if (postHeroEl) {
+      const pp2 = animConfig.plansParallax;
+      if (isDesktop) {
+        const rs = pp2.rangeStart / 100 * vh;
+        const re = pp2.range / 100 * vh;
+        const p = easeOut3(clamp((sY - rs) / (re - rs), 0, 1));
+        postHeroOffsetPx = p * -pp2.translate / 100 * vh;
+        postHeroEl.style.transform = `translateY(${p * -pp2.translate}vh)`;
+        const newMB = `${p * -pp2.translate}vh`;
+        if (newMB !== _lastMB) { postHeroEl.style.marginBottom = newMB; _lastMB = newMB; }
+      } else {
+        postHeroEl.style.transform = '';
+        if (_lastMB !== '') { postHeroEl.style.marginBottom = ''; _lastMB = ''; }
+      }
+    }
+
+    // Scroll-progress entrances
+    for (let i = 0; i < animList.length; i++) {
+      const item = animList[i];
+      const { trigger, range, slide } = animConfig.cards;
+      const raw = (sY + vh * trigger - (item.triggerTop + postHeroOffsetPx)) / (vh * range);
+      const p = easeOut3(clamp(raw - item.staggerDelay, 0, 1));
+      item.el.style.opacity = String(p);
+      if (p >= 1 && item.el.style.willChange) item.el.style.willChange = 'auto';
+      if (item.el.hasAttribute('data-tile-anim')) {
+        item.el.style.transform = `translateY(${(1 - p) * 28}px) rotateX(${(1 - p) * 8}deg)`;
+      } else {
+        item.el.style.transform = `translateY(${(1 - p) * slide}px)`;
+      }
+    }
+
+    // Display-head clip-path word reveals
+    for (let i = 0; i < headWords.length; i++) {
+      const item = headWords[i];
+      const raw = (sY + vh * 0.95 - (item.triggerTop + postHeroOffsetPx)) / (vh * 0.24);
+      const p = easeOut3(clamp(raw - item.staggerDelay, 0, 1));
+      item.el.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`;
+      item.el.style.transform = `translateY(${(1 - p) * 110}%)`;
+      if (p >= 1 && item.el.style.willChange) item.el.style.willChange = 'auto';
+    }
+
+    // [data-split] letter reveals
+    for (let i = 0; i < splitLetters.length; i++) {
+      const item = splitLetters[i];
+      const raw = (sY + vh * 0.85 - (item.triggerTop + postHeroOffsetPx)) / (vh * 0.35);
+      const p = easeOut3(clamp(raw - item.staggerDelay, 0, 1));
+      item.el.style.opacity = String(p);
+      item.el.style.transform = `translateY(${(1 - p) * 60}%)`;
+      item.el.style.filter = `blur(${(1 - p) * 8}px)`;
+    }
+
+    // Footer wordmark wipe-up
+    if (wordmarkEl) {
+      const adjustedTop = wordmarkTop + postHeroOffsetPx;
+      const wP = easeOut3(clamp((sY + vh - adjustedTop) / (vh * animConfig.wordmark.range), 0, 1));
+      wordmarkEl.style.clipPath = `inset(${(1 - wP) * animConfig.wordmark.clip}% 0 0 0)`;
+    }
+
+    requestAnimationFrame(tick);
+  })();
+
+  measure();
+  window.addEventListener('load',   () => requestAnimationFrame(measure), { once: true });
+  window.addEventListener('resize', measure, { passive: true });
+
+  // ── Reduced-motion: force final states ─────────────────────────
+  if (prefersReducedMotion) {
+    document.querySelectorAll('[data-anim], [data-tile-anim], [data-split] span').forEach((el) => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+      el.style.filter = 'none';
+      el.style.clipPath = 'none';
+    });
+    document.querySelectorAll('.word').forEach((el) => {
+      el.style.clipPath = 'none';
+      el.style.transform = 'none';
+    });
+    document.querySelectorAll('[data-countup]').forEach((el) => { el.textContent = el.getAttribute('data-countup'); });
+    document.querySelectorAll('[data-flip]').forEach((el) => { el.textContent = el.getAttribute('data-flip'); });
+    document.querySelectorAll('[data-fill]').forEach((el) => { el.style.width = el.getAttribute('data-fill') + '%'; });
+  }
+})();
+
+</script>
+<script>
+(() => {
+  const m = document.querySelector('.marquee'), b = m && m.querySelector('.marquee__toggle');
+  if (!b) return;
+  b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); m.classList.toggle('is-paused', on); });
+})();
+</script>
+</body>
+</html>

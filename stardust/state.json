@@ -1,0 +1,63 @@
+{
+  "_provenance": {
+    "writtenBy": "stardust:prototype",
+    "writtenAt": "2026-12-11T18:41:07Z",
+    "note": "Hands-off activated by coordinator brief (user unreachable during run); redesign of home page only.",
+    "stardustVersion": "0.37.2"
+  },
+  "site": {
+    "originUrl": "https://www.ssactivewear.com",
+    "deployUrl": null,
+    "extractedAt": "2026-12-11T17:57:02.102Z",
+    "pageCap": 1,
+    "totalDiscovered": 1,
+    "crawled": 1,
+    "captureVia": "bright-data render via local asset proxy (Cloudflare wall on direct navigation)"
+  },
+  "direction": {
+    "resolvedAt": "2026-12-11T18:01:57.035Z",
+    "phrase": "Aggressive revamp — bold with motion (scroll-driven), distinctive, confident and trade-serious; brand-faithful (logo, navy/cobalt/lime family, real content); a11y-first, perf-first, English only",
+    "directionFile": "stardust/direction.md",
+    "iaFidelity": "reimagined",
+    "variantMode": "single"
+  },
+  "handsOff": true,
+  "flow": "redesign",
+  "flowChosenAt": "2026-12-11T17:46:19Z",
+  "flowSource": "user-phrase",
+  "pages": [
+    {
+      "slug": "index",
+      "url": "https://www.ssactivewear.com/",
+      "title": "Wholesale Blank Apparel, Hats & Fleece | S&S",
+      "type": null,
+      "status": "approved",
+      "history": [
+        {
+          "status": "extracted",
+          "at": "2026-12-11T17:57:02.102Z"
+        },
+        {
+          "status": "directed",
+          "at": "2026-12-11T18:01:57Z"
+        },
+        {
+          "status": "prototyped",
+          "at": "2026-12-11T18:40:48Z"
+        },
+        {
+          "status": "approved",
+          "at": "2026-12-11T18:41:07Z",
+          "approvedBy": "hands-off"
+        }
+      ],
+      "stale": false,
+      "staleReason": null,
+      "currentStatePath": "stardust/current/pages/index.json",
+      "prototypePath": "stardust/prototypes/index-proposed.html",
+      "migratedPath": null,
+      "cinematicPath": "stardust/prototypes/index-cinematic.html",
+      "shapeBrief": "stardust/prototypes/index-shape.md"
+    }
+  ]
+}

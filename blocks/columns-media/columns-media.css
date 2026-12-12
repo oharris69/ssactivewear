@@ -395,3 +395,67 @@ main > .section.stats-photo .columns-media > div > div:last-child p {
 .columns-media iframe.columns-media-video {
   aspect-ratio: 16 / 9;
 }
+
+/* click-to-play video (Vimeo, YouTube, AEM Assets): a poster with a play button until pressed */
+.columns-media .columns-media-player {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-navy);
+}
+
+.columns-media .columns-media-player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.columns-media .columns-media-play {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.columns-media .columns-media-play :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.columns-media .columns-media-play::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgb(5 28 44 / 80%) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 36px no-repeat;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.columns-media .columns-media-play:hover::after,
+.columns-media .columns-media-play:focus-visible::after {
+  background-color: var(--color-cobalt);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.columns-media .columns-media-play:focus-visible {
+  outline: 3px solid var(--color-cobalt);
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .columns-media .columns-media-play::after {
+    transition: none;
+  }
+}

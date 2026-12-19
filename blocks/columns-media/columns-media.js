@@ -1,7 +1,7 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import {
-  createPlayerFrame, createVideoPlayer, getPlayerEmbed, getPlayerPoster, getVideoSource,
-  privacyEmbedSrc,
+  createPlayerFrame, createPosterImage, createVideoPlayer, getPlayerEmbed, getPlayerPoster,
+  getVideoSource, privacyEmbedSrc,
 } from '../../scripts/scripts.js';
 
 /**
@@ -48,11 +48,10 @@ function buildPlayerFacade(embed, { title, picture }) {
   } else {
     getPlayerPoster(embed).then((poster) => {
       if (!poster || !button.isConnected) return;
-      const img = document.createElement('img');
-      img.src = poster.src;
-      img.alt = '';
+      // the column is at most ~650px wide on desktop and full width below 900px
+      const { element, img } = createPosterImage(poster, [[599, 640]], 960);
       img.loading = 'lazy';
-      button.prepend(img);
+      button.prepend(element);
       if (!title && poster.title) setLabel(poster.title);
     });
   }

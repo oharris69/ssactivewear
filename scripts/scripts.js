@@ -486,8 +486,10 @@ export function getPlayerEmbed(href) {
 
 /**
  * The provider's own thumbnail (and, for Vimeo, title) for a player without an authored poster.
+ * Vimeo thumbnails also get `at(width)`, the same image at another width, so phones can
+ * download a smaller one (see createPosterImage).
  * @param {{src: string, kind: string}} embed From getPlayerEmbed()
- * @returns {Promise<{src: string, title?: string}|null>}
+ * @returns {Promise<{src: string, at?: function(number): string, title?: string}|null>}
  */
 export async function getPlayerPoster(embed) {
   if (embed.kind === 'youtube') {
@@ -501,10 +503,42 @@ export async function getPlayerPoster(embed) {
     const data = await resp.json();
     // upload names often end in the export size ("… -1920x1080"): not part of the title
     const title = (data.title || '').replace(/\s*-?\s*\d{3,4}x\d{3,4}$/, '').trim();
-    return data.thumbnail_url ? { src: data.thumbnail_url, title } : null;
+    const thumb = data.thumbnail_url;
+    if (!thumb) return null;
+    // Vimeo thumbnail URLs carry their width ("…-d_1280"): the same image is served at any width
+    const sized = /-d_\d+(x\d+)?(?=[?#]|$)/;
+    const at = sized.test(thumb) ? (w) => thumb.replace(sized, `-d_${w}`) : undefined;
+    return { src: thumb, at, title };
   } catch (e) {
     return null;
   }
+}
+
+/**
+ * The poster image for a provider thumbnail from getPlayerPoster(). When the provider can resize
+ * it, smaller screens get a smaller image: a <picture> with one source per breakpoint.
+ * @param {{src: string, at?: function(number): string}} poster From getPlayerPoster()
+ * @param {Array<[number, number]>} breakpoints [max viewport width, image width], smallest first
+ * @param {number} width Image width for larger screens
+ * @returns {{element: Element, img: HTMLImageElement}} element to insert, and its <img>
+ */
+export function createPosterImage(poster, breakpoints, width) {
+  const img = document.createElement('img');
+  img.alt = '';
+  if (!poster.at) {
+    img.src = poster.src;
+    return { element: img, img };
+  }
+  const picture = document.createElement('picture');
+  breakpoints.forEach(([maxWidth, w]) => {
+    const source = document.createElement('source');
+    source.media = `(max-width: ${maxWidth}px)`;
+    source.srcset = poster.at(w);
+    picture.append(source);
+  });
+  img.src = poster.at(width);
+  picture.append(img);
+  return { element: picture, img };
 }
 
 /**

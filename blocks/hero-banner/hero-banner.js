@@ -1,7 +1,7 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import {
-  createPlayerFrame, createVideoPlayer, getLocalePrefix, getPlayerEmbed, getPlayerPoster,
-  getVideoSource,
+  createPlayerFrame, createPosterImage, createVideoPlayer, getLocalePrefix, getPlayerEmbed,
+  getPlayerPoster, getVideoSource,
 } from '../../scripts/scripts.js';
 
 /**
@@ -20,11 +20,9 @@ function addClickToPlay(block, media, content, embed, title) {
   if (!media.querySelector('picture, img')) {
     getPlayerPoster(embed).then((poster) => {
       if (!poster || block.classList.contains('is-playing')) return;
-      const img = document.createElement('img');
-      img.src = poster.src;
-      img.alt = '';
+      const { element, img } = createPosterImage(poster, [[599, 640], [1023, 960]], 1280);
       img.fetchPriority = 'high';
-      media.prepend(img);
+      media.prepend(element);
     });
   }
   const play = () => {

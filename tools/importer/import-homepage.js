@@ -337,7 +337,9 @@ export default {
       .replace(/\.html?$/, '');
     // Spanish site (es-us.ssactivewear.com) pages live under /es-us/ on the new site
     const localePrefix = /^es-us\./i.test(new URL(params.originalURL).hostname) ? '/es-us' : '';
-    const path = WebImporter.FileUtils.sanitizePath(`${localePrefix}${rawPath === '' ? '/index' : rawPath}`);
+    // The English home page now lives at /original-index: /index is the revamped home page.
+    const homePath = localePrefix ? '/index' : '/original-index';
+    const path = WebImporter.FileUtils.sanitizePath(`${localePrefix}${rawPath === '' ? homePath : rawPath}`);
 
     return [{
       element: main,

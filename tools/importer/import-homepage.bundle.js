@@ -3359,7 +3359,8 @@ var CustomImportScript = (() => {
       });
       const rawPath = new URL(params.originalURL).pathname.replace(/\/$/, "").replace(/\.html?$/, "");
       const localePrefix = /^es-us\./i.test(new URL(params.originalURL).hostname) ? "/es-us" : "";
-      const path = WebImporter.FileUtils.sanitizePath(`${localePrefix}${rawPath === "" ? "/index" : rawPath}`);
+      const homePath = localePrefix ? "/index" : "/original-index";
+      const path = WebImporter.FileUtils.sanitizePath(`${localePrefix}${rawPath === "" ? homePath : rawPath}`);
       return [{
         element: main,
         path,

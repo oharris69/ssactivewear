@@ -459,6 +459,71 @@ export function createVideoPlayer(source, { title, poster, ambient } = {}) {
   return video;
 }
 
+const PLAYER_HOST_RE = /(^|\.)(youtube(-nocookie)?\.com|youtu\.be|vimeo\.com)$/i;
+
+/**
+ * A video player link (Vimeo, YouTube or an AEM Assets video) as the iframe URL a click-to-play
+ * player loads. Video files are not players: see getVideoSource().
+ * @param {string} href The authored link
+ * @returns {{src: string, kind: 'vimeo'|'youtube'|'aem'}|null}
+ */
+export function getPlayerEmbed(href) {
+  const source = getVideoSource(href);
+  if (source) return source.type === 'player' ? { src: source.src, kind: 'aem' } : null;
+  let url;
+  try { url = new URL(href, window.location.href); } catch (e) { return null; }
+  if (!PLAYER_HOST_RE.test(url.hostname)) return null;
+  const host = url.hostname.replace(/^www\./, '');
+  if (/vimeo\.com$/.test(host)) {
+    if (host === 'player.vimeo.com') return { src: url.href, kind: 'vimeo' };
+    const id = url.pathname.split('/').filter(Boolean).find((p) => /^\d+$/.test(p));
+    return id ? { src: `https://player.vimeo.com/video/${id}`, kind: 'vimeo' } : null;
+  }
+  let id = host === 'youtu.be' ? url.pathname.slice(1) : url.searchParams.get('v');
+  if (!id) id = url.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/)?.[1];
+  return id ? { src: `https://www.youtube.com/embed/${id}`, kind: 'youtube' } : null;
+}
+
+/**
+ * The provider's own thumbnail (and, for Vimeo, title) for a player without an authored poster.
+ * @param {{src: string, kind: string}} embed From getPlayerEmbed()
+ * @returns {Promise<{src: string, title?: string}|null>}
+ */
+export async function getPlayerPoster(embed) {
+  if (embed.kind === 'youtube') {
+    const id = new URL(embed.src).pathname.split('/').pop();
+    return id ? { src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` } : null;
+  }
+  if (embed.kind !== 'vimeo') return null;
+  try {
+    const resp = await fetch(`https://vimeo.com/api/oembed.json?width=1280&url=${encodeURIComponent(embed.src)}`);
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    // upload names often end in the export size ("… -1920x1080"): not part of the title
+    const title = (data.title || '').replace(/\s*-?\s*\d{3,4}x\d{3,4}$/, '').trim();
+    return data.thumbnail_url ? { src: data.thumbnail_url, title } : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+/**
+ * The player iframe a click-to-play button loads: starts playing, no Vimeo tracking cookies.
+ * @param {{src: string}} embed From getPlayerEmbed()
+ * @param {string} title Accessible name
+ * @returns {HTMLIFrameElement}
+ */
+export function createPlayerFrame(embed, title) {
+  const url = new URL(privacyEmbedSrc(embed.src));
+  url.searchParams.set('autoplay', '1');
+  const iframe = document.createElement('iframe');
+  iframe.src = url.href;
+  iframe.title = title || 'Video';
+  iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+  iframe.setAttribute('allowfullscreen', '');
+  return iframe;
+}
+
 /**
  * Edge Delivery page paths are lowercase with hyphens, but migrated content still links to the
  * source site's paths (e.g. /ps/tops-t_shirts). Rewrites same-site links to the Edge path so they

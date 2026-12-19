@@ -1,5 +1,8 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
-import { createVideoPlayer, getVideoSource, privacyEmbedSrc } from '../../scripts/scripts.js';
+import {
+  createPlayerFrame, createVideoPlayer, getPlayerEmbed, getPlayerPoster, getVideoSource,
+  privacyEmbedSrc,
+} from '../../scripts/scripts.js';
 
 /**
  * Columns Media: a text column beside a media column (image, video or embedded form/iframe).
@@ -27,39 +30,6 @@ function embedUrl(href) {
   }
 }
 
-const PLAYER_HOST_RE = /(^|\.)(youtube(-nocookie)?\.com|youtu\.be|vimeo\.com)$/i;
-
-/** A Vimeo, YouTube or AEM Assets video player link, as the iframe URL to load on click. */
-function playerEmbed(href) {
-  const source = getVideoSource(href);
-  if (source) return source.type === 'player' ? { src: source.src, kind: 'aem' } : null;
-  let url;
-  try { url = new URL(href, window.location.href); } catch { return null; }
-  if (!PLAYER_HOST_RE.test(url.hostname)) return null;
-  const src = embedUrl(href);
-  if (!src) return null;
-  return { src, kind: /vimeo/i.test(url.hostname) ? 'vimeo' : 'youtube' };
-}
-
-/** The provider's own thumbnail and title, when the author added no poster image. */
-async function providerPoster(embed) {
-  if (embed.kind === 'youtube') {
-    const id = new URL(embed.src).pathname.split('/').pop();
-    return id ? { src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` } : null;
-  }
-  if (embed.kind !== 'vimeo') return null;
-  try {
-    const resp = await fetch(`https://vimeo.com/api/oembed.json?width=1280&url=${encodeURIComponent(embed.src)}`);
-    if (!resp.ok) return null;
-    const data = await resp.json();
-    // upload names often end in the export size ("… -1920x1080"): not part of the title
-    const title = (data.title || '').replace(/\s*-?\s*\d{3,4}x\d{3,4}$/, '').trim();
-    return data.thumbnail_url ? { src: data.thumbnail_url, title } : null;
-  } catch {
-    return null;
-  }
-}
-
 /**
  * Video players (Vimeo, YouTube, AEM Assets) load only when the visitor presses play: until then
  * the cell shows a poster with a play button. The poster is the picture authored in the same cell,
@@ -76,7 +46,7 @@ function buildPlayerFacade(embed, { title, picture }) {
   if (picture) {
     button.append(picture);
   } else {
-    providerPoster(embed).then((poster) => {
+    getPlayerPoster(embed).then((poster) => {
       if (!poster || !button.isConnected) return;
       const img = document.createElement('img');
       img.src = poster.src;
@@ -87,13 +57,8 @@ function buildPlayerFacade(embed, { title, picture }) {
     });
   }
   button.addEventListener('click', () => {
-    const url = new URL(privacyEmbedSrc(embed.src));
-    url.searchParams.set('autoplay', '1');
-    const iframe = document.createElement('iframe');
-    iframe.src = url.href;
-    iframe.title = title || button.getAttribute('aria-label').replace(/^Play video: /, '') || 'Video';
-    iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
-    iframe.setAttribute('allowfullscreen', '');
+    const name = title || button.getAttribute('aria-label').replace(/^Play video:? ?/, '');
+    const iframe = createPlayerFrame(embed, name);
     wrap.replaceChildren(iframe);
     iframe.focus();
   });
@@ -105,7 +70,7 @@ function buildPlayerFacade(embed, { title, picture }) {
 function embedPlayers(cell) {
   let found = false;
   cell.querySelectorAll('a[href]').forEach((a) => {
-    const embed = playerEmbed(a.href);
+    const embed = getPlayerEmbed(a.href);
     if (!embed) return;
     const parent = a.parentElement;
     const alone = parent === cell || parent.textContent.trim() === a.textContent.trim();

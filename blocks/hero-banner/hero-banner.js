@@ -1,5 +1,43 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
-import { createVideoPlayer, getVideoSource, privacyEmbedSrc } from '../../scripts/scripts.js';
+import {
+  createPlayerFrame, createVideoPlayer, getLocalePrefix, getPlayerEmbed, getPlayerPoster,
+  getVideoSource,
+} from '../../scripts/scripts.js';
+
+/**
+ * Click-to-play: the player (Vimeo, YouTube, AEM Assets) loads only when the visitor presses the
+ * Play video button (or the poster). The authored picture is the poster, otherwise the provider's
+ * thumbnail. Playing hides the overlay text so the player's own controls are usable.
+ */
+function addClickToPlay(block, media, content, embed, title) {
+  const label = getLocalePrefix() === '/es-us' ? 'Reproducir video' : 'Play video';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'hero-banner-play';
+  button.innerHTML = '<span class="hero-banner-play-icon" aria-hidden="true"></span>';
+  button.append(label);
+  content.append(button);
+  if (!media.querySelector('picture, img')) {
+    getPlayerPoster(embed).then((poster) => {
+      if (!poster || block.classList.contains('is-playing')) return;
+      const img = document.createElement('img');
+      img.src = poster.src;
+      img.alt = '';
+      img.fetchPriority = 'high';
+      media.prepend(img);
+    });
+  }
+  const play = () => {
+    if (block.classList.contains('is-playing')) return;
+    const iframe = createPlayerFrame(embed, title);
+    media.replaceChildren(iframe);
+    block.classList.add('is-playing');
+    iframe.focus();
+  };
+  button.addEventListener('click', play);
+  // the poster is clickable too (mouse and touch); the button is the keyboard control
+  media.addEventListener('click', play);
+}
 
 /**
  * Hero banner: full-width background photo with heading, text and CTA overlaid.
@@ -36,29 +74,23 @@ export default function decorate(block) {
     else if (node.nodeType === 1 && node.tagName === 'P' && !node.textContent.trim() && !node.querySelector('img, picture')) node.remove();
   });
 
-  // no picture but a video link (Vimeo, YouTube, AEM Assets or a video file): the video is the
-  // banner's background media
+  // a video link: a player (Vimeo, YouTube, AEM Assets) is click-to-play over the picture or the
+  // provider's thumbnail; a video file, when there is no picture, plays muted in the background
   let video = null;
-  if (!picture) {
-    const link = [...content.querySelectorAll('a[href]')]
-      .find((a) => /player\.vimeo\.com|vimeo\.com\/\d|youtube\.com|youtu\.be/.test(a.href)
-        || getVideoSource(a.href));
-    if (link) {
-      const title = block.querySelector('h1, h2')?.textContent.trim() || 'Video';
-      const source = getVideoSource(link.href);
-      if (source) {
-        video = createVideoPlayer(source, { title, ambient: true });
-      } else {
-        video = document.createElement('iframe');
-        video.src = privacyEmbedSrc(link.href);
-        video.title = title;
-        video.loading = 'lazy';
-        video.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
-      }
+  const link = [...content.querySelectorAll('a[href]')]
+    .find((a) => getPlayerEmbed(a.href) || (!picture && getVideoSource(a.href)));
+  if (link) {
+    const title = content.querySelector('h1, h2')?.textContent.trim() || 'Video';
+    const embed = getPlayerEmbed(link.href);
+    const wrapper = link.closest('p');
+    if (wrapper && wrapper.textContent.trim() === link.textContent.trim()) wrapper.remove();
+    else link.remove();
+    if (embed) {
+      video = media;
+      addClickToPlay(block, media, content, embed, title);
+    } else {
+      video = createVideoPlayer(getVideoSource(link.href), { title, ambient: true });
       media.append(video);
-      const wrapper = link.closest('p');
-      if (wrapper && wrapper.textContent.trim() === link.textContent.trim()) wrapper.remove();
-      else link.remove();
     }
   }
 

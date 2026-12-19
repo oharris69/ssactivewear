@@ -178,10 +178,14 @@ main > .section .hero-banner:not(.centered) a.button:any-link {
 }
 
 /* video hero: embedded video fills the banner, centered headline on top */
+
+/* at least 16:9 (up to 640px tall), taller when the heading and Play video button need it */
+.hero-banner-container .hero-banner-wrapper:has(.hero-banner.has-video) {
+  container-type: inline-size;
+}
+
 .hero-banner.has-video {
-  min-height: 0;
-  aspect-ratio: 16 / 9;
-  max-height: 640px;
+  min-height: min(640px, 56.25cqi);
   background-color: var(--color-navy);
 }
 
@@ -198,6 +202,72 @@ main > .section .hero-banner:not(.centered) a.button:any-link {
   align-items: center;
   text-align: center;
   pointer-events: none;
+}
+
+/* click-to-play: poster dimmed for the overlay text, Play video button under the heading */
+.hero-banner.has-video .hero-banner-media {
+  cursor: pointer;
+}
+
+.hero-banner.has-video .hero-banner-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgb(5 28 44 / 45%);
+  pointer-events: none;
+}
+
+.hero-banner.has-video .hero-banner-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 8px 24px 8px 8px;
+  border: 2px solid var(--color-white);
+  border-radius: 999px;
+  background-color: rgb(5 28 44 / 60%);
+  color: var(--color-white);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 0.2s ease;
+}
+
+.hero-banner.has-video .hero-banner-play-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23051c2c'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 22px no-repeat;
+}
+
+.hero-banner.has-video .hero-banner-play:hover,
+.hero-banner.has-video .hero-banner-play:focus-visible {
+  background-color: var(--color-cobalt);
+}
+
+.hero-banner.has-video .hero-banner-play:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+.hero-banner.is-playing .hero-banner-content {
+  display: none;
+}
+
+.hero-banner.is-playing .hero-banner-media {
+  z-index: 0;
+  cursor: auto;
+}
+
+.hero-banner.is-playing .hero-banner-media::after {
+  content: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-banner.has-video .hero-banner-play {
+    transition: none;
+  }
 }
 
 .hero-banner.has-video .hero-banner-content :is(h1, h2, h6) {

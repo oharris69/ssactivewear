@@ -130,6 +130,7 @@
   aspect-ratio: 1;
   font-weight: 700;
   text-transform: uppercase;
+  font-family: var(--caps-font-family);
 }
 
 /* thumbnail-strip: scrollable strip only, arrows scroll the strip */

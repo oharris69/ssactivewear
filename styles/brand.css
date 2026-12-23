@@ -22,8 +22,11 @@
   --link-hover-color: var(--color-cobalt);
 
   /* fonts */
-  --body-font-family: poppins, poppins-fallback, sans-serif;
-  --heading-font-family: poppins, poppins-fallback, sans-serif;
+  --body-font-family: poppins, poppins-fallback, poppins-fallback-roboto, poppins-fallback-linux, sans-serif;
+  --heading-font-family: poppins, poppins-fallback, poppins-fallback-roboto, poppins-fallback-linux, sans-serif;
+
+  /* for uppercase text: same Poppins, fallbacks sized for capitals */
+  --caps-font-family: poppins, poppins-caps-fallback, poppins-caps-fallback-roboto, poppins-caps-fallback-linux, sans-serif;
 
   /* body sizes (mobile first) */
   --body-font-size-m: 16px;
@@ -56,8 +59,15 @@
   --button-shadow: 0 1px 3px 0 rgb(16 24 40 / 10%), 0 1px 2px 0 rgb(16 24 40 / 4%);
   --button-transition: color 0.2s cubic-bezier(0.4, 0, 1, 1), background-color 0.2s cubic-bezier(0.4, 0, 1, 1), border-color 0.2s cubic-bezier(0.4, 0, 1, 1);
 
-  /* nav height (header block manages its own height) */
-  --nav-height: 113px;
+  /* space reserved for the header before it loads: its finished height (138px below 768px, the
+     header block's tablet breakpoint; 113px from there up), so the page doesn't move when it loads */
+  --nav-height: 138px;
+}
+
+@media (width >= 768px) {
+  :root {
+    --nav-height: 113px;
+  }
 }
 
 @media (width >= 900px) {

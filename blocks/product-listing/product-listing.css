@@ -72,6 +72,7 @@
   left: 6px;
   z-index: 1;
   text-transform: uppercase;
+  font-family: var(--caps-font-family);
   padding: 2px 8px;
   border-radius: 4px;
   background-color: var(--color-cobalt, #003da5);

@@ -21,7 +21,7 @@
   --rv-rule-on-navy: rgb(183 191 198 / 22%);
   --rv-rule-on-cobalt: rgb(204 216 237 / 40%);
   --rv-scrim-strong: rgb(5 28 44 / 90%);
-  --rv-font: poppins, poppins-fallback, ui-sans-serif, system-ui, sans-serif;
+  --rv-font: poppins, poppins-fallback, poppins-fallback-roboto, poppins-fallback-linux, ui-sans-serif, system-ui, sans-serif;
   --rv-heading-xxl: clamp(3.5rem, 9vw, 9rem);
   --rv-heading-xl: clamp(2.25rem, 5vw, 4.5rem);
   --rv-heading-lg: clamp(1.5rem, 2.4vw, 2.375rem);

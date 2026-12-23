@@ -45,8 +45,9 @@
   color: inherit;
 }
 
+/* 60 Poppins characters (660px at 16px), in em so the fallback font doesn't narrow the column */
 .hero-banner .hero-banner-content p:not(.button-container) {
-  max-width: 60ch;
+  max-width: 41.25em;
 }
 
 .hero-banner .hero-banner-content .button-container {
@@ -153,6 +154,7 @@ main .hero-banner.centered a.button:any-link:focus-visible {
   font-weight: 700;
   line-height: 1.05;
   text-transform: uppercase;
+  font-family: var(--caps-font-family);
 }
 
 .hero-banner:not(.centered) .hero-banner-content p:not(.button-container) {
@@ -278,6 +280,7 @@ main > .section .hero-banner:not(.centered) a.button:any-link {
   font-size: 32px;
   font-weight: 700;
   text-transform: uppercase;
+  font-family: var(--caps-font-family);
 }
 
 @media (width >= 900px) {

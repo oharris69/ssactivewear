@@ -738,6 +738,7 @@ header .nav-arrow::after {
     font-weight: 700;
     line-height: 22px;
     text-transform: uppercase;
+    font-family: var(--caps-font-family);
     color: var(--hdr-blue);
   }
 

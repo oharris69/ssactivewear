@@ -49,6 +49,7 @@
   margin: 0 0 4px;
   font-size: 22px;
   text-transform: uppercase;
+  font-family: var(--caps-font-family);
 }
 
 .cta-banner a.button.primary:any-link {

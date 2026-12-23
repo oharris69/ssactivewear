@@ -12,14 +12,258 @@
 
 @import url('brand.css');
 
-/* fallback font: metric-adjusted Arial for Poppins */
+/*
+ * Fallback fonts shown until Poppins loads, sized so text takes the same space and the page doesn't
+ * shift when Poppins arrives. One family per system font (the first one installed wins), one face
+ * per weight. The -caps families are sized for uppercase text (Poppins capitals are narrower).
+ * size-adjust: Poppins width / system font width, measured on the site's own text.
+ * ascent, descent and line gap: Poppins metrics (1050, 350, 100 per 1000) / size-adjust.
+ */
+
+/* poppins-fallback: Arial and metric-compatible Liberation Sans / Arimo (Windows, macOS, iOS, ChromeOS) */
 @font-face {
   font-family: poppins-fallback;
-  size-adjust: 112.5%;
-  ascent-override: 93%;
-  descent-override: 31%;
-  line-gap-override: 9%;
-  src: local('Arial');
+  font-weight: 400;
+  size-adjust: 111.1%;
+  ascent-override: 94.5%;
+  descent-override: 31.5%;
+  line-gap-override: 9.0%;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'), local('Arimo'), local('Arimo Regular'), local('Arimo-Regular');
+}
+
+@font-face {
+  font-family: poppins-fallback;
+  font-weight: 500;
+  size-adjust: 110.9%;
+  ascent-override: 94.7%;
+  descent-override: 31.6%;
+  line-gap-override: 9.0%;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'), local('Arimo'), local('Arimo Regular'), local('Arimo-Regular');
+}
+
+@font-face {
+  font-family: poppins-fallback;
+  font-weight: 600;
+  size-adjust: 105.4%;
+  ascent-override: 99.6%;
+  descent-override: 33.2%;
+  line-gap-override: 9.5%;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold');
+}
+
+@font-face {
+  font-family: poppins-fallback;
+  font-weight: 700;
+  size-adjust: 112.1%;
+  ascent-override: 93.7%;
+  descent-override: 31.2%;
+  line-gap-override: 8.9%;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold');
+}
+
+/* poppins-fallback-roboto: Roboto (Android) */
+@font-face {
+  font-family: poppins-fallback-roboto;
+  font-weight: 400;
+  size-adjust: 111.7%;
+  ascent-override: 94.0%;
+  descent-override: 31.3%;
+  line-gap-override: 9.0%;
+  src: local('Roboto'), local('Roboto-Regular');
+}
+
+@font-face {
+  font-family: poppins-fallback-roboto;
+  font-weight: 500;
+  size-adjust: 111.1%;
+  ascent-override: 94.5%;
+  descent-override: 31.5%;
+  line-gap-override: 9.0%;
+  src: local('Roboto Medium'), local('Roboto-Medium');
+}
+
+@font-face {
+  font-family: poppins-fallback-roboto;
+  font-weight: 600;
+  size-adjust: 113.9%;
+  ascent-override: 92.2%;
+  descent-override: 30.7%;
+  line-gap-override: 8.8%;
+  src: local('Roboto Bold'), local('Roboto-Bold');
+}
+
+@font-face {
+  font-family: poppins-fallback-roboto;
+  font-weight: 700;
+  size-adjust: 116.5%;
+  ascent-override: 90.1%;
+  descent-override: 30.0%;
+  line-gap-override: 8.6%;
+  src: local('Roboto Bold'), local('Roboto-Bold');
+}
+
+/* poppins-fallback-linux: DejaVu Sans (Linux) */
+@font-face {
+  font-family: poppins-fallback-linux;
+  font-weight: 400;
+  size-adjust: 97.2%;
+  ascent-override: 108.0%;
+  descent-override: 36.0%;
+  line-gap-override: 10.3%;
+  src: local('DejaVu Sans'), local('DejaVuSans');
+}
+
+@font-face {
+  font-family: poppins-fallback-linux;
+  font-weight: 500;
+  size-adjust: 97.0%;
+  ascent-override: 108.2%;
+  descent-override: 36.1%;
+  line-gap-override: 10.3%;
+  src: local('DejaVu Sans'), local('DejaVuSans');
+}
+
+@font-face {
+  font-family: poppins-fallback-linux;
+  font-weight: 600;
+  size-adjust: 89.4%;
+  ascent-override: 117.4%;
+  descent-override: 39.1%;
+  line-gap-override: 11.2%;
+  src: local('DejaVu Sans Bold'), local('DejaVuSans-Bold');
+}
+
+@font-face {
+  font-family: poppins-fallback-linux;
+  font-weight: 700;
+  size-adjust: 94.8%;
+  ascent-override: 110.8%;
+  descent-override: 36.9%;
+  line-gap-override: 10.5%;
+  src: local('DejaVu Sans Bold'), local('DejaVuSans-Bold');
+}
+
+/* poppins-caps-fallback: Arial and metric-compatible Liberation Sans / Arimo (Windows, macOS, iOS, ChromeOS) */
+@font-face {
+  font-family: poppins-caps-fallback;
+  font-weight: 400;
+  size-adjust: 91.9%;
+  ascent-override: 114.3%;
+  descent-override: 38.1%;
+  line-gap-override: 10.9%;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'), local('Arimo'), local('Arimo Regular'), local('Arimo-Regular');
+}
+
+@font-face {
+  font-family: poppins-caps-fallback;
+  font-weight: 500;
+  size-adjust: 94.2%;
+  ascent-override: 111.5%;
+  descent-override: 37.2%;
+  line-gap-override: 10.6%;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'), local('Arimo'), local('Arimo Regular'), local('Arimo-Regular');
+}
+
+@font-face {
+  font-family: poppins-caps-fallback;
+  font-weight: 600;
+  size-adjust: 94.3%;
+  ascent-override: 111.3%;
+  descent-override: 37.1%;
+  line-gap-override: 10.6%;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold');
+}
+
+@font-face {
+  font-family: poppins-caps-fallback;
+  font-weight: 700;
+  size-adjust: 93.8%;
+  ascent-override: 111.9%;
+  descent-override: 37.3%;
+  line-gap-override: 10.7%;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold');
+}
+
+/* poppins-caps-fallback-roboto: Roboto (Android) */
+@font-face {
+  font-family: poppins-caps-fallback-roboto;
+  font-weight: 400;
+  size-adjust: 99.7%;
+  ascent-override: 105.3%;
+  descent-override: 35.1%;
+  line-gap-override: 10.0%;
+  src: local('Roboto'), local('Roboto-Regular');
+}
+
+@font-face {
+  font-family: poppins-caps-fallback-roboto;
+  font-weight: 500;
+  size-adjust: 101.9%;
+  ascent-override: 103.0%;
+  descent-override: 34.3%;
+  line-gap-override: 9.8%;
+  src: local('Roboto Medium'), local('Roboto-Medium');
+}
+
+@font-face {
+  font-family: poppins-caps-fallback-roboto;
+  font-weight: 600;
+  size-adjust: 101.9%;
+  ascent-override: 103.0%;
+  descent-override: 34.3%;
+  line-gap-override: 9.8%;
+  src: local('Roboto Bold'), local('Roboto-Bold');
+}
+
+@font-face {
+  font-family: poppins-caps-fallback-roboto;
+  font-weight: 700;
+  size-adjust: 101.4%;
+  ascent-override: 103.6%;
+  descent-override: 34.5%;
+  line-gap-override: 9.9%;
+  src: local('Roboto Bold'), local('Roboto-Bold');
+}
+
+/* poppins-caps-fallback-linux: DejaVu Sans (Linux) */
+@font-face {
+  font-family: poppins-caps-fallback-linux;
+  font-weight: 400;
+  size-adjust: 91.2%;
+  ascent-override: 115.1%;
+  descent-override: 38.4%;
+  line-gap-override: 11.0%;
+  src: local('DejaVu Sans'), local('DejaVuSans');
+}
+
+@font-face {
+  font-family: poppins-caps-fallback-linux;
+  font-weight: 500;
+  size-adjust: 93.5%;
+  ascent-override: 112.3%;
+  descent-override: 37.4%;
+  line-gap-override: 10.7%;
+  src: local('DejaVu Sans'), local('DejaVuSans');
+}
+
+@font-face {
+  font-family: poppins-caps-fallback-linux;
+  font-weight: 600;
+  size-adjust: 85.1%;
+  ascent-override: 123.4%;
+  descent-override: 41.1%;
+  line-gap-override: 11.8%;
+  src: local('DejaVu Sans Bold'), local('DejaVuSans-Bold');
+}
+
+@font-face {
+  font-family: poppins-caps-fallback-linux;
+  font-weight: 700;
+  size-adjust: 84.6%;
+  ascent-override: 124.1%;
+  descent-override: 41.4%;
+  line-gap-override: 11.8%;
+  src: local('DejaVu Sans Bold'), local('DejaVuSans-Bold');
 }
 
 body {

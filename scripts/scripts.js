@@ -211,6 +211,35 @@ function keepImageDataOnPictureSwap(main) {
   }).observe(main, { childList: true, subtree: true });
 }
 
+/**
+ * Blocks that rebuild a picture (`picture.replaceWith(createOptimizedPicture(...))`) drop the
+ * width and height Edge Delivery sets on every image, so the browser can't reserve its space and
+ * the page shifts when it loads. Carries them onto the new image (all pages, all blocks).
+ * @param {Element} main
+ */
+const SIZE_OBSERVED_MAINS = new WeakSet();
+function keepImageSizeOnPictureSwap(main) {
+  if (typeof MutationObserver === 'undefined' || SIZE_OBSERVED_MAINS.has(main)) return;
+  SIZE_OBSERVED_MAINS.add(main);
+  const imgOf = (node) => {
+    if (node?.nodeType !== 1) return null;
+    return node.tagName === 'IMG' ? node : node.querySelector?.(':scope > img');
+  };
+  new MutationObserver((records) => {
+    records.forEach(({ removedNodes, addedNodes }) => {
+      if (removedNodes.length !== 1 || addedNodes.length !== 1) return;
+      const from = imgOf(removedNodes[0]);
+      const to = imgOf(addedNodes[0]);
+      if (!from || !to || to.hasAttribute('width') || to.hasAttribute('height')) return;
+      const width = from.getAttribute('width');
+      const height = from.getAttribute('height');
+      if (!width || !height) return;
+      to.setAttribute('width', width);
+      to.setAttribute('height', height);
+    });
+  }).observe(main, { childList: true, subtree: true });
+}
+
 function appendSource(picture, { type, srcset, media }) {
   const source = document.createElement('source');
   if (type) source.type = type;
@@ -525,6 +554,9 @@ export async function getPlayerPoster(embed) {
 export function createPosterImage(poster, breakpoints, width) {
   const img = document.createElement('img');
   img.alt = '';
+  // provider thumbnails are 16:9; the size lets the browser reserve the space before it loads
+  img.width = width;
+  img.height = Math.round((width * 9) / 16);
   if (!poster.at) {
     img.src = poster.src;
     return { element: img, img };
@@ -603,6 +635,7 @@ function decorateHeroTitles(main) {
  */
 // eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
+  keepImageSizeOnPictureSwap(main);
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
